@@ -1,4 +1,4 @@
-
+[If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
 
 Java Boon
 ====

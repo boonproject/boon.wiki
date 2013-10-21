@@ -1,37 +1,14 @@
-package org.boon.core;
+```java
 
-
-import org.junit.Test;
-
-
-import java.util.Collection;
-import java.util.NavigableSet;
-import java.util.Set;
-import java.util.SortedSet;
-
-import static org.boon.core.Sets.*;
-import static org.boon.core.Sets.safeSet;
-import static org.boon.core.Sets.safeSortedSet;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-
-@SuppressWarnings("unchecked")
-public class SetsTest {
-
-
-    @Test
-    public void simple() {
         Set<String> set =
                 set("apple", "oranges", "pears", "grapes", "kiwi");
 
         assertEquals(5, len(set)) ;
         assertTrue(in("apple", set));
+```
 
-    }
+```java
 
-
-    @Test
-    public void sorted() {
         NavigableSet<String> set =
                 sortedSet("apple", "kiwi", "oranges", "pears", "pineapple");
 
@@ -105,11 +82,12 @@ public class SetsTest {
                 slcEnd(set, "o")
         );
 
-    }
+```
+
+```java
 
 
-
-    @Test public void copyTest() {
+```
         Set<String> set = set("apple", "pear", "orange");
 
         Set<String> set2;
@@ -137,11 +115,9 @@ public class SetsTest {
                 set, set2
         );
 
+```
 
-    }
-
-    @Test public void creation() {
-
+```java
         Set<String> set = set("apple", "pear", "orange");
 
         Set<String> set2 = set(enumeration(set));
@@ -234,9 +210,9 @@ public class SetsTest {
         );
 
     }
+```
 
-    @Test
-    public void creationalEquals() {
+```java
 
         assertTrue (
 
@@ -249,22 +225,18 @@ public class SetsTest {
 
         );
 
-    }
+```
 
-    @Test
-    public void enumerationTest() {
+```java
         Set<String> set = set("apple", "grape", "pears");
         Set<String> set2 = set(enumeration(set));
         assertEquals(
                 set, set2
         );
-    }
 
-    Class<String> string = String.class;
+```
 
-
-    private void simpleOperations(Set<String> set) {
-
+```
         add(set, "apple");
 
         assertTrue(
@@ -295,37 +267,5 @@ public class SetsTest {
 
         );
 
+```
 
-
-
-    }
-
-
-    @Test
-    public void simpleOperationsSortedSet() {
-
-        simpleOperations(  sortedSet(string)  );
-    }
-
-    @Test
-    public void simpleOperationsSet() {
-
-        simpleOperations(  set(string)  );
-
-    }
-
-    @Test
-    public void simpleOperationsSafeSet() {
-
-        simpleOperations(  safeSet(string)  );
-
-    }
-
-    @Test
-    public void simpleOperationsSafeSortedSet() {
-
-        simpleOperations(  safeSortedSet(string)  );
-
-    }
-
-}

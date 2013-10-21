@@ -1,8 +1,8 @@
-(If you are new to boon, you might want to start here)[https://github.com/RichardHightower/boon]. Boon is a opinionated, low ceremony Java framework.
+[If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
 
 Boon has three **slc** operators: **slc**, **slc** (start only), and **slcEnd**.
 
-With Boon you can slice strings, arrays, TreeSet, and TreeMap.
+With Boon you can slice strings, arrays (primitve and generic), lists, sets, tree sets, tree map's and more.
 
 The boon slice operators works like _Python/Ruby_ slice notation:
 

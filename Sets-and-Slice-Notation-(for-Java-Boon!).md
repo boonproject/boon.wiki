@@ -1,3 +1,8 @@
+[If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
+
+
+Sets and slice notation in Java Boon!
+===
 Slice notations works with sorted maps and sorted sets.
 
 ```java

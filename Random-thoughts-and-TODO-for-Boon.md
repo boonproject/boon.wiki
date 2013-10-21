@@ -1,7 +1,16 @@
-boon
+
+
+Java Boon
 ====
 
-Simple opinionated Java for the novice to expert level Java Programmer.
+Sonic Boom! Java Boon!
+
+
+What is Boon?
+
+Boon is simple opinionated Java for the novice to expert level Java Programmer.
+It is a framework to fit the gaps between Python, Ruby, and Perl when you are in Java land.
+
 
 Whenever possible no overloading (except for language literal simulations).
 Whenever possible toString shall produce valid JSON.

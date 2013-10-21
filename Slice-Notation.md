@@ -1,4 +1,4 @@
-Boon has three slc opeartors: slc, slc (start only), and slcEnd.
+Boon has three **slc** operators: **slc**, **slc** (start only), and **slcEnd**.
 
 With Boon you can slice strings, arrays, TreeSet, and TreeMap.
 

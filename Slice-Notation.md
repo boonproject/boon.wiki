@@ -2,8 +2,9 @@ Boon has three **slc** operators: **slc**, **slc** (start only), and **slcEnd**.
 
 With Boon you can slice strings, arrays, TreeSet, and TreeMap.
 
-The boon slice operators works like Python/Ruby slice notation:
+The boon slice operators works like _Python/Ruby_ slice notation:
 
+Ruby
 ``` ruby
     arr = [1, 2, 3, 4, 5, 6]
     arr[2]    #=> 3
@@ -11,6 +12,8 @@ The boon slice operators works like Python/Ruby slice notation:
     arr[2, 3] #=> [3, 4, 5]
     arr[1..4] #=> [2, 3, 4, 5]
 ```
+
+Python
 ``` python
     string = "foo bar" 
     string [0:3]  #'foo'
@@ -19,10 +22,9 @@ The boon slice operators works like Python/Ruby slice notation:
 
 What follows is derived from  [Python's slice notation](http://stackoverflow.com/questions/509211/pythons-slice-notation):
 
-Slice notation is pretty simple really:
 
 
-The basics are:
+The basics of slice notations are as follows:
 Python
      
 ```python

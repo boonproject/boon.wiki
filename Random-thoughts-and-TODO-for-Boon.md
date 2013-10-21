@@ -134,3 +134,9 @@ TODO:
 * Create proxies using interface
 * Write article
 * Add support for Ruby respondsTo
+
+Publish 
+1 Announce Boon (basic introduction Sunday 10/21)
+1 Slice article (Monday 10/22)
+1 Cleaned up ByteBuffer (Friday 10/26)
+1 Set slice (Wednesday 10/24)

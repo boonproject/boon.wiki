@@ -1,5 +1,7 @@
 [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
 
+Boon Slice Notation
+===
 Boon has three **slc** operators: **slc**, **slc** (start only), and **slcEnd**.
 
 With Boon you can slice strings, arrays (primitve and generic), lists, sets, tree sets, tree map's and more.

@@ -1,4 +1,3 @@
-
 Birth of Boon
 ===
 
@@ -16,4 +15,15 @@ than not I am programming in Java. I might as well enjoy it.
 
 Facile has a lot of code and functionality, but it was more about me going through the Python, Ruby and Perl docs and seeing what I could write in plain Java that bridge the gap for some common productive things in those languages (you can find me writing about it on my blog). Facile was an experiment, and after a while it kept growing and growing but the documentation, code coverage and unit tests were not there.
 
-In many ways Boon is doing Facile over again (learning from the mistakes that I made with Facile and for that matter Crank and Data Repo), and starting over. More docs. More code coverage. More maven support. More...
+In many ways Boon is doing Facile over again (learning from the mistakes that I made with Facile and for that matter Crank and Data Repo), and starting over. More docs. More code coverage. More maven support. 
+
+Boon has been a while in the making. My first attempt was EasyJava, which later became Facile.
+Facile had a lot of good ideas in it, but was also me sort of pushing Java to see how
+I could twist and use its syntax.  I also took a detour with DataRepo.
+
+My plan is to roll the ideas from Crank, DataRepo, EasyJava and Facile into Boon. There will
+be a Java 8 version of boon (supporting Lambda), and a Java 7 version of Boon with all of the
+Java 8 goodness stripped out.
+
+
+More to come...

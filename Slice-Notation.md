@@ -47,54 +47,28 @@ between end and start is the number of elements selected.
 
 The other feature is that start or end may be a
 negative number, which means it counts from the end of the
- array instead of the beginning. Thus:
-     *
-     * <br/>
-     * Python slice notation
-     * <pre>
-     *          a[ -1 ]    # last item in the array
-     *          a[ -2: ]   # last two items in the array
-     *          a[ :-2 ]   # everything except the last two items
-     * </pre>
-     * Boon slice notation
-     * <pre>
-     *          slc( a, -1)     # last item in the array
-     *          slc( -2 )       # last two items in the array
-     *          slcEnd( -2 )    # everything except the last two items
-     * </pre>
-     *
-     * Python and boon are kind to the programmer
-     * if there are fewer items than you ask for.
-     * For example, if you ask for a[:-2] and a only contains one element,
-     * you get an empty list instead of an error.
-     * Sometimes you would prefer the error, so you have to
-     * be aware that this may happen.
-     *
-     * Implemented by:
-     * <pre>
-     *
-     * org.boon.core.primitive.Byt
-     * org.boon.core.primitive.Chr
-     * org.boon.core.primitive.Int (in progress)
-     * org.boon.core.primitive.Lng (in progress)
-     * org.boon.core.Arrays
-     * org.boon.core.Strings (planned)
-     * org.boon.core.StrBuf (planned)
-     * org.boon.core.Lists
-     * </pre>
-     *
-     * @see org.boon.core.primitive.Byt
-     * @see org.boon.core.primitive.Chr
-     * @see org.boon.core.primitive.Int
-     * @see org.boon.core.Arrays
-     * @see org.boon.core.Lists
-     * @see org.boon.core.Maps
-     * @see org.boon.core.Sets
-     *
-     * @see org.boon.core.primitive.Byt#slc
-     * @see org.boon.core.primitive.Chr#slc
-     * @see org.boon.core.primitive.Int
-     * @see org.boon.core.Arrays#slc
-     * @see org.boon.core.Lists#slc
-     * @see org.boon.core.Maps#slc
-     * @see org.boon.core.Sets#slc
+array instead of the beginning. Thus:
+
+Python slice notation with negative index
+```python
+               a[ -1 ]    # last item in the array
+               a[ -2: ]   # last two items in the array
+               a[ :-2 ]   # everything except the last two items
+
+   
+Boon negative index
+
+```java
+               slc( a, -1)     # last item in the array
+               slc( -2 )       # last two items in the array
+               slcEnd( -2 )    # everything except the last two items
+```
+
+Python does not allow you to go out of bounds, if you do it returns at worse an empty list.
+If you go to far, you get the length, if you try to go under 0 you get 0 (under 0 after calculation). 
+Ruby gives you a null pointer (Nil). Boon copies Python style.
+(I am considering adding a second operator called **ix** which throws an out of bounds index exception.)
+Python and Boon are kind to the programmer if there are fewer items than you ask for.
+
+For example, if you ask for a[:-2] and a only contains one element, you get an empty list instead of an error.
+Sometimes you would prefer the error, so you have to be aware that this may happen.

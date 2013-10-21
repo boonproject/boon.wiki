@@ -1,11 +1,17 @@
+Slice notations works with sorted maps and sorted sets.
+
 ```java
 
         Set<String> set =
                 set("apple", "oranges", "pears", "grapes", "kiwi");
 
-        assertEquals(5, len(set)) ;
-        assertTrue(in("apple", set));
+        assertEquals (5, len( se t)) ;
+        assertTrue  ( in ( "apple", set ) );
 ```
+
+The above uses in **len** and **in** which are universal operators in Boon.
+
+We can even use slice notations with tree sets.
 
 ```java
 
@@ -84,10 +90,37 @@
 
 ```
 
+The above uses in **len** and **in** which are universal operators in Boon.
+
+```java
+
+                set = sortedSet("apple", "kiwi", "oranges", "pears", "pineapple")
+
+                slcEnd( set, "o" )      //returns ("oranges", "pears", "pineapple")
+                slc( set, "ap", "o" )   //returns ("apple", "kiwi"),
+                slc( set, "o" )         //returns ("apple", "kiwi")
+
+```
+
+What you are really doing with slicing with treemaps and treesets is a between query of sorts.
+
+What item comes after "pi"?
+```java
+
+                after(set, "pi") //pineapple
+
+```
+
+And before pineapple?
+
+```java
+                before(set, "pi")
+
+```
+
 ```java
 
 
-```
         Set<String> set = set("apple", "pear", "orange");
 
         Set<String> set2;
@@ -117,6 +150,9 @@
 
 ```
 
+Boon allows you to easily convert from another collection, enumeration, array, etc. into a set.
+
+
 ```java
         Set<String> set = set("apple", "pear", "orange");
 
@@ -141,6 +177,12 @@
                 set, set2
         );
 
+
+```
+
+Works with itearale too.
+
+```java
         Set<String> set3 = set((Iterable)set2);
         assertEquals(
                 set2, set3
@@ -212,6 +254,8 @@
     }
 ```
 
+You can create sets based on the contents of other sets:
+
 ```java
 
         assertTrue (
@@ -227,6 +271,7 @@
 
 ```
 
+
 ```java
         Set<String> set = set("apple", "grape", "pears");
         Set<String> set2 = set(enumeration(set));
@@ -236,7 +281,10 @@
 
 ```
 
-```
+The universal add works with sets too.
+
+Add an apple
+```java
         add(set, "apple");
 
         assertTrue(
@@ -254,6 +302,7 @@
         );
 
 
+
         Set<String> set2 = copy(set);
         assertTrue(
 
@@ -268,4 +317,3 @@
         );
 
 ```
-

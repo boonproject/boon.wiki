@@ -11,7 +11,7 @@ Read and Write (and add)
 
 
         works |=
-                bytes[3] == 0x04            || die("byte 3 not 0x04");
+                bytes[3] == 0x04                || die("byte 3 not 0x04");
 
 
         /* Add an int and read it back. */
@@ -19,7 +19,7 @@ Read and Write (and add)
         bytes = addInt(bytes, 1);
 
         works |=
-                len( bytes ) == 8           || die("length should be 8");
+                len( bytes ) == 8               || die("length should be 8");
 
 
         works |=
@@ -32,11 +32,12 @@ Read and Write (and add)
         bytes = addLong(bytes, 0xFFFEFAFBFCL);
 
         works |=
-                len( bytes ) == 16           || die("length should be 16");
+                len( bytes ) == 16               || die("length should be 16");
 
 
         works |=
-                idxLong( bytes,  8 ) == 0xFFFEFAFBFCL        || die("read int back as  0xFFFEFAFBFCL");
+                idxLong( bytes,  8 ) == 0xFFFEFAFBFCL
+                                                || die("read int back as  0xFFFEFAFBFCL");
 
 
 
@@ -45,11 +46,12 @@ Read and Write (and add)
         bytes = addShort(bytes, (short)0x0FED);
 
         works |=
-                len( bytes ) == 18                       || die("length should be 18");
+                len( bytes ) == 18              || die("length should be 18");
 
 
         works |=
-                idxShort( bytes,  16 ) == 0x0FED        || die("read shor back as 0x0FED");
+                idxShort( bytes,  16 ) == 0x0FED        
+                                                || die("read short back as 0x0FED");
 
 
 
@@ -57,11 +59,11 @@ Read and Write (and add)
         bytes = addChar(bytes, 'a');
 
         works |=
-                len( bytes ) == 20                       || die("length should be 20");
+                len( bytes ) == 20               || die("length should be 20");
 
 
         works |=
-                idxChar( bytes,  18 ) == 'a'           || die("read char back as 'a'");
+                idxChar( bytes,  18 ) == 'a'     || die("read char back as 'a'");
 
 
 
@@ -70,11 +72,12 @@ Read and Write (and add)
         bytes = addFloat(bytes, 99.00f);
 
         works |=
-                len( bytes ) == 24                       || die("length should be 24");
+                len( bytes ) == 24                || die("length should be 24");
 
 
         works |=
-                idxFloat( bytes,  20 ) == 99.00f           || die("read float back as 99.00f");
+                idxFloat( bytes,  20 ) == 99.00f           
+                                                  || die("read float back as 99.00f");
 
 
 

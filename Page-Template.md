@@ -1,4 +1,4 @@
-[Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki)
+[Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
 
 Java Boon -- NAME OF PAGE
 ====
@@ -50,4 +50,3 @@ Core Boon Philosophy
 ===
 Core Boon will never have any dependencies.
 It will always be able to run as a single jar.
-

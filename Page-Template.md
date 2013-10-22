@@ -1,6 +1,5 @@
 [Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon/wiki). 
 
-**Boon is a opinionated, low ceremony Java library.**
 
 Java Boon -- NAME OF PAGE
 ====
@@ -52,3 +51,8 @@ Core Boon Philosophy
 ===
 Core Boon will never have any dependencies.
 It will always be able to run as a single jar.
+
+
+==
+Contact Info
+[blog](http://rick-hightower.blogspot.com/)|[twitter](https://twitter.com/RickHigh|[infoq]http://www.infoq.com/author/Rick-Hightower|[stackoverflow](http://stackoverflow.com/users/2876739/rickhigh)|[java lobby](http://java.dzone.com/users/rhightower)|Other | richard high tower AT g mail dot c-o-m (Rick Hightower)

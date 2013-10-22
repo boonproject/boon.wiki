@@ -388,6 +388,49 @@ Java Slice Notation as follows using Boon:
 * **zlcEnd** stands for **zero tolerance end slice**.
 * **copy** stands for well, err, um **copy** of course
 
+Works with Primitives too so no auto-boxing
+===
+
+Indexing primitives
+
+```java
+
+    byte[] letters =
+            array((byte)'a', (byte)'b', (byte)'c', (byte)'d');
+
+    assertEquals(
+            'a',
+            idx(letters, 0)
+    );
+
+
+    assertEquals(
+            'd',
+            idx(letters, -1)
+    );
+
+
+    assertEquals(
+            'd',
+            idx(letters, letters.length - 1)
+    );
+
+    idx(letters, 1, (byte)'z');
+
+    assertEquals(
+            (byte)'z',
+            idx(letters, 1)
+    );
+
+```
+
+
+The method **len** and **idx** are universal operators and they work on lists, arrays, sets, maps, etc.
+
+* **len** give me the length of an array-like, list-like, map-like, thing.
+* **idx** give me the item at the location of an "index" in the array-like, list-like, map-like, thing.
+
+
 
 Further Reading:
 ===

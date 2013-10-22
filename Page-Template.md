@@ -1,4 +1,4 @@
-[Boon Home](https://github.com/RichardHightower/boon/wiki) [Boon Source](https://github.com/RichardHightower/boon/wiki)
+[Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki)
 
 Java Boon -- NAME OF PAGE
 ====

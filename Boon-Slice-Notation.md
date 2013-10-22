@@ -78,3 +78,22 @@ Python and Boon are kind to the programmer if there are fewer items than you ask
 
 For example, if you ask for a[:-2] and a only contains one element, you get an empty list instead of an error.
 Sometimes you would prefer the error, so you have to be aware that this may happen.
+
+
+
+
+Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
+
+[If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
+
+
+Further Reading:
+===
+
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+* [More...](https://github.com/RichardHightower/boon/wiki/_pages)

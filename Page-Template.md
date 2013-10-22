@@ -1,0 +1,53 @@
+[Boon Home](https://github.com/RichardHightower/boon/wiki) [Boon Source](https://github.com/RichardHightower/boon/wiki)
+
+Java Boon -- NAME OF PAGE
+====
+
+Simple opinionated Java for the novice to expert level Java Programmer.
+
+**Low Ceremony. High Productivity. A real boon to Java to developers!**
+
+
+
+Introduction sentence
+=====
+
+
+**Description of code example one sentence**
+```java
+
+code example 
+```
+
+Thoughts
+===
+
+Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
+
+Further Reading:
+===
+
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+* [More...](https://github.com/RichardHightower/boon/wiki/_pages)
+* [Boon Home](https://github.com/RichardHightower/boon/wiki)
+* [Boon Source](https://github.com/RichardHightower/boon/wiki)
+
+
+Why Boon
+====
+Easily read in files into lines or a giant string with one method call.
+Boon has Slice notation for dealing with Strings, Lists, primitive arrays, etc.
+If you are from Groovy land, Ruby land, Python land, or whatever land, and you have to use
+Java then Boon might give you some relief. If you are like me, and you like to use Java,
+then Boon is for you too.
+
+Core Boon Philosophy
+===
+Core Boon will never have any dependencies.
+It will always be able to run as a single jar.
+

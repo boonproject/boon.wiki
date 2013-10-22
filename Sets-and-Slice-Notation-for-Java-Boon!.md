@@ -322,3 +322,20 @@ Add an apple
         );
 
 ```
+
+
+Thoughts
+===
+
+Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
+
+Further Reading:
+===
+
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+* [More...](https://github.com/RichardHightower/boon/wiki/_pages)

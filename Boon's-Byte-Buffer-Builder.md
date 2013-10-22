@@ -7,6 +7,7 @@ Boon allows you to manipulate, grow, insert into a byte arrays. It also allows y
 Let's say you have three byte arrays:
 
 You can add them like so
+
 ```java
     byte [] a = ...
     byte [] b = ...
@@ -29,13 +30,17 @@ The above would give you all of the contents of a then the contents of b, and c.
 If you wanted to grow a by 21, you could do the following:
 
 ```java
+
     a = grow( letters,  21);
+
 ```
 
 If you wanted to double the size of a, you could do the following:
 
 ``` java
+
     a = grow( letters,  21);
+
 ````
 
 For more examples see the unit test:
@@ -45,6 +50,7 @@ https://github.com/RichardHightower/boon/blob/master/src/main/java/org/boon/core
 
 
 Allocate:
+
 ``` java
 
     byte[] letters =
@@ -54,10 +60,13 @@ Allocate:
             500,
             len(letters)
     );
+
 ```
 
 Create
+
 ``` java
+
     byte[] letters =
             array((byte)0, (byte)1, (byte)2, (byte)3);
 
@@ -65,10 +74,13 @@ Create
             4,
             len(letters)
     );
+
 ```
 
 Index
+
 ```java
+
     byte[] letters =
             array((byte)'a', (byte)'b', (byte)'c', (byte)'d');
 
@@ -116,10 +128,13 @@ Contains
     assertFalse(
             in((byte)'z', letters)
     );
+
 ```
 
 Slice:
+
 ```
+
     byte[] letters =
             array((byte)'a', (byte)'b', (byte)'c', (byte)'d');
 
@@ -168,6 +183,7 @@ Slice:
             slcEnd(letters, 2)
     );
 
+
 ```
 
 Grow
@@ -207,6 +223,7 @@ Grow
 ```
 
 Copy:
+
 ```java
     assertArrayEquals(
             array((byte)'a', (byte)'b', (byte)'c', (byte)'d', (byte)'e'),
@@ -216,6 +233,7 @@ Copy:
 ```
 
 Add:
+
 ```
     assertArrayEquals(
             array((byte)'a', (byte)'b', (byte)'c', (byte)'d', (byte)'e', (byte)'f'),
@@ -228,14 +246,17 @@ Add one array to another:
 Add Arrays:
 
 ``` java
+
     assertArrayEquals(
             array(     (byte)'a', (byte)'b', (byte)'c', (byte)'d', (byte)'e', (byte)'f'),
             add( array((byte)'a', (byte)'b', (byte)'c', (byte)'d'), array((byte)'e', (byte)'f') )
 
     );
+
 ```
 
 Insert:
+
 ``` java
     assertArrayEquals(
             array((byte)'a', (byte)'b', (byte)'c', (byte)'d', (byte)'e', (byte)'f', (byte)'g'),
@@ -258,3 +279,43 @@ Insert:
 ```
 
 There are many more universal methods implemented and planned. There is a lot more to come.
+
+Thoughts
+===
+
+Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
+
+Further Reading:
+===
+
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+* [More...](https://github.com/RichardHightower/boon/wiki/_pages)
+* [Boon Home](https://github.com/RichardHightower/boon/wiki)
+* [Boon Source](https://github.com/RichardHightower/boon/wiki)
+
+
+Why Boon
+====
+Easily read in files into lines or a giant string with one method call.
+Boon has Slice notation for dealing with Strings, Lists, primitive arrays, etc.
+If you are from Groovy land, Ruby land, Python land, or whatever land, and you have to use
+Java then Boon might give you some relief. If you are like me, and you like to use Java,
+then Boon is for you too.
+
+Core Boon Philosophy
+===
+Core Boon will never have any dependencies.
+It will always be able to run as a single jar.
+
+
+===
+
+Contact Info
+
+
+[blog](http://rick-hightower.blogspot.com/)|[twitter](https://twitter.com/RickHigh|[infoq]http://www.infoq.com/author/Rick-Hightower|[stackoverflow](http://stackoverflow.com/users/2876739/rickhigh)|[java lobby](http://java.dzone.com/users/rhightower)|Other | richard high tower AT g mail dot c-o-m (Rick Hightower)|[work](http://www.mammatustech.com/)|[cloud](http://cloud.mammatustech.com/)|[nosql](http://nosql.mammatustech.com/)

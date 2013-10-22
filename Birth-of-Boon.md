@@ -27,5 +27,20 @@ My plan is to roll the ideas from Crank, DataRepo, EasyJava and Facile into Boon
 be a Java 8 version of boon (supporting Lambda), and a Java 7 version of Boon with all of the
 Java 8 goodness stripped out.
 
+Crank, EasyJava, and Facile have a lot of good idea in them. I want to polish (documentation, unit tests, code coverage, better API design) those ideas into Boon.
 
 More to come...
+
+
+Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
+
+Further Reading:
+===
+
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+* [More...](https://github.com/RichardHightower/boon/wiki/_pages)

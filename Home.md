@@ -129,9 +129,10 @@ Boon has the concept of universal operators similar to Python like **len**.
 Why Boon
 ====
 Easily read in files into lines or a giant string with one method call.
-Slice notation for dealing with Strings, Lists, primitive arrays, etc.
+Boon has Slice notation for dealing with Strings, Lists, primitive arrays, etc.
 If you are from Groovy land, Ruby land, Python land, or whatever land, and you have to use
-Java then Boon might give you some relief.
+Java then Boon might give you some relief. If you are like me, and you like to use Java,
+then Boon is for you too.
 
 Core Boon Philosophy
 ===

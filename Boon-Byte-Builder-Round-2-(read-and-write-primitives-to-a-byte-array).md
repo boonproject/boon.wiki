@@ -136,9 +136,10 @@ Repeat the above for long, short, char, float and double.
 
 I am considering adding BigDecimal, BigInteger, StringBuilder, String, Date.
 
-Thoughts?
+Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
 
 Further Reading:
+===
 
 If you are new to boon start here: 
 

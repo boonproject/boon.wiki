@@ -1,4 +1,18 @@
-Read and Write (and add)
+Boon adds slice notation and a few other tricks to Java.
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+
+
+If you are new to Java Boon and the BBBB Boon Byte Buffer Builder then you need to start with this:[Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+
+
+Read and Write primitives to byte arrays 
+===
+
 
 ```java
 
@@ -83,6 +97,27 @@ Read and Write (and add)
 
 ```
 
+By the way this syntax:
+
+```java
+
+        works |=
+                bytes[3] == 0x04                || die("byte 3 not 0x04");
+
+```
+
+
+Works a lot like this:
+
+```java
+     
+     assert bytes[3] == 0x04                  : "byte 3 not 0x04";
+```
+
+The big difference is that the latter can be disable which is not what I wanted for my unit tests.
+(I got sick of **assertTrue()**.)
+
+
 There is also an insert (that grows the array), and insert/replace.
 
 ```java
@@ -101,3 +136,4 @@ Repeat the above for long, short, char, float and double.
 
 I am considering adding BigDecimal, BigInteger, StringBuilder, String, Date.
 
+Thoughts?

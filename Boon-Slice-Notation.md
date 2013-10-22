@@ -431,6 +431,14 @@ The method **len** and **idx** are universal operators and they work on lists, a
 * **idx** give me the item at the location of an "index" in the array-like, list-like, map-like, thing.
 
 
+Conclusion:
+===
+Slice notation has always been a real boon to me when I used it with Python and Groovy.
+I plan to use slice notation with Java for years to come.
+I hope you enjoy Boon Slice Notation.
+
+More to come....
+
 
 Further Reading:
 ===

@@ -69,23 +69,23 @@ Slice Slice Baby!
 
         worked &=
                 slc(letters, 0, 2).equals("ab")
-                    || die("index 0 through index 2 is equal to \"ab\"");
+                    || die("index 0 through index 2 is equal to 'ab'");
 
 
 
         worked &=
                 slc(letters, 1, -1).equals("bc")
-                        || die("index 1 through index (length -1) is equal to \"bc\"");
+                        || die("index 1 through index (length -1) is equal to 'bc'");
 
 
         worked &=
                 slcEnd(letters, -2).equals("ab")
-                        || die("");
+                        || die("Slice of the end of the string!");
 
 
         worked &=
                 slcEnd(letters, 2).equals("ab")
-                        || die("");
+                        || die("Vanilla Slice Slice baby!");
 
 ```
 

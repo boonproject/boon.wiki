@@ -138,15 +138,35 @@ Publish
 
 Short term TODO 
 ===
-[] create benchmark framework (profile?, time, stack eval)
-[] write up sample for CharBuf usage
-[] write up sample for CharScanner
-[] write String Scanner, splits
-[] Create benchmark comparing common things done in common ways compared to boon
-[x] Announce Boon (basic introduction Sunday 10/21) DONE
-[x] Slice article (Monday 10/22) DONE
-[] Cleaned up ByteBuffer (Friday 10/26) Change to use new CharBuf port of ByteBuf
-[x] Set slice (Wednesday 10/24) DONE
+-[] create benchmark framework (profile?, time, stack eval)
+-[] write up sample for CharBuf usage
+-[] write up sample for CharScanner
+-[] write String Scanner, splits
+-[] Create benchmark comparing common things done in common ways compared to boon
+-[x] Announce Boon (basic introduction Sunday 10/21) DONE
+-[x] Slice article (Monday 10/22) DONE
+-[] Cleaned up ByteBuffer (Friday 10/26) Change to use new CharBuf port of ByteBuf
+-[x] Set slice (Wednesday 10/24) DONE
+
+Longer Term 
+===
+-[] Fast JSON parser
+-[] Fast JSON serializer
+-[] Add in Reflection/Dynamic invoke
+-[] Template Strings ${beanProp.name}
+-[] Refactor then fold in DataRepo code
+-[] Binary universal serializer to/fro GO to/for Python
+-[] JMX monitoring
+-[] Process utilities
+-[] Classpath file system
+-[] Thread mgmt libs
+-[] Args lib
+-[] Write highspeed scanner benchmark against others 
+-[] Little HashMap for small maps that are expected to grow
+-[] Collections for primititves
+-[] add, slice, idx support for ByteBuffer and friends
+-[] Unsafe field access
+
 
 Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
 

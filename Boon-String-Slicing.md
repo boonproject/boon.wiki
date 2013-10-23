@@ -3,10 +3,10 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
 
-Java Boon - Subject
+Java Boon - Java String Slicing
 ===
 
-#### Many languages have slice notation (Ruby, Groovy and Python). Boon adds this to Java Strings (and collections, and sets, and byte arrays, and...).####
+#### Many languages have slice notation (Ruby, Groovy and Python). Boon adds this to Java Strings ####
 
 
 

@@ -32,11 +32,9 @@ Universal methods to work with list, appendable, strings, sets, maps, etc. if ap
 
 Maps has valueIn which is like in.
 
-
-
-
-
 Possible future   (maybe, maybe not)
+
+* str (turns any object into a JSON equiv string)
 * count
 * pop (list, array)
 * push
@@ -91,7 +89,7 @@ Possible future   (maybe, maybe not)
 </pre>
 
 * templates built in
-* GPath style path support for any java object, map, json or dom.
+* GPath style path support for any java object, map, json or dom. (I wrote this a few times for different projects)
 * ObjectGraphBuilder would be nice for testing graphs for data repo
 * queue utilities
 * add Queue as a FCC to the mix
@@ -103,7 +101,7 @@ Possible future   (maybe, maybe not)
 
 
 Code coverage shall always be 90% or above.
-
+(It is not... mostly due to not all primitives being tested equally)
 
 Ideas
 http://docs.python.org/2/library/functions.html
@@ -136,11 +134,19 @@ TODO:
 * Add support for Ruby respondsTo
 
 Publish 
-1 Announce Boon (basic introduction Sunday 10/21)
-1 Slice article (Monday 10/22)
-1 Cleaned up ByteBuffer (Friday 10/26)
-1 Set slice (Wednesday 10/24)
 
+
+Short term TODO 
+===
+[] create benchmark framework (profile?, time, stack eval)
+[] write up sample for CharBuf usage
+[] write up sample for CharScanner
+[] write String Scanner, splits
+[] Create benchmark comparing common things done in common ways compared to boon
+[x] Announce Boon (basic introduction Sunday 10/21) DONE
+[x] Slice article (Monday 10/22) DONE
+[] Cleaned up ByteBuffer (Friday 10/26) Change to use new CharBuf port of ByteBuf
+[x] Set slice (Wednesday 10/24) DONE
 
 Thoughts? Write me at richard high tower AT g mail dot c-o-m (Rick Hightower).
 

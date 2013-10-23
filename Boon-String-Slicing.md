@@ -6,11 +6,11 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 Java Boon - Subject
 ===
 
-#### Many languages have slice notation (Ruby, Groovy and Python). Boon adds this to Java.####
+#### Many languages have slice notation (Ruby, Groovy and Python). Boon adds this to Java Strings (and collections, and sets, and byte arrays, and...).####
 
 
 
-**Description of code example one sentence**
+**Here are some examples of Boon Java String Slicing**
 ```java
 
 

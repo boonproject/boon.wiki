@@ -31,6 +31,14 @@ Java Boon - Subject
                 idx(letters, -1)  == 'd'
                         || die("-1 index is equal to a");
 
+```
+
+Another way to express idx(letters, -1)  == 'd' is idx(letters, letters.length() - 1) == 'd'!
+
+I prefer the shorter way!
+
+
+```java
 
         worked &=
 
@@ -52,8 +60,11 @@ Java Boon - Subject
                 in('z', letters)
         ) || die("'z' is in letters and 'a' is in letters");
 
+```
 
+Slice Slice Baby!
 
+```java
         letters = "abcd";
 
         worked &=
@@ -76,8 +87,6 @@ Java Boon - Subject
                 slcEnd(letters, 2).equals("ab")
                         || die("");
 
-
-code example 
 ```
 
 Thoughts

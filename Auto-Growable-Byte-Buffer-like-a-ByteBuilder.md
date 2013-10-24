@@ -230,3 +230,15 @@ You can even use the buffer you were just using as in
     ByteBuf buf2 = new ByteBuf.create(bytes); 
 
 ```
+
+This is because no buffer gets copied. ByteBuf writes to the buffer you give it.
+If you want another copy to be given to ByteBuf then do this:
+
+
+```java
+
+    ByteBuf buf2 = new ByteBuf.create( copy(bytes) ); 
+
+```
+
+This is boon after all. :)

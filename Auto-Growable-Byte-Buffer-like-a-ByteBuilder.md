@@ -1,4 +1,16 @@
-Have you ever wanted an easy to use buffer array that grow automatically and/or you can give it a fix size and just add stuff to it? I have. I wrote it too.
+[Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon/wiki). 
+Simple opinionated Java for the novice to expert level Java Programmer.
+**Low Ceremony. High Productivity. A real boon to Java to developers!**
+
+
+Java Boon - Auto Growable Byte Buffer like a ByteBuilder
+===
+
+#### Many languages have slice notation (Ruby, Groovy and Python). Boon adds this to Java.####
+
+
+
+Have you ever wanted an easy to use buffer array that grow automatically and/or you can give it a fix size and just add stuff to it? I have. I wrote one too.
 
 
 Look.. I can write strings to it (it converts them to UTF-8).

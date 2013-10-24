@@ -2,6 +2,8 @@ NOTE: [If you are new to boon, you might want to start here](https://github.com/
 
 Boon has support for all primitive array types (well Facile had it, and boon so far supports Bytes and Chars, but will be getting the rest soon).
 
+(I wrote a ByteBuilder called ByteBuf and it is part of boon see more at [ByteBuf](https://github.com/RichardHightower/boon/wiki/Auto-Growable-Byte-Buffer-like-a-ByteBuilder)).
+
 Boon allows you to manipulate, grow, insert into a byte arrays. It also allows you to do slicing (Python and Ruby style). It does more than that, but more on that later. Java Boon! 
 
 Let's say you have three byte arrays:

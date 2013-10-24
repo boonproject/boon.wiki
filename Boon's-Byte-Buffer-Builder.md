@@ -41,9 +41,9 @@ If you wanted to double the size of a, you could do the following:
 
 ``` java
 
-    a = grow( letters,  21);
+    a = grow( letters);
 
-````
+```
 
 For more examples see the unit test:
 

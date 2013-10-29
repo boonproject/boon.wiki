@@ -204,11 +204,29 @@ Find more details on what I am thinking on this subject at: http://rick-hightowe
 ## Do you dislike Java EE and/or Spring?
 
 No. But we think they are a bit bloated, and complicated. 
+
 Boon is also looking at what is out there now, 
 and deciding what is worth keeping, and if we can improve.
+
+You can use Boon with them. Boon does not compete against them.
 
 
 ## Why Boon?
 
 I want my programming life to be easier so I can focus on providing value instead of screwing around with 50 or so dependencies or a super complicated API, high ceremony API. 
 
+
+## What things does Boon try to avoid?
+
+XML. Annotations. Java EE.
+
+They all have there place but Boon will not have nothing to do with any of them. 
+
+## Do you dislike Ruby?
+
+Sometimes. I like strongly typed languages.
+
+
+## Why not write this in Scala?
+
+I prefer Java.

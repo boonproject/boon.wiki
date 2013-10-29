@@ -6,6 +6,9 @@ Less Java like APIs, and more getting things done quickly APIs.
 If reading a file takes one line of code in Ruby/Python/Groovy, then it will also in Java.
 If slice notation is part of those language, then Boon will have it to.
 
+Part of this is to make lists, maps, and sets feel like they are part of the core language instead of APIs.
+This includes mimicking map literals, list literals, and set literals.
+
 Boon is a Java celebration. Boon is pro Java. 
 
 Reflection, collections, invoke dynamic, unsafe access, slice notation, 
@@ -65,8 +68,8 @@ Boon is a drop-a-jar-file-into-your-project-and-start-using-our-lib lib.
 ### Do you plan on integrating with Jackson?
 
 No. Boon has its own JSON parser and we plan on doing 
-JSON serialization as well as new binary format that is similar 
-to Hessian, Avro, ProtocolBufs, but simpler.
+JSON serialization as well as a new binary format that is similar 
+to Hessian, Avro, ProtocolBufs, but simpler and easier to port.
 
 We also plan on creating a custom configuration format that is not
 XML, and not JSON. It is just for Java configuration, and DI.
@@ -75,19 +78,34 @@ Isn't Jackson faster? It might be. It also might have more features.
 Our plan is to be faster than Jackson. But, we have bigger fish to fry at 
 the moment.
 
-Boon wants to have the fastest JSON parser.
+Boon wants to have the fastest JSON parser and JSON serializer/deserializer.
 
 ## Does boon have a web framework?
 
 No. It is on the roadmap. 
 
-Boon wants to have the lightest weight, all-java, fastest, web framework.
+Boon wants to have the lightest weight, all-Java, fastest, web framework.
 
+Boon favors Vert.x over Java EE. 
+
+
+## Why do you use such short method names?
+We don't. Well we do but only for universal methods.
+
+Universal methods are like operators. Think of the method **idx** as the universal getter/setter.
+
+**idx** is an operator that means index of.
+
+**len** is an operator that means length of.
+
+**slc** is an operator that means slice of.
+
+You can use **len**, **idx**, and **slc** with collections, maps, Java Beans, etc.
 
 ## Does boon have a string manipulation lib?
 
-Yes. There is Str (slice notion, universal methods, common String methods), 
-StringScanner, and Conversions. 
+Yes. There is **org.boon.Str** (slice notion, universal methods, common String methods), 
+**org.boon.StringScanner**, and **org.boon.core.Conversions**. 
 
 We have a lib that does byte searching, char searching and string searching.
 We try to do our searching as close to the metal as possible for speed, and to avoid 
@@ -96,9 +114,9 @@ copying large arrays around.
 Our plan is to have the best, fastest search / string manipulation lib that
 really reduces copies of arrays. 
 
-We have our own ByteScanner, CharScanner, and StringScanner.
+We have our own **ByteScanner**, **CharScanner**, and **StringScanner**.
 
-ByteScanner:
+**ByteScanner**:
 
         byte[] letters =
                 bytes("This is a string ");
@@ -118,7 +136,7 @@ ByteScanner:
         );
        ...
 
-CharScanner:
+**CharScanner**:
 
 
         char[] letters =
@@ -138,7 +156,7 @@ CharScanner:
                 splitted[0]
         );
 
-There is a StringScanner too.
+There is a **StringScanner** too.
 
 We also have our own **CharBuf**, and **ByteBuf** to reduce copies 
 of arrays, and to make dealing with bytes and char arrays easier.
@@ -178,7 +196,19 @@ The first five items go on in parallel for some time.
 3. REST framework, no annotations required, no dependencies, easy to configure, FAST! This one will integrate with Servlet API (Jetty), Vert.x, as well as its own. 100% JSON. No XML. JSON invocation. (April 2014)
 4. Boon universal object serialization format similar to Avro, Hessian, Thrift, and Google protocol Bufs (May 2014). Port this to Ruby, Python, PHP, and create tons, and tons of documentation so it is really easy to use.
 Find more details on what I am thinking on this subject at: http://rick-hightower.blogspot.com/2013/10/dreaming-about-boon-object.html
+5. Get Criteria API to work against SQL (lists, maps only). 
+6. Create SQL serialization/deserialization framework.
 
 
 
-       
+## Do you dislike Java EE and/or Spring?
+
+No. But we think they are a bit bloated, and complicated. 
+Boon is also looking at what is out there now, 
+and deciding what is worth keeping, and if we can improve.
+
+
+## Why Boon?
+
+I want my programming life to be easier so I can focus on providing value instead of screwing around with 50 or so dependencies or a super complicated API, high ceremony API. 
+

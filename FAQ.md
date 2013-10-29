@@ -229,4 +229,21 @@ Sometimes. I like strongly typed languages.
 
 ## Why not write this in Scala?
 
-I prefer Java.
+We prefer Java.
+
+
+## Why not write this in Groovy?
+
+We like Groovy. Groovy already has this stuff in it.
+Groovy is its own language so it is not confined like Boon is.
+Groovy extends the Java language to make JVM development easier.
+Boon writes an easy-to-use set of Java APIs to make JVM development easier.
+Boon will try to do Groovy like things with the confines of Java syntax.
+
+
+## Why not just use Apache Lang and Apache I/O?
+
+Go ahead. More power to you.
+
+Those are great tools.
+

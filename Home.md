@@ -1,4 +1,4 @@
-Java Boon
+Boon Docs
 ====
 
 Simple opinionated Java for the novice to expert level Java Programmer.

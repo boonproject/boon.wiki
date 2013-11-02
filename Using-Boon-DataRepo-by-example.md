@@ -49,7 +49,7 @@ Some house keeping. Let's create a constant for email so we don't keep using it 
 
 ```java
 
-    public static String EMAIL = "email";
+    private static String EMAIL = "email";
 
 ```
 
@@ -125,7 +125,7 @@ Let's print out all of the users.
         putl ( "Example 1: Simple Query using Equals Results", results );
 ```
 
-Boon has two methods puts, and putl. The puts method is like Ruby puts. The putl method puts out lines.
+Boon has two utility methods puts, and putl. The puts method is similar to Ruby puts. The putl method puts out lines per item.
 
 **Output**:
 ```
@@ -147,27 +147,35 @@ Now let's make sure we got what we expected.
 ```
 
 The idx method is a core concept in Boon but not in Boon DataRepo. The idx method indexes things.
+There are quite a few wiki pages on slice notation and indexing in Boon. 
 
+
+Now let's try some different queries on our repo collection, let's try a notEq:
 
 ```java
 
 
-        ////// 2
-        /** Example 2: Simple not query. */
         results =
                 userRepo.query ( notEq( EMAIL, "rick.hightower@foo.com" ) );
 
         putl ( "Example 2: Simple Query using Not Equals Results", results );
+
+```
+
+Now we have to make sure we get users who are not Rick. No one wants Rick. :(
+
+```java
 
         /** Same as results.get(0) */
         User notRick = idx (results, 0);
 
         putl ( notRick );
 
-        /* Make sure we got what we wanted. */
+        /* Make sure we got what we wanted, i.e. no Rick! */
         test |= !Objects.equals (notRick.getEmail (), "rick.hightower@foo.com") ||
                 die( "User Not Rick's email should NOT be equal " +
                         "to 'rick.hightower@foo.com' " );
+```
 
 
         /////// 3

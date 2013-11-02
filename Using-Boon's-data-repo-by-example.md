@@ -272,7 +272,6 @@ If you expect one and only one, then you can use the _**expectOne**_ method and 
 
 
 ```java
-        /////// 6
         /** Example 6: Expect only one item with expectOne(user).firstItem() and we have many. */
 
         try {
@@ -298,122 +297,34 @@ Boon gets indexing and slicing from Python, puts from Ruby and die from Perl. Th
 Let's take a look at our _**User**_ object to show that is is just a plain old Java Object:
 
 **User class for example**
+
 ```java
-package com.examples.security.model;
 
+    package com.examples.security.model;
 
-import org.boon.Boon;
-import org.boon.Str;
+    public class User  {
 
-public class User extends  Subject {
+        public static final Class<User> user = User.class;
 
-    public static final Class<User> user = User.class;
-
-    public static User user (String email) {
-          return new User( email );
-    }
-
-
-    public static User[] users (User... users) {
-         return users;
-    }
-
-    private final String email;
-
-
-    //For serialization only
-    public User () {
-        this.email=null;
-    }
-
-    private User ( final String email ) {
-
-        super ( "User:" + generateSubjectNameFromEmail ( email ));
-
-        this.email = email;
-    }
-
-    public static String  generateSubjectNameFromEmail (final String email) {
-
-        String name = null;
-
-        if (email.endsWith ( ".com" )) {
-            name = "company:" + Str.slc ( email, 0, -4 );
-        } else if ( email.endsWith ( ".org" ) )  {
-            name = "organization:" + Str.slc ( email, 0, -4 );
-        }
-        else {
-            name = "country:" + Str.slc ( email, -2 ) + ":" + Str.slcEnd ( email, -2 );
+        public static User user (String email) {
+              return new User( email );
         }
 
-        name = name.replace('.', '_').replace('@', '-');
 
-        return name;
-    }
+        private final String email;
 
+        ...
 
-    public String getEmail () {
-        return email;
-    }
-
-
-    @Override
-    public String toString () {
-        return "User{" +
-                "email='" + email + '\'' +
-                '}';
-    }
-}
+        public String getEmail () {
+            return email;
+        }
 
 ```
 
 
-Pretty simple POJO.
+User is a pretty simple POJO.
 
-
-
-```java
-
-package com.examples.security.model;
-
-public class Subject {
-
-    public final String name;
-
-
-    public Subject() {
-        name="ROOT";
-    }
-
-
-
-    public Subject(String name) {
-        this.name=name;
-    }
-
-    @Override
-    public boolean equals ( Object o ) {
-        if ( this == o ) return true;
-        if ( !( o instanceof Subject ) ) return false;
-
-        Subject subject = ( Subject ) o;
-
-        if ( name != null ? !name.equals ( subject.name ) : subject.name != null ) return false;
-
-        return true;
-    }
-
-    @Override
-    public int hashCode () {
-        return name != null ? name.hashCode () : 0;
-    }
-}
-
-```
-
-
-Boon DataRepo can work with complex object hierarchies and relationships and it can setup search indexes (TreeMap), lookup indexes (HashMap), non-unique indexes (TreeMap with multi-value), and non unique lookup indexes, but that is for another time. 
-
+_**Boon's data repo**_ can work with complex object hierarchies and relationships and it can setup search indexes (TreeMap), lookup indexes (HashMap), non-unique indexes (TreeMap with multi-value), and non unique lookup indexes, but that is for another time. 
 
 By default Boon works with the fields in the class, but you can instruct it to only use properties (getters and setters). 
 

@@ -328,7 +328,7 @@ _**Boon's data repo**_ can work with complex object hierarchies and relationship
 
 By default Boon works with the fields in the class, but you can instruct it to only use properties (getters and setters). 
 
-Let's see how DataRepo handles composite objects and property access as follows, but first let's define some more classes:
+Let's see how Boon's data repo handles composite objects and property access as follows, but first let's define some more classes:
 
 
 **Email class***
@@ -377,6 +377,8 @@ public class Email {
 
 ```
 
+The new User object does not have a simple email field but a complex email field (Email).
+
 **UserEmail class that uses email instead of a simple string**
 ```java
 package com.examples.model.test;
@@ -400,7 +402,7 @@ public class UserEmail {
 
 ```
 
-Let's set up a repo again, but this time we will only use properties not fields:
+Let's setup a _**repo**_ again, but this time we will only use _properties_ **not** _fields_:
 
 ```java
         boolean ok = true;
@@ -425,10 +427,9 @@ Let's set up a repo again, but this time we will only use properties not fields:
 ```
 
 
-Read the above comments and putl, and puts methods for more instruction.
+Read the above comments and _**putl**_ calls, and _**puts**_ method calls for more instruction.
 
-Next we define our userRepo. Notice that I opted to use the Email.class, and UserEmail.class to show you
-exactly what we are passing. Email.class is the primary key class, and UserEmail.class is the item type.
+Next we define our _**userRepo**_. Notice that I opted to use the _**Email.class**_, and _**UserEmail.class**_ to show you exactly what we are passing. _**Email.class**_ is the **primary key** class, and _**UserEmail.class**_ is the **item** type.
 
 ```java
 
@@ -437,7 +438,7 @@ exactly what we are passing. Email.class is the primary key class, and UserEmail
                                                 Email.class, UserEmail.class );
 ```
 
-Let's add some test data using the repo.add method.
+Let's add some test data using the _**repo.add**_ method.
 
 ```java
 
@@ -447,7 +448,7 @@ Let's add some test data using the repo.add method.
         userRepo.add ( new UserEmail ( "joe@bob.com" ) );
 ```
 
-Now we can query userRepo and look for Bob's email:
+Now we can query _**userRepo**_ and look for Bob's email:
 
 ```java
         UserEmail bob = (UserEmail) userRepo.results (
@@ -455,7 +456,7 @@ Now we can query userRepo and look for Bob's email:
                 .expectOne ().firstItem ();
 ```
 
-Notice that we are using an eqNested operator. So in effect we are looking for the property path of user.email.email. Since the root object of userRepo are users (UserEmail to be precise) then we are looking for root.email.email. 
+Notice that we are using an _**eqNested**_ operator. So in effect we are looking for the property path of _**user.email.email**_. Since the root object of userRepo are users (UserEmail to be precise) then we are looking for _**root.email.email**_. 
 This is because UserEmail has a property of type Email called email, and Email has a property called email.
 
 
@@ -465,9 +466,9 @@ We can test we got the right email address:
         ok |= bob.getEmail ().getEmail ().equals ( "bob@bob.com" ) || die();
 ```
 
-The above is boon for if bob's email's property called email is not equal to bob@bob.com, then die (which just means throw a runtime exception.
+The above is boon speak for if Bob's email's property called _**email**_ is _**not equal**_ to _"bob@bob.com"_, then die (which just means throw a runtime exception).
 
-We can avoid the cast as follows (read putl and comments):
+We can avoid the cast as follows (read _**putl**_ and _**comments**_):
 
 ```java
 
@@ -481,7 +482,7 @@ We can avoid the cast as follows (read putl and comments):
 
 ```
 
-You are not stuck with strings, you can query primitives and any object that implements an equals and hashCode as follows:
+You are not stuck with strings, you can query primitives and any complex object that implements an _**equals**_ method and a _**hashCode**_ method as follows:
 
 ```java
 
@@ -494,13 +495,13 @@ You are not stuck with strings, you can query primitives and any object that imp
         puts("success=", ok);
 ```
 
-Notice we are query with email direct and remember that the email property is not a string but a class called Email that has an equals and a hashCode method.
+Notice you can query with _**email**_ (complex object) direct and remember that the _**email**_ property is not a string but a class called _**Email**_ that has an _**equals**_ and a _**hashCode**_ method.
 
-That is all for part 1. 
+That is all for part 1 as far as examples go (it goes on and on). 
 
-There is a lot more to dataRepo than meets the eye. It can do many things. This was just an introductory article to whet your appetite, and hopefully, you want to learn more.
+There is a lot more to _**dataRepo**_ than meets the eye. It can do many things. This was just an introductory article to whet your appetite, and hopefully, you want to learn more.
 
-Here are some of the classes in the DataRepo package.
+Here are some of the classes in Boon's data repo package.
 
 **Interfaces**
 ```java
@@ -524,10 +525,7 @@ DataRepoException  //Exception class for DataRepo
 ```
 
 
-There is also a Criteria API that works with the DataRepo queries.
-DataRepo queries start by using the index, and then when an item is not in the index or if the index query
-did not fully satisfy the criteria, DataRepo can then use the criteria API to perform the rest in
-a linear search:
+There is also a Criteria API that works with the DataRepo queries. DataRepo queries start by using the index, and then when an item is not in the index or if the index query did not fully satisfy the criteria, DataRepo can then use the criteria API to perform the rest in a linear search:
 
 ```java
 Criteria                 //Criteria
@@ -556,3 +554,4 @@ To learn more see the JavaDocs.
 
 http://richardhightower.github.io/site/javadocs/index.html
 
+Let me know what you think, and if you have issues, please file a bug. 

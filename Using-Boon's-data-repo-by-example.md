@@ -2,8 +2,80 @@
 Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
+What if it were easy to query a complex set of Java objects at runtime? What if there were an API that kept your object indexes (really just TreeMaps, and HashMaps) in sync.? Well then you would have Boon's data repo. This article shows how to use Boon's data repo utilities to query Java objects. This is part one. There can be many, many parts. :)
 
-Java Boon - Getting Started with Boon DataRepo
+Boon's data repo allows you to treat Java collections more like a database at least when it comes to querying the collections. Boon's data repo is not an in-memory database, and cannot substitute arranging your objects into data structures optimized for your application.
+
+If you want to spend your time providing customer value and building your objects and classes and using the Collections API for your data structures, then DataRepo is meant for you. This does not preclude breaking out the Knuth books and coming up with an optimized data structure. It just helps keep the mundane things easy and so you can spend your time making the hard things possible.
+
+This project came out of a need. I was working on a project that planned to store large collection of domain objects in-memory for speed, and somebody asked an all to important question that I overlooked. How are we going to query this data. My answer was we will use the Collections API and the Streaming API. Then I tried to do this... Hmmm... 
+
+I also tired using the JDK 8 stream API on a large data set, and it was slow. (DataRepo works with JDK7 and JDK8). It was a linear search/filter. This is by design, but for what I was doing, it did not work. I needed indexes to support arbitrary queries.
+
+Boon's data repo augments the streaming API.
+
+Boon's data repo does not endeavor to replace the JDK 8 stream API, and in fact it works well with it. Boon's data repo allows you to create indexed collections. The indexes can be anything (it is pluggable).
+
+At this moment in time, the indexes are based on ConcurrentHashMap and ConcurrentSkipListMap.
+
+By design, Boon's data repo works with standard collection libraries. There is no plan to create a set of custom collections. One should be able to plug in Guava, Concurrent Trees or Trove if one desires to do so.
+
+Boon's data repo makes doing index based queries on collections a lot easier.
+
+It provides a simplified API for doing so. It allows linear search for a sense of completion but I recommend using it primarily for using indexes and then using the streaming API for the rest (for type safety and speed).
+
+Let's say you have a method that creates 200,000 employee objects like this:
+
+      List<Employee> employees = TestHelper.createMetricTonOfEmployees(200_000);
+
+So now we have 200,000 employees. Let's search them...
+
+First wrap Employees in a searchable query:
+
+      employees = query(employees);
+
+Now search:
+
+      List<Employee> results = query(employees, eq("firstName", firstName));
+
+So what is the main difference between the above and the stream API?
+
+      employees.stream().filter(emp -> emp.getFirstName().equals(firstName)
+
+About a factor of 20,000% faster to use Boon's DataRepo! Ah the power of HashMaps and TreeMaps. :)
+
+There is an API that looks just like your built-in collections. There is also an API that looks more like a DAO object or a Repo Object.
+
+A simple query with the Repo/DAO object looks like this:
+
+      List<Employee> employees = repo.query(eq("firstName", "Diana"));
+
+A more involved query would look like this:
+
+      List<Employee> employees = repo.query(
+              and(eq("firstName", "Diana"), eq("lastName", "Smith"), eq("ssn", "21785999")));
+Or this:
+
+      List<Employee> employees = repo.query(
+              and(startsWith("firstName", "Bob"), eq("lastName", "Smith"), lte("salary", 200_000),
+                      gte("salary", 190_000)));
+
+Or even this:
+
+      List<Employee> employees = repo.query(
+              and(startsWith("firstName", "Bob"), eq("lastName", "Smith"), between("salary", 190_000, 200_000)));
+
+Or if you want to use JDK 8 stream API, this works with it not against it:
+
+      int sum = repo.query(eq("lastName", "Smith")).stream().filter(emp -> emp.getSalary()>50_000)
+              .mapToInt(b -> b.getSalary())
+              .sum();
+
+The above would be much faster if the number of employees was quite large. It would narrow down the employees whose name started with Smith and had a salary above 50,000. Let's say you had 100,000 employees and only 50 named Smith so now you narrow to 50 quickly by using the index which effectively pulls 50 employees out of 100,000, then we do the filter over just 50 instead of the whole 100,000.
+
+
+
+Java Boon - Getting Started with Boon DataRepo Step by Step
 ===
 
 #### Using Boon DataRepo by example ####

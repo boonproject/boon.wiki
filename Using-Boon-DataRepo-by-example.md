@@ -122,7 +122,7 @@ The method userRepo.query returns a java.util.List of Users.
  
 Let's print out all of the users.
 ```java
-        putl ( "Example 1: Simple Query using Equals Results", results );
+        putl ( "Simple Query using Equals Results", results );
 ```
 
 Boon has two utility methods puts, and putl. The puts method is similar to Ruby puts. The putl method puts out lines per item.
@@ -147,10 +147,10 @@ Now let's make sure we got what we expected.
 ```
 
 The idx method is a core concept in Boon but not in Boon DataRepo. The idx method indexes things.
-There are quite a few wiki pages on slice notation and indexing in Boon. 
+There are quite a few wiki pages on slice notation and indexing in the Boon wiki. 
 
 
-Now let's try some different queries on our repo collection, let's try a notEq:
+Now let's try some different queries on our repo collection, let's try a notEq criteria:
 
 ```java
 
@@ -158,13 +158,48 @@ Now let's try some different queries on our repo collection, let's try a notEq:
         results =
                 userRepo.query ( notEq( EMAIL, "rick.hightower@foo.com" ) );
 
-        putl ( "Example 2: Simple Query using Not Equals Results", results );
 
 ```
 
+There are many criteria operators in DataRepo, here is partial list:
+
+```java 
+
+static Group	        and(Criteria... expressions) 
+static Criterion	between(java.lang.Class clazz, java.lang.Object name, java.lang.String svalue, java.lang.String svalue2) 
+static Criterion	between(java.lang.Object name, java.lang.Object value, java.lang.Object value2) 
+static Criterion	between(java.lang.Object name, java.lang.String svalue, java.lang.String svalue2) 
+static Criterion	contains(java.lang.Object name, java.lang.Object value) 
+static Criterion	empty(java.lang.Object name) 
+static Criterion	endsWith(java.lang.Object name, java.lang.Object value) 
+static Criterion	eq(java.lang.Object name, java.lang.Object value) 
+static Criterion	eqNested(java.lang.Object value, java.lang.Object... path) 
+static Criterion	gt(java.lang.Object name, java.lang.Object value) 
+static Criterion	gt(java.lang.Object name, java.lang.String svalue) 
+static Criterion	gte(java.lang.Object name, java.lang.Object value) 
+static Criterion	implementsInterface(java.lang.Class<?> cls) 
+static Criterion	in(java.lang.Object name, java.lang.Object... values) 
+static Criterion	instanceOf(java.lang.Class<?> cls) 
+static Criterion	isNull(java.lang.Object name) 
+static Criterion	lt(java.lang.Object name, java.lang.Object value) 
+static Criterion	lte(java.lang.Object name, java.lang.Object value) 
+static Not	        not(Criteria expression) 
+static Criterion	notContains(java.lang.Object name, java.lang.Object value) 
+static Criterion	notEmpty(java.lang.Object name) 
+static Criterion	notEq(java.lang.Object name, java.lang.Object value) 
+static Criterion	notIn(java.lang.Object name, java.lang.Object... values) 
+static Criterion	notNull(java.lang.Object name) 
+static Group	        or(Criteria... expressions) 
+static Criterion	startsWith(java.lang.Object name, java.lang.Object value) 
+static Criterion	typeOf(java.lang.String className) 
+```
+
+We will not cover them all. Let's continue our notEq example.
 Now we have to make sure we get users who are not Rick. No one wants Rick. :(
 
 ```java
+
+        putl ( "Simple Query using Not Equals Results", results );
 
         /** Same as results.get(0) */
         User notRick = idx (results, 0);
@@ -176,47 +211,60 @@ Now we have to make sure we get users who are not Rick. No one wants Rick. :(
                 die( "User Not Rick's email should NOT be equal " +
                         "to 'rick.hightower@foo.com' " );
 ```
+The above shows that Rick is not in the results of the not Rick query. :)
+
+**output**
+```
+    [User{email='bob.jones@foo.com'}, User{email='sam.jones@google.com'}]
+
+    User{email='bob.jones@foo.com'}
+
+```
+
+Sometimes, you know that you only want one result from a query or sometimes you just want one result period.
+For they you use the results method which return a ResultSet as follows:
+
+```java
+
+        rick = userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) ).firstItem ();
+
+```
+
+Notice that we are using userRepo.results(...).firstItem() to get one item instead of a list of items.
+
+What if we only expect one item and only one item then we would use a results(...).expectOne().firstItem as follows:
 
 
-        /////// 3
-        /** Example 3: Simple query using ResultSet.firstItem. */
-        rick =
-                userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) ).firstItem ();
-        putl ( "Example 3: Simple query using ResultSet.firstItem", rick );
-
-
-                /* Make sure we got what we wanted. */
-        test |= Objects.equals (rick.getEmail (), "rick.hightower@foo.com") ||
-                die( "Rick's email not equal to 'rick.hightower@foo.com' " );
-
-
-
-        /////// 4
-        /** Example 4: Expect only one item with expectOne().firstItem() . */
+```java
         rick =  (User)     //expectOne is not generic
                 userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) )
                         .expectOne ().firstItem ();
-        putl ( "Example 4: Simple query using ResultSet.expectOne().firstItem", rick );
 
+```
 
-                /* Make sure we got what we wanted. */
-        test |= Objects.equals (rick.getEmail (), "rick.hightower@foo.com") ||
-                die( "Rick's email not equal to 'rick.hightower@foo.com' " );
+Notice that we have to use a cast. You can use results with selects, which means you can select any part of an object so firstItem may not always return user. If you don't want to cast, you can use the following form.
 
-
-
-        /////// 5
-        /** Example 5: Expect only one item with expectOne(user).firstItem() . */
+```java
         rick =  userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) )
                 .expectOne (user).firstItem ();
-        putl ( "Example 5: Simple query using ResultSet.expectOne(user).firstItem", rick );
+
+```
+
+Notice we pass user to expectOne (user is of type Class<User> and is set to User.class).
+
+You could write the above like this:
+```java
+        rick =  userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) )
+                .expectOne (User.class).firstItem ();
+
+```
+
+I prefer having types that are easier on the eyes since they get used a bit in DataRepo. 
+
+If you expect on and only one, the you can use the expectOne method and if there are more than one item or zero, it will throw an exception demonstrated as follows:
 
 
-                /* Make sure we got what we wanted. */
-        test |= Objects.equals (rick.getEmail (), "rick.hightower@foo.com") ||
-                die( "Rick's email not equal to 'rick.hightower@foo.com' " );
-
-
+```java
         /////// 6
         /** Example 6: Expect only one item with expectOne(user).firstItem() and we have many. */
 
@@ -226,28 +274,221 @@ Now we have to make sure we get users who are not Rick. No one wants Rick. :(
 
             rick =  userRepo.results ( notEq ( EMAIL, "rick.hightower@foo.com" ) )
                     .expectOne (user).firstItem ();
+
             die("We should never get here!");
 
         } catch (DataRepoException ex) {
             puts ("success for Example 6");
         }
 
+```
 
-        runComponentClassTestForIssue ();
+By the way, you have seen this die(...) method use. It basically just throws an exception. It is a boon helper method. Boon got the die concept from Perl (http://perldoc.perl.org/functions/die.html). Boon endeavors to take good ideas from other languages, and keep them to make a productive sets of APIs.
 
+
+Let's take a look at our User object to show that is is just a plain old Java Object:
+
+**User class for example**
+```java
+package com.examples.security.model;
+
+
+import org.boon.Boon;
+import org.boon.Str;
+
+public class User extends  Subject {
+
+    public static final Class<User> user = User.class;
+
+    public static User user (String email) {
+          return new User( email );
+    }
+
+
+    public static User[] users (User... users) {
+         return users;
+    }
+
+    private final String email;
+
+
+    //For serialization only
+    public User () {
+        this.email=null;
+    }
+
+    private User ( final String email ) {
+
+        super ( "User:" + generateSubjectNameFromEmail ( email ));
+
+        this.email = email;
+    }
+
+    public static String  generateSubjectNameFromEmail (final String email) {
+
+        String name = null;
+
+        if (email.endsWith ( ".com" )) {
+            name = "company:" + Str.slc ( email, 0, -4 );
+        } else if ( email.endsWith ( ".org" ) )  {
+            name = "organization:" + Str.slc ( email, 0, -4 );
+        }
+        else {
+            name = "country:" + Str.slc ( email, -2 ) + ":" + Str.slcEnd ( email, -2 );
+        }
+
+        name = name.replace('.', '_').replace('@', '-');
+
+        return name;
+    }
+
+    public static void main (String... args) {
+
+          String email = "richardhightower@gmail.com";
+          Boon.puts (email, generateSubjectNameFromEmail ( email ));
+
+          String email2 = "marcomilk@gmail.com.br";
+          Boon.puts (email2, generateSubjectNameFromEmail ( email2 ));
 
     }
 
-    private static void runComponentClassTestForIssue () {
-        //TESTS
-
-        putl ("EXAMPLE: Simple Composite Object query example",
-                "See com.examples.model.test",
-                "See Email and UserEmail classes",
-                "__________________________________________"
-            );
 
 
+    public String getEmail () {
+        return email;
+    }
+
+
+    @Override
+    public String toString () {
+        return "User{" +
+                "email='" + email + '\'' +
+                '}';
+    }
+}
+
+```
+
+```java
+
+package com.examples.security.model;
+
+public class Subject {
+
+    public final String name;
+
+
+    public Subject() {
+        name="ROOT";
+    }
+
+
+
+    public Subject(String name) {
+        this.name=name;
+    }
+
+    @Override
+    public boolean equals ( Object o ) {
+        if ( this == o ) return true;
+        if ( !( o instanceof Subject ) ) return false;
+
+        Subject subject = ( Subject ) o;
+
+        if ( name != null ? !name.equals ( subject.name ) : subject.name != null ) return false;
+
+        return true;
+    }
+
+    @Override
+    public int hashCode () {
+        return name != null ? name.hashCode () : 0;
+    }
+}
+
+```
+
+
+Boon DataRepo can work with complex object hierarchies and relationships and it can setup search indexes (TreeMap), lookup indexes (HashMap), non-unique indexes (TreeMap with multi-value), and non unique lookup indexes, but that is for another time. 
+
+
+By default Boon works with the fields in the class, but you can instruct it to only use properties (getters and setters). 
+
+Let's see how DataRepo handles composite objects and property access as follows, but first let's define some more classes:
+
+
+**Email class***
+```java
+package com.examples.model.test;
+
+public class Email {
+
+
+    private String content;
+
+    public String getEmail () {
+        return content;
+    }
+
+    public void setEmail ( String content ) {
+        this.content = content;
+    }
+
+    public Email ( String content ) {
+        this.content = content;
+    }
+
+
+
+    public Email (  ) {
+    }
+
+    @Override
+    public boolean equals ( Object o ) {
+        if ( this == o ) return true;
+        if ( !( o instanceof Email ) ) return false;
+
+        Email email = ( Email ) o;
+
+        if ( content != null ? !content.equals ( email.content ) : email.content != null ) return false;
+
+        return true;
+    }
+
+    @Override
+    public int hashCode () {
+        return content != null ? content.hashCode () : 0;
+    }
+}
+
+```
+
+**UserEmail class that uses email instead of a simple string**
+```java
+package com.examples.model.test;
+
+
+
+public class UserEmail {
+
+    private Email email;
+
+    public UserEmail ( String email ) {
+
+        this.email = new Email ( email ) ;
+
+    }
+
+    public Email getEmail () {
+        return email;
+    }
+}
+
+```
+
+Let's set up a repo again, but this time we will only use properties not fields:
+
+```java
         boolean ok = true;
 
         RepoBuilder repoBuilder = Repos.builder ();
@@ -267,36 +508,68 @@ Now we have to make sure we get users who are not Rick. No one wants Rick. :(
         //You can index component objects if you want
         repoBuilder.nestedIndex ( "email", "email" );
 
+```
+
+
+Read the above comments and putl, and puts methods for more instruction.
+
+Next we define our userRepo. Notice that I opted to use the Email.class, and UserEmail.class to show you
+exactly what we are passing. Email.class is the primary key class, and UserEmail.class is the item type.
+
+```java
 
         /** Create a repo of type String.class and User.class */
         final Repo<Email, UserEmail> userRepo = repoBuilder.build (
                                                 Email.class, UserEmail.class );
+```
 
+Let's add some test data using the repo.add method.
+
+```java
 
         puts("Adding three test objects for bob, sam and joe ");
         userRepo.add ( new UserEmail ( "bob@bob.com" ) );
         userRepo.add ( new UserEmail ( "sam@bob.com" ) );
         userRepo.add ( new UserEmail ( "joe@bob.com" ) );
+```
 
+Now we can query userRepo and look for Bob's email:
 
-        putl("Query using nested query Repo.eqNested()");
+```java
         UserEmail bob = (UserEmail) userRepo.results (
                     eqNested ( "bob@bob.com", "email", "email" ) )
                 .expectOne ().firstItem ();
+```
 
+Notice that we are using an eqNested operator. So in effect we are looking for the property path of user.email.email. Since the root object of userRepo are users (UserEmail to be precise) then we are looking for root.email.email. 
+This is because UserEmail has a property of type Email called email, and Email has a property called email.
+
+
+We can test we got the right email address:
+
+```java
         ok |= bob.getEmail ().getEmail ().equals ( "bob@bob.com" ) || die();
+```
 
+The above is boon for if bob's email's property called email is not equal to bob@bob.com, then die (which just means throw a runtime exception.
+
+We can avoid the cast as follows (read putl and comments):
+
+```java
 
         putl("Avoid the cast with using nested query Repo.eqNested(UserEmail.class)");
 
-        //NOT IN JDK7 Branch yet , but there is a generic version coming
         bob = userRepo.results ( eqNested ( "bob@bob.com", "email", "email" ) )
                 .expectOne (UserEmail.class).firstItem ();
 
 
         ok |= bob.getEmail ().getEmail ().equals ( "bob@bob.com" ) || die();
 
+```
 
+You are not stuck with strings, you can query primitives and any object that implements an equals and hashCode as follows:
+
+```java
 
         Email email = new Email ( "bob@bob.com" );
         bob = (UserEmail) userRepo.results ( eq ( EMAIL, email ) )
@@ -305,14 +578,68 @@ Now we have to make sure we get users who are not Rick. No one wants Rick. :(
         ok |= bob.getEmail ().getEmail ().equals ( "bob@bob.com" ) || die();
 
         puts("success=", ok);
-
-
-        putl("__________________________________________",
-             "__________________________________________",
-             "__________________________________________");
-
-
-    }
-
-}
 ```
+
+Notice we are query with email direct and remember that the email property is not a string but a class called Email that has an equals and a hashCode method.
+
+That is all for part 1. 
+
+There is a lot more to dataRepo than meets the eye. It can do many things. This was just an introductory article to whet your appetite, and hopefully, you want to learn more.
+
+Here are some of the classes in the DataRepo package.
+
+**Interfaces**
+```java
+Bag                    //Like a java.util.List
+CollectionDecorator    //Decorates built-in collecitons to add indexes and searches
+Filter                 //The filter interface
+LookupIndex            //LookupIndex implemented with HashMaps or equiv
+ObjectEditor           //Abilty to edit fields and peform Select Queries against collecitons
+Repo                   //Like a data repo but uses collections api to sync one or more indexes
+RepoBuilder            //Allows you to build a Repo, setup indexes, etc.
+ResultSet              //The results from a query.
+SearchableCollection   //A collection that is searchable.
+```
+
+**Classes**
+```
+Collections   //converts regular collections to SearchableCollections with indexes to/for
+Repos         //Helper class for creating RepBuilders
+
+DataRepoException  //Exception class for DataRepo
+```
+
+
+There is also a Criteria API that works with the DataRepo queries.
+DataRepo queries start by using the index, and then when an item is not in the index or if the index query
+did not fully satisfy the criteria, DataRepo can then use the criteria API to perform the rest in
+a linear search:
+
+```java
+Criteria                 //Criteria
+CriteriaFactory          //Criteria Factory, we say this earlier, eq, notEq, etc.
+Criterion                //Concrete classes
+Criterion.PrimitiveCriterion //Primitive criteria to avoid wrappers and lots of temp objects
+Group                   //Group of Criteria, Group is also a Criteria so it is nested
+Group.And               //And criteria together
+Group.Or                //Or Criteria
+Not                     //Inverse the logic
+ProjectedSelector       //Perform projections over a Criteria
+QueryFactory            //Create queries
+Selector                //Selectors like SQL select
+Sort                    //Define how you want the data Sorted
+Update                  //Ability to select and update objects based on criteria
+```
+
+**Enums**
+```java
+Grouping
+Operator
+SortType
+```
+
+To learn more see the JavaDocs.
+
+http://richardhightower.github.io/site/javadocs/index.html
+
+

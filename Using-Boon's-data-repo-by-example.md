@@ -164,7 +164,7 @@ Now let's try some different queries on our repo collection, let's try a _**notE
 
 
 
-There are many criteria operators in DataRepo, here is partial list:
+There are many criteria operators in Boon's data repo, here is partial list:
 
 ```java 
 
@@ -326,7 +326,231 @@ User is a pretty simple POJO.
 
 _**Boon's data repo**_ can work with complex object hierarchies and relationships and it can setup search indexes (TreeMap), lookup indexes (HashMap), non-unique indexes (TreeMap with multi-value), and non unique lookup indexes, but that is for another time. 
 
-By default Boon works with the fields in the class, but you can instruct it to only use properties (getters and setters). 
+Just to give you an idea of what a _**Repo**_ can do. A _**Repo**_ is an _**ObjectEditor**_ and a _**SearchableCollection**_ which can produce _**ResultSets**_ so it has the following method:
+
+```java
+void	updateByFilter(java.util.List<Update> values, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, byte value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, char value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, double value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, float value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, int value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, long value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, java.lang.Object value, Criteria... expressions) 
+void	updateByFilter(java.lang.String property, short value, Criteria... expressions) 
+void	updateByFilterUsingValue(java.lang.String property, java.lang.String value, Criteria... expressions) 
+
+void	addAll(ITEM... items) 
+void	addAll(java.util.List<ITEM> items) 
+void	addAllAsync(java.util.Collection<ITEM> items) 
+boolean	compareAndIncrement(KEY key, java.lang.String property, byte compare) 
+boolean	compareAndIncrement(KEY key, java.lang.String property, int compare) 
+boolean	compareAndIncrement(KEY key, java.lang.String property, long compare) 
+boolean	compareAndIncrement(KEY key, java.lang.String property, short compare) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, byte compare, byte value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, char compare, char value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, double compare, double value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, float compare, float value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, int compare, int value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, long compare, long value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, java.lang.Object compare, java.lang.Object value) 
+boolean	compareAndUpdate(KEY key, java.lang.String property, short compare, short value) 
+ITEM	get(KEY key) 
+byte	getByte(ITEM item, java.lang.String property) 
+char	getChar(ITEM item, java.lang.String property) 
+double	getDouble(ITEM item, java.lang.String property) 
+float	getFloat(ITEM item, java.lang.String property) 
+int	getInt(ITEM item, java.lang.String property) 
+KEY	getKey(ITEM item) 
+long	getLong(ITEM item, java.lang.String property) 
+java.lang.Object	getObject(ITEM item, java.lang.String property) 
+short	getShort(ITEM item, java.lang.String property) 
+<T> T	getValue(ITEM item, java.lang.String property, java.lang.Class<T> type) 
+void	modify(ITEM item) 
+void	modify(ITEM item, java.lang.String property, byte value) 
+void	modify(ITEM item, java.lang.String property, char value) 
+void	modify(ITEM item, java.lang.String property, double value) 
+void	modify(ITEM item, java.lang.String property, float value) 
+void	modify(ITEM item, java.lang.String property, int value) 
+void	modify(ITEM item, java.lang.String property, long value) 
+void	modify(ITEM item, java.lang.String property, java.lang.Object value) 
+void	modify(ITEM item, java.lang.String property, short value) 
+void	modify(ITEM item, Update... values) 
+void	modifyAll(java.util.Collection<ITEM> items) 
+void	modifyAll(ITEM... items) 
+void	modifyByValue(ITEM item, java.lang.String property, java.lang.String value) 
+void	put(ITEM item) 
+byte	readByte(KEY key, java.lang.String property) 
+char	readChar(KEY key, java.lang.String property) 
+double	readDouble(KEY key, java.lang.String property) 
+float	readFloat(KEY key, java.lang.String property) 
+int	readInt(KEY key, java.lang.String property) 
+long	readLong(KEY key, java.lang.String property) 
+byte	readNestedByte(KEY key, java.lang.String... properties) 
+char	readNestedChar(KEY key, java.lang.String... properties) 
+double	readNestedDouble(KEY key, java.lang.String... properties) 
+float	readNestedFloat(KEY key, java.lang.String... properties) 
+int	readNestedInt(KEY key, java.lang.String... properties) 
+long	readNestedLong(KEY key, java.lang.String... properties) 
+short	readNestedShort(KEY key, java.lang.String... properties) 
+java.lang.Object	readNestedValue(KEY key, java.lang.String... properties) 
+java.lang.Object	readObject(KEY key, java.lang.String property) 
+short	readShort(KEY key, java.lang.String property) 
+<T> T	readValue(KEY key, java.lang.String property, java.lang.Class<T> type) 
+void	removeAll(ITEM... items) 
+void	removeAllAsync(java.util.Collection<ITEM> items) 
+void	removeByKey(KEY key) 
+void	update(KEY key, java.lang.String property, byte value) 
+void	update(KEY key, java.lang.String property, char value) 
+void	update(KEY key, java.lang.String property, double value) 
+void	update(KEY key, java.lang.String property, float value) 
+void	update(KEY key, java.lang.String property, int value) 
+void	update(KEY key, java.lang.String property, long value) 
+void	update(KEY key, java.lang.String property, java.lang.Object value) 
+void	update(KEY key, java.lang.String property, short value) 
+void	update(KEY key, Update... values) 
+void	updateByValue(KEY key, java.lang.String property, java.lang.String value)
+void	addLookupIndex(java.lang.String name, LookupIndex<?,?> si) 
+void	addSearchIndex(java.lang.String name, SearchIndex<?,?> si) 
+java.util.List<ITEM>	all() 
+int	count(KEY key, java.lang.String property, byte value) 
+int	count(KEY key, java.lang.String property, char value) 
+int	count(KEY key, java.lang.String property, double value) 
+int	count(KEY key, java.lang.String property, float value) 
+int	count(KEY key, java.lang.String property, int value) 
+int	count(KEY key, java.lang.String property, long value) 
+int	count(KEY key, java.lang.String property, java.lang.Object value) 
+int	count(KEY key, java.lang.String property, short value) 
+boolean	delete(ITEM item) 
+ITEM	get(KEY key) 
+KEY	getKey(ITEM item) 
+void	invalidateIndex(java.lang.String property, ITEM item) 
+<T> T	max(KEY key, java.lang.String property, java.lang.Class<T> type) 
+double	maxDouble(KEY key, java.lang.String property) 
+int	maxInt(KEY key, java.lang.String property) 
+long	maxLong(KEY key, java.lang.String property) 
+java.lang.Number	maxNumber(KEY key, java.lang.String property) 
+java.lang.String	maxString(KEY key, java.lang.String property) 
+<T> T	min(KEY key, java.lang.String property, java.lang.Class<T> type) 
+double	minDouble(KEY key, java.lang.String property) 
+int	minInt(KEY key, java.lang.String property) 
+long	minLong(KEY key, java.lang.String property) 
+java.lang.Number	minNumber(KEY key, java.lang.String property) 
+java.lang.String	minString(KEY key, java.lang.String property) 
+java.util.List<ITEM>	query(Criteria... expressions) 
+java.util.List<java.util.Map<java.lang.String,java.lang.Object>>	query(java.util.List<Selector> selectors, Criteria... expressions) 
+void	query(Visitor<KEY,ITEM> visitor, Criteria... expressions) 
+java.util.List<java.util.Map<java.lang.String,java.lang.Object>>	queryAsMaps(Criteria... expressions) 
+void	removeByKey(KEY key) 
+ResultSet<ITEM>	results(Criteria... expressions) 
+java.util.List<ITEM>	sortedQuery(Sort sortBy, Criteria... expressions) 
+java.util.List<java.util.Map<java.lang.String,java.lang.Object>>	sortedQuery(Sort sortBy, java.util.List<Selector> selectors, Criteria... expressions) 
+java.util.List<ITEM>	sortedQuery(java.lang.String sortBy, Criteria... expressions) 
+java.util.List<java.util.Map<java.lang.String,java.lang.Object>>	sortedQuery(java.lang.String sortBy, java.util.List<Selector> selectors, Criteria... expressions) 
+void	sortedQuery(Visitor<KEY,ITEM> visitor, Sort sortBy, Criteria... expressions) 
+void	sortedQuery(Visitor<KEY,ITEM> visitor, java.lang.String sortBy, Criteria... expressions) 
+void	validateIndex(java.lang.String property, ITEM item) 
+```
+
+Here is what a ResultSet produces from results: 
+
+```java
+package org.boon.datarepo;
+
+public interface ResultSet<T> extends Iterable<T> {
+
+    ResultSet expectOne();
+
+
+    <EXPECT> ResultSet <EXPECT> expectOne(Class<EXPECT> clz);
+
+
+    ResultSet expectMany();
+
+    ResultSet expectNone();
+
+    ResultSet expectOneOrMany();
+
+    ResultSet removeDuplication();
+
+    ResultSet sort(Sort sort);
+
+    Collection<T> filter(Criteria criteria);
+
+    ResultSet<List<Map<String, Object>>> select(Selector... selectors);
+
+    int[] selectInts(Selector selector);
+
+    float[] selectFloats(Selector selector);
+
+    short[] selectShorts(Selector selector);
+
+    double[] selectDoubles(Selector selector);
+
+    byte[] selectBytes(Selector selector);
+
+    char[] selectChars(Selector selector);
+
+    Object[] selectObjects(Selector selector);
+
+    <OBJ> OBJ[] selectObjects(Class<OBJ> cls, Selector selector);
+
+    <OBJ> ResultSet<OBJ> selectObjectsAsResultSet(Class<OBJ> cls, Selector selector);
+
+
+    Collection<T> asCollection();
+
+    String asJSONString();
+
+    List<Map<String, Object>> asListOfMaps();
+
+    List<T> asList();
+
+    Set<T> asSet();
+
+    List<PlanStep> queryPlan();
+
+    T firstItem();
+
+    Map<String, Object> firstMap();
+
+    String firstJSON();
+
+    int firstInt(Selector selector);
+
+    float firstFloat(Selector selector);
+
+    short firstShort(Selector selector);
+
+    double firstDouble(Selector selector);
+
+    byte firstByte(Selector selector);
+
+    char firstChar(Selector selector);
+
+    Object firstObject(Selector selector);
+
+    <OBJ> OBJ firstObject(Class<OBJ> cls, Selector selector);
+
+
+    List<T> paginate(int start, int size);
+
+    List<Map<String, Object>> paginateMaps(int start, int size);
+
+    String paginateJSON(int start, int size);
+
+    //Size can vary if you allow duplication.
+    //The size can change after removeDuplication.
+    int size();
+
+
+}
+
+```
+
+Also _**ObjectEditor**_ is a _**Bag**_ and _**SearchableColleciton**_ is a _**java.util.Collection**_ so _**Repo**_ is a _**Bag**_ and a _**Collection**_ too. The point is to say that you could write a book on what a _**Repo**_ does. It does not do it all (in fact it is just an interface), but it does a lot with containment and delegation (compose-able objects) that form a _**Repo**_. A _**Repo**_ is just a collection that allows queries through indexes (HashMap, TreeMap).
+
+By default Boon works with the _**fields**_ in the class, but you can instruct it to only use _**properties**_ (getters and setters). 
 
 Let's see how Boon's data repo handles composite objects and property access as follows, but first let's define some more classes:
 

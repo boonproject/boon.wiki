@@ -8,7 +8,7 @@ Java Boon - Getting Started with Boon DataRepo
 
 #### Using Boon DataRepo by example ####
 
-Boon DataRepo allows you to quickly query complex trees of Java objects that are stored inside
+Boon's data repo allows you to quickly query complex trees of Java objects that are stored inside
 of Java collections.
 
 Let's start with some simple examples.
@@ -44,7 +44,7 @@ import static org.boon.criteria.CriteriaFactory.notEq;
 
 We will create a repository of user objects and then perform some basic queries against them.
 
-Some house keeping. Let's create a constant for email so we don't keep using it over an over.
+Some house keeping. Let's create a constant for _**email**_ so we don't keep using it over an over.
 
 
 ```java
@@ -65,8 +65,9 @@ Let's get going.
 
 ```
 
-Next create a repo builder that creates a user repo. User is a sample domain object. 
-A repo is core concept in Boon DataRepo. Think of a repo as a collection that allows queries.
+Next create a repo builder that creates a _**user repo**_. _**User**_ is a sample domain object, and it has one property called _**email**_. 
+
+A _**repo**_ is core concept in Boon data repo. Think of a _**repo**_ as a _**collection**_ that allows queries. The queries can be very fast as they use _**search indexes**_ (TreeMap), and _**lookup indexes**_ (HashMap).
 
 ```java
        
@@ -77,7 +78,7 @@ A repo is core concept in Boon DataRepo. Think of a repo as a collection that al
 
 The above creates a repo whose primary key is the property email.
 
-Next we create a repo of that has a key of type String.class and an item class of a User.class.
+Next we create a _**repo**_ of that has a key of type _**String.class**_ and an item class of a _**User.class**_.
 
 ```java
 
@@ -85,7 +86,7 @@ Next we create a repo of that has a key of type String.class and an item class o
    
 ```
 
-The above creates the userRepo using the builder. Note that Typ.string is just equal to String.class.
+The above creates the _**userRepo**_ using the builder. Note that _**Typ.string**_ is just equal to _**String.class**_.
 
 Now lets add some users to our repo so we can test it out.
 
@@ -98,10 +99,10 @@ Now lets add some users to our repo so we can test it out.
 
 ```
 
-The method user is a static method from the class User. I will show you that in a second.
-List.list is a helper method that creates java.util.ArrayList (see wiki for more detail on Boon).
+The method _**user**_ is a static method from the class **User**. I will show you that in a second.
+_**List.list**_ is a helper method that creates _**java.util.List**_ (see wiki for more detail on Boon).
 
-The userRepo allows you to add a list of users to it with addAll as follows:
+The _**userRepo**_ allows you to add a list of users to it with the _**addAll**_ method as follows:
 
 ```java
         userRepo.addAll ( users );
@@ -110,7 +111,7 @@ The userRepo allows you to add a list of users to it with addAll as follows:
 Now that we have a repo with users let's run some queries against it.
 
 
-Here is a query using the eq criteria.
+Here is a query using the _**eq**_ criteria.
 
 ```java
         List<User> results =
@@ -118,14 +119,14 @@ Here is a query using the eq criteria.
 
 ```
 
-The method userRepo.query returns a java.util.List of Users.
+The method _**userRepo.query**_ returns a _**java.util.List**_ of Users.
  
 Let's print out all of the users.
 ```java
         putl ( "Simple Query using Equals Results", results );
 ```
 
-Boon has two utility methods puts, and putl. The puts method is similar to Ruby puts. The putl method puts out lines per item.
+Boon has two utility methods _**puts**_, and _**putl**_. The _**puts**_ method is similar to Ruby puts. The _**putl**_ method puts out lines per item.
 
 **Output**:
 ```
@@ -146,11 +147,11 @@ Now let's make sure we got what we expected.
 
 ```
 
-The idx method is a core concept in Boon but not in Boon DataRepo. The idx method indexes things.
-There are quite a few wiki pages on slice notation and indexing in the Boon wiki. 
+The _**idx**_ method is a core concept in Boon but not in Boon data repo. The _**idx**_ method indexes things.
+There are quite a few wiki pages on _**slice notation**_ and _**indexing**_ in the Boon wiki. 
 
 
-Now let's try some different queries on our repo collection, let's try a notEq criteria:
+Now let's try some different queries on our repo collection, let's try a _**notEq**_ criteria:
 
 ```java
 
@@ -160,6 +161,8 @@ Now let's try some different queries on our repo collection, let's try a notEq c
 
 
 ```
+
+
 
 There are many criteria operators in DataRepo, here is partial list:
 
@@ -194,7 +197,11 @@ static Criterion	startsWith(java.lang.Object name, java.lang.Object value)
 static Criterion	typeOf(java.lang.String className) 
 ```
 
-We will not cover them all. Let's continue our notEq example.
+We will not cover them all in detail, but you can guess what they do by their name. 
+
+Let's continue our _**notEq**_ example.
+
+
 Now we have to make sure we get users who are not Rick. No one wants Rick. :(
 
 ```java
@@ -222,7 +229,7 @@ The above shows that Rick is not in the results of the not Rick query. :)
 ```
 
 Sometimes, you know that you only want one result from a query or sometimes you just want one result period.
-For they you use the results method which return a ResultSet as follows:
+For that you use the results method which return a ResultSet as follows:
 
 ```java
 
@@ -230,9 +237,9 @@ For they you use the results method which return a ResultSet as follows:
 
 ```
 
-Notice that we are using userRepo.results(...).firstItem() to get one item instead of a list of items.
+Notice that we are using _**userRepo.results(...).firstItem() **_to get one item instead of a list of items.
 
-What if we only expect one item and only one item then we would use a results(...).expectOne().firstItem as follows:
+What if we only expect one item and only one item then we would use a _**results(...).expectOne().firstItem()**_ as follows:
 
 
 ```java
@@ -242,7 +249,7 @@ What if we only expect one item and only one item then we would use a results(..
 
 ```
 
-Notice that we have to use a cast. You can use results with selects, which means you can select any part of an object so firstItem may not always return user. If you don't want to cast, you can use the following form.
+Notice that we have to use a cast. You can use _**results**_ with _**selects**_, which means you can select any part of an object so _**firstItem**_ may not always return user. If you don't want to cast, you can use the following form.
 
 ```java
         rick =  userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) )
@@ -250,18 +257,18 @@ Notice that we have to use a cast. You can use results with selects, which means
 
 ```
 
-Notice we pass user to expectOne (user is of type Class<User> and is set to User.class).
+Notice we pass user to _**expectOne**_ (_**user**_ is of type Class<User> and is set to _**User.class**_).
 
-You could write the above like this:
+You could write the above like this instead:
 ```java
         rick =  userRepo.results ( eq ( EMAIL, "rick.hightower@foo.com" ) )
                 .expectOne (User.class).firstItem ();
 
 ```
 
-I prefer having types that are easier on the eyes since they get used a bit in DataRepo. 
+I prefer having types that are easier on the eyes since they get used a bit in Boon data repo support. 
 
-If you expect on and only one, the you can use the expectOne method and if there are more than one item or zero, it will throw an exception demonstrated as follows:
+If you expect one and only one, then you can use the _**expectOne**_ method and if there are more than one item or zero items, then it will throw an exception demonstrated as follows:
 
 
 ```java
@@ -283,10 +290,12 @@ If you expect on and only one, the you can use the expectOne method and if there
 
 ```
 
-By the way, you have seen this die(...) method use. It basically just throws an exception. It is a boon helper method. Boon got the die concept from Perl (http://perldoc.perl.org/functions/die.html). Boon endeavors to take good ideas from other languages, and keep them to make a productive sets of APIs.
+By the way, you have seen this _**die(...)**_ method use. It basically just throws a runtime exception. It is a boon helper method. Boon got the _**die**_ concept from Perl (http://perldoc.perl.org/functions/die.html). Boon endeavors to take good ideas from other languages, and keep them to make a productive sets of APIs.
+
+Boon gets indexing and slicing from Python, puts from Ruby and die from Perl. There is more to come. Boon's older brother was called EasyJava (later named Facile), and EasyJava/Facile borrow many more ideas from Perl, Python and Ruby. But EasyJava/Facile were more experimental whilst Boon is better designed and meant to be curated and used on projects. Boon is not new per se. Boon is an evolution of DataRepo, EasyJava/Facile and Crank. When Boon grows up, it will be a very capable library. But I digress....
 
 
-Let's take a look at our User object to show that is is just a plain old Java Object:
+Let's take a look at our _**User**_ object to show that is is just a plain old Java Object:
 
 **User class for example**
 ```java
@@ -342,17 +351,6 @@ public class User extends  Subject {
         return name;
     }
 
-    public static void main (String... args) {
-
-          String email = "richardhightower@gmail.com";
-          Boon.puts (email, generateSubjectNameFromEmail ( email ));
-
-          String email2 = "marcomilk@gmail.com.br";
-          Boon.puts (email2, generateSubjectNameFromEmail ( email2 ));
-
-    }
-
-
 
     public String getEmail () {
         return email;
@@ -368,6 +366,11 @@ public class User extends  Subject {
 }
 
 ```
+
+
+Pretty simple POJO.
+
+
 
 ```java
 
@@ -641,5 +644,4 @@ SortType
 To learn more see the JavaDocs.
 
 http://richardhightower.github.io/site/javadocs/index.html
-
 

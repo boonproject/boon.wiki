@@ -3,10 +3,17 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
 
-Java Boon - Getting Started with DataRepo
+Java Boon - Getting Started with Boon DataRepo
 ===
 
-#### Using DataRepo by example ####
+#### Using Boon DataRepo by example ####
+
+Boon DataRepo allows you to quickly query complex trees of Java objects that are stored inside
+of Java collections.
+
+Let's start with some simple examples.
+
+First here are the imports:
 
 ```java
 
@@ -35,7 +42,9 @@ import static org.boon.criteria.CriteriaFactory.notEq;
 
 ```
 
-Some house keeping:
+We will create a repository of user objects and then perform some basic queries against them.
+
+Some house keeping. Let's create a constant for email so we don't keep using it over an over.
 
 
 ```java
@@ -56,8 +65,8 @@ Let's get going.
 
 ```
 
-Create a repo builder that creates a user repo. User is a sample domain object. 
-A repo is  core concept in Boon DataRepo. Think of a repo as a collection that allows queries.
+Next create a repo builder that creates a user repo. User is a sample domain object. 
+A repo is core concept in Boon DataRepo. Think of a repo as a collection that allows queries.
 
 ```java
        
@@ -105,7 +114,7 @@ Here is a query using the eq criteria.
 
 ```java
         List<User> results =
-                userRepo.query ( eq( EMAIL, "rick.hightower@foo.com") );
+                userRepo.query ( eq ( EMAIL, "rick.hightower@foo.com") );
 
 ```
 
@@ -118,7 +127,13 @@ Let's print out all of the users.
 
 Boon has two methods puts, and putl. The puts method is like Ruby puts. The putl method puts out lines.
 
+**Output**:
+```
+    [User{email='rick.hightower@foo.com'}]
+```
 
+
+Now let's make sure we got what we expected.
 ```java
 
 
@@ -128,6 +143,13 @@ Boon has two methods puts, and putl. The puts method is like Ruby puts. The putl
         /* Make sure we got what we wanted. */
         test |= Objects.equals (rick.getEmail (), "rick.hightower@foo.com") ||
                 die( "Rick's email not equal to 'rick.hightower@foo.com' " );
+
+```
+
+The idx method is a core concept in Boon but not in Boon DataRepo. The idx method indexes things.
+
+
+```java
 
 
         ////// 2

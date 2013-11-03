@@ -23,7 +23,7 @@ Add the following dependency
     </dependency>
 
 
-To work with the new defunct JDK 7 branch (master is now JDK 7)
+To work with the now defunct JDK 7 branch (master is now JDK 7)
 ```
 $ git clone -b JDK7 https://github.com/RichardHightower/boon.git boonJDK7
 $ cd boonJD7
@@ -32,7 +32,7 @@ $ mvn clean install
 Warning the name of the artifactid is boonJDK7 for branch JDK7.
 
 
-
+**GOLDEN BRANCH**
 To work with the stable (build works, and a fresh git pull was done to verify it):
 
 

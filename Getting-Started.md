@@ -22,3 +22,39 @@ Add the following dependency
          <version>1.0-SNAPSHOT</version>
     </dependency>
 
+
+```
+$ git clone https://github.com/RichardHightower/boon.git boon
+Cloning into 'boon'...
+remote: Counting objects: 2011, done.
+remote: Compressing objects: 100% (761/761), done.
+remote: Total 2011 (delta 706), reused 1982 (delta 677)
+Receiving objects: 100% (2011/2011), 865.56 KiB | 440.00 KiB/s, done.
+Resolving deltas: 100% (706/706), done.
+Checking connectivity... done
+
+$ cd boon
+$ setjdk 1.7
+java version "1.7.0_45"
+Java(TM) SE Runtime Environment (build 1.7.0_45-b18)
+Java HotSpot(TM) 64-Bit Server VM (build 24.45-b08, mixed mode)
+
+$ mvn clean install
+...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 14.667s
+[INFO] Finished at: Sun Nov 03 13:57:29 PST 2013
+[INFO] Final Memory: 15M/253M
+[INFO] ------------------------------------------------------------------------
+
+
+```
+
+We have tried to keep it ported to windows, but we don't always test.
+It worked with Windows as of November 1st, 2013.
+You can opt to skip tests. The tests that fail under windows are the I/O tests
+due to C:\\ stuff. They should be fixed. The fix is just to get them to compile
+under Windows. The auto path-ing can/should and does fail under Windows.
+Essentially there are features that are only meant for Unix.

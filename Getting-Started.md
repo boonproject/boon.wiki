@@ -17,10 +17,30 @@ Drop the jar file into your project and follow the examples in the wiki.
 Add the following dependency
 
     <dependency>
-         <groupId>boon</groupId>
+         <groupId>org.boon</groupId>
          <artifactId>boon</artifactId>
          <version>1.0-SNAPSHOT</version>
     </dependency>
+
+
+To work with the new defunct JDK 7 branch (master is now JDK 7)
+```
+$ git clone -b JDK7 https://github.com/RichardHightower/boon.git boonJDK7
+$ cd boonJD7
+$ mvn clean install
+```
+Warning the name of the artifactid is boonJDK7 for branch JDK7.
+
+
+
+To work with the stable (build works, and a fresh git pull was done to verify it):
+
+
+```
+$ git clone -b golden https://github.com/RichardHightower/boon.git boonGold
+$ cd boonGold
+$ mvn clean install
+```
 
 
 ### Last build test

@@ -393,6 +393,8 @@ Zoom in on this from the last listing...
 
 ```java
 
+public class ChannelManager ...
+
     @Override
     public final boolean isWriterWaiting () {
         return TRANSFER_QUEUE_WRITER_WAITING_CHECK &&
@@ -406,7 +408,131 @@ The _**LinkedTransferQueue**_ is a http://docs.oracle.com/javase/7/docs/api/java
 
 The _**TransferQueue**_ is a concurrent queue. _**TransferQueue**_ allows producers, _**InputHandler**_ in our case, to wait for consumers, _**BatchWriter**_ in our case, to receive elements, _**ByteBuf**_. 
 
-_**TransferQueue**_ are useful where the producers can transfer directly to the consumer if the consumer is waiting. We will show this later in this example. :) This allows our producer (InputHandler) to ask if the writer is waiting or if the writer gets behind just enqueue ByteBuf instances on the channel. The _**TransferQueue**_ has non-blocking and time-out versions of tryTransfer available. Most importantly for us the _**TransferQueue**_ has the _**hasWaitingConsumer()**_, so we can if there are any consumer threads waiting for items. It is like a reverse peek. 
+_**TransferQueue**_  is used so producers can transfer directly to the consumer if the consumer is waiting. We will show this later in this example. :) This allows our producer (InputHandler) to ask if the writer is waiting or if the writer gets behind just enqueue _**ByteBuf**_ instances on the channel. The _**TransferQueue**_ has non-blocking and time-out versions of _**tryTransfer**_ available. Most importantly for us the _**TransferQueue**_ has the _**hasWaitingConsumer()**_, so we can if there are any consumer threads waiting for items. It is like a reverse peek. A _**TransferQueue**_ can be capacity bound, but  _**LinkedTransferQueue**_ is not. _**LinkedTransferQueue**_ will not block waiting for available space when you offer, which can be good or bad depending on what you are looking for. :) Like _**SynchronousQueue**_, _**put**_ and _**transfer**_ (and offer) are synonyms. I digress.
 
-"""
-Like other blocking queues, a TransferQueue may be capacity bounded. If so, an attempted transfer operation may initially block waiting for available space, and/or subsequently block waiting for reception by a consumer. Note that in a queue with zero capacity, such as SynchronousQueue, put and transfer are effectively synonymous."""
+Let's return to the _**ChannelManager**_. In a loop that is running in a thread, we do this:
+
+```java
+
+public class ChannelManager ...
+
+    /**
+     * This is the main processing loop for the batch writer processing.
+     */
+    private void processWrites () {
+
+        while ( true ) {
+            try {
+
+                manageInputWriterChannel ();
+
+
+            } catch ( InterruptedException e ) {
+
+                if ( determineIfWeShouldExit () ) {
+                    break;
+                }
+
+            }
+        }
+    }
+
+```
+
+This loop will run as long as true is true. :) No but really... it will not. It can be interrupted. 
+If it is, we check a flag, if the flag is set, we exit the loop. :)
+
+But that is not the interesting part is it. Let's look at manageInputWriterChannel.
+
+```java
+
+public class ChannelManager ...
+
+
+    /**
+     * Queue and batch writer main logic.
+     * This is where the magic happens.
+     *
+     * @throws InterruptedException
+     */
+    private void manageInputWriterChannel () throws InterruptedException {
+        ByteBuf dataToWriteToFile;
+        dataToWriteToFile = inputChannel.poll ();  //no wait
+
+        //If it is null, it means the inputChannel is empty and we need to flush.
+        if ( dataToWriteToFile == null ) {
+            queueEmptyMaybeFlush ();
+            dataToWriteToFile = inputChannel.poll ();
+        }
+
+
+        //If it is still null, this means that we need to wait
+        //for more items to show up in the inputChannel.
+        if ( dataToWriteToFile == null ) {
+            dataToWriteToFile = waitForNextDataToWrite ();
+        }
+
+        //We have to check for null again because we could have been interrupted.
+        if ( dataToWriteToFile != null ) {
+            //Write it
+            writer.nextBufferToWrite ( dataToWriteToFile );
+            //Then give it back
+            recycleChannel.offer ( dataToWriteToFile );
+
+        }
+    }
+ 
+```
+
+
+
+```java
+public class ChannelManager ...
+
+    private void manageInputWriterChannel () throws InterruptedException {
+...
+        ByteBuf dataToWriteToFile;
+        dataToWriteToFile = inputChannel.poll ();  //no wait
+
+        //If it is null, it means the inputChannel is empty and we need to flush.
+        if ( dataToWriteToFile == null ) {
+            queueEmptyMaybeFlush ();
+            dataToWriteToFile = inputChannel.poll ();
+        }
+...
+```
+
+
+
+
+```java
+public class ChannelManager ...
+
+    private void manageInputWriterChannel () throws InterruptedException {
+...
+        //If it is still null, this means that we need to wait
+        //for more items to show up in the inputChannel.
+        if ( dataToWriteToFile == null ) {
+            dataToWriteToFile = waitForNextDataToWrite ();
+        }
+...
+```
+
+
+
+
+```java
+public class ChannelManager ...
+
+    private void manageInputWriterChannel () throws InterruptedException {
+...
+        //We have to check for null again because we could have been interrupted.
+        if ( dataToWriteToFile != null ) {
+            //Write it
+            writer.nextBufferToWrite ( dataToWriteToFile );
+            //Then give it back
+            recycleChannel.offer ( dataToWriteToFile );
+
+        }
+```
+

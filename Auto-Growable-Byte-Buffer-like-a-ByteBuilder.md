@@ -524,9 +524,9 @@ public class ChannelManager ...
 ...
 ```
 
-Now we check again to see if dataToWriteToFile is null. Come to think of it, I don't have to do this because the interruption would either exit the loop or reset at the top of the loop. Hmmm... For now I check again to see if the queue results were null (which should be impossible for a take operations not shown yet).
+Now we check again to see if _**dataToWriteToFile**_ is null. Come to think of it, I don't have to do this because the interruption would either exit the loop or reset at the top of the loop. Hmmm... For now, I check again to see if the queue results were null (which should be impossible for a _**take**_ operations not shown yet).
 
-Then if dataToWriteToFile is not null, we know we have some data to send so we send it.
+Then if _**dataToWriteToFile**_ is not null, we know we have some data to send so we send it.
 
 
 ```java
@@ -544,6 +544,8 @@ public class ChannelManager ...
         }
 ```
 
+The writer is an instance of _**BatchWriter**_ which we cover later.
+
 Let me break that down further:
 
 
@@ -559,4 +561,137 @@ public class ChannelManager ...
             recycleChannel.offer ( dataToWriteToFile );
 ```
 
-We call writer _**nextBufferToWrite**_ which writes the data to the operating system (no flush). Then.... honey do list just came up. I will be back.
+We call writer _**nextBufferToWrite**_ which writes the data to the operating system (no flush). 
+Let's look at the logic behind _**queueEmptyMaybeFlush**_.
+
+My mantra of make it configurable comes into play. Depending on the speed on the disk and how you have the OS setup (like are you using a RAM disk), auto flushing does not make sense.
+
+Without further ado, I present _**queueEmptyMaybeFlush**_:
+
+```java
+
+    /**
+     * Periodic force flush. We can turn off periodic flushing and allow the OS
+     * to decide best time to sync to disk for speed.
+     * (Not much difference in speed on OSX).
+     */
+    private final static boolean PERIODIC_FORCE_FLUSH
+            = Boolean.parseBoolean ( System.getProperty (
+            "my.cool.company.PERIODIC_FORCE_FLUSH", "true" ) );
+
+
+    /**
+     * Force flush if queue is empty after this many mili-seconds.
+     */
+    private final static long FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS
+            = Long.parseLong ( System.getProperty (
+            "NFL.USER_DATA_TRACKER_SERVER.FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS", "40" ) );
+
+     /**
+     * If we detect that the in-coming transfer queue channel is empty
+     * then it could be an excellent time to sync to disk.
+     */
+    private void queueEmptyMaybeFlush () {
+        if ( PERIODIC_FORCE_FLUSH ) {
+            long currentTime = time.get ();
+            /* Try not to flush more than once every x times per mili-seconds time period. */
+            if ( ( currentTime - lastFlushTime ) > FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS ) {
+                writer.syncToDisk (); //could take 100 ms to 1 second
+                lastFlushTime = time.get ();
+                this.numberOfFlushesTotal.incrementAndGet ();
+            }
+        }
+    }
+```
+
+I think you can get it from the docs. Remember that _**queueEmptyMaybeFlush**_ only gets called when our queue is empty. We can turn off the flush with _**PERIODIC_FORCE_FLUSH**_ getting set to false. (I leave it on. I like data safety. Then we see if it has been 40 ms (( currentTime - lastFlushTime ) > _**FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS**_ where constant is 40). Then we record the last flush time so we don't call this over and over again for spiky requests. The time is an atomic long that gets incremented to the current time every 40ms. We don't flush in another thread so that only one thread is using the output stream.
+
+Adding the 40 ms delay for flushes was about a 40% improvement from doing flushes merely when the input queue was empty. You can reduce this for greater data safety to 5ms. I recommend having some batching time. Remember the OS will write the data as fast as it can, but flushing just forces the OS to sync to disk. Some applications can either set this very high or turn it off. In practice there should not be much difference between a 40ms flush time out and straight writes with no flush so always use some flush rate for data safety.
+
+Let's close our _**ByteBuf**_ example as follows:
+
+Let's take a look at the _**BatchWriter**_ 
+```java
+...
+public class BatchWriter...
+
+    @Override
+    public void nextBufferToWrite ( final ByteBuf bufferOut ) {
+        final int size = bufferOut.len ();
+        final byte[] bytes = bufferOut.readForRecycle ();
+
+        write ( bytes, size );
+...
+
+...
+    }
+
+    private void write ( final byte[] bytes, int size ) {
+
+        initOutputStreamIfNeeded ();
+        try {
+            outputStream.write ( bytes, 0, size );
+        } catch ( IOException e ) {
+            diagnose ();
+            Exceptions.handle ( "Unable to write out the bytes to the outputstream " + fileName, e );
+        }
+
+    }
+
+
+    private void initOutputStream () {
+        ...
+        try {
+            ...
+            outputStream = streamCreator ();
+            ...
+        } catch ( Exception ex ) {
+            Exceptions.handle ( ex );
+        }
+    }
+
+
+    protected OutputStream streamCreator () throws Exception {
+        return Files.newOutputStream ( IO.path ( fileName ) ) ;
+    }
+
+```
+
+The _**BatchWriter**_ does not know the _**ChannelManger**_ exists.
+The reason there are three methods to write out the file is because the actual implementation does file flip over if the file gets too big, tracks bytes that were written total, bytes written per file, number of flushes, etc. The reason there are two methods to create an output stream is so subclasses can use a different output stream if needed, and so the unit tests can trigger exceptional cases.
+
+Let's briefly cover the methods we used from ByteBuf for this example:
+
+```java
+
+BatchWriter.java
+
+        final int size = bufferOut.len ();
+        final byte[] bytes = bufferOut.readForRecycle ();
+
+...
+ InputHandler.java
+
+    /** Current output buffer. */
+    private ByteBuf buffer = ByteBuf.create ( BUFFER_OUT_SIZE_MAX );
+    ...
+        buffer.add( (byte)'[');
+
+ChannelManager.java
+
+    public final ByteBuf allocateBuffer ( int size ) {
+
+        ByteBuf spentBuffer = recycleChannel.poll ();
+        if ( spentBuffer == null ) {
+            spentBuffer = ByteBuf.create ( size );
+        }
+        return spentBuffer;
+    }
+
+
+```
+
+The last one is the key to success of this application. The _**InputHanlder**_ uses the _**ChannelManager**_ to allocate the byte buffer so if there is already a byte buffer that the writer is done with then we just use that one instead of creating large byte arrays and then throwing them away. If there is not one in the _**recycleChannel**_ (_**TransferQueue**_), then just create one. Eventually the system self balances and there are just enough buffers in the queue to handle all size of traffic spikes.
+
+Anyway.. I just thought of an improvement or two while writing this up.
+

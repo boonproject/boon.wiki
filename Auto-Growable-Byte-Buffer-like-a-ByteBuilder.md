@@ -266,6 +266,10 @@ Can you use ByteBuf on a project that handles millions and millions of requests 
 
 Let's say you are handling a JSON auditing system for a large finance company and you want to write the JSON messages to the file system where it can later be put into SOLR or MongoDB or just stored and dumped on to Hadoop. You just want to collect the raw JSON quickly. 
 
+Check this out for some background information on high-speed I/O in Java read these: 
+
+1. http://rick-hightower.blogspot.com/2013/11/fastet-java-io-circa-2013-writing-large.html
+2. http://mechanical-sympathy.blogspot.com/2011/12/java-sequential-io-performance.html
 
 Here is a recipe.
 
@@ -757,3 +761,5 @@ Too legit. Too legit to quit!
 
 If this concept makes it into Boon, I am considering calling it the IOHammer :).
 
+
+http://rick-hightower.blogspot.com/2013/11/fastet-java-io-circa-2013-writing-large.html

@@ -487,7 +487,10 @@ public class ChannelManager ...
  
 ```
 
+Let's get all MC Hammer on this and "break it down". "Break it down! (Crazy bridge) Stop, Hammer time!
+You can't touch this. Break it down!  Stop, Hammer time! My, my, my music hits me so hard. Makes me say 'Oh my Lord. Thank you for blessing me. With a mind to rhyme and two hype feet! It feels good, when you know you're down. A super dope homeboy from the Oaktown. And I'm known as such. And this is a beat, uh, you can't touch"
 
+Break down. We _**poll**_ the _**inputChannel**_ (_**TrqnsferQueue**_). A _**poll**_ is non-blocking (no wait) and can return _**null**_. If it is _**null**_, then now might be a good time to _**flush**_ the writer so call _**queueEmptyMaybeFlush**_() (covered later).
 
 ```java
 public class ChannelManager ...
@@ -506,7 +509,7 @@ public class ChannelManager ...
 ```
 
 
-
+If the _**poll**_ results were _**null**_ then we can wait since our queue is empty so we call _**waitForNextDataToWrite**_ () covered later. The important concept is that we don't have to wait and do nothing. We can flush while we are waiting. We could also implement a small spin lock on _**poll**_. I tried this but did not see any gains for my app so I took it out as it made the code harder to understand. 
 
 ```java
 public class ChannelManager ...
@@ -521,7 +524,9 @@ public class ChannelManager ...
 ...
 ```
 
+Now we check again to see if dataToWriteToFile is null. Come to think of it, I don't have to do this because the interruption would either exit the loop or reset at the top of the loop. Hmmm... For now I check again to see if the queue results were null (which should be impossible for a take operations not shown yet).
 
+Then if dataToWriteToFile is not null, we know we have some data to send so we send it.
 
 
 ```java
@@ -539,3 +544,19 @@ public class ChannelManager ...
         }
 ```
 
+Let me break that down further:
+
+
+```java
+public class ChannelManager ...
+
+    private void manageInputWriterChannel () throws InterruptedException {
+...
+            //Write it
+            writer.nextBufferToWrite ( dataToWriteToFile );
+
+            //Then give it back
+            recycleChannel.offer ( dataToWriteToFile );
+```
+
+We call writer _**nextBufferToWrite**_ which writes the data to the operating system (no flush). Then.... honey do list just came up. I will be back.

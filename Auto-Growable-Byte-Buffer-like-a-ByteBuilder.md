@@ -693,5 +693,52 @@ ChannelManager.java
 
 The last one is the key to success of this application. The _**InputHanlder**_ uses the _**ChannelManager**_ to allocate the byte buffer so if there is already a byte buffer that the writer is done with then we just use that one instead of creating large byte arrays and then throwing them away. If there is not one in the _**recycleChannel**_ (_**TransferQueue**_), then just create one. Eventually the system self balances and there are just enough buffers in the queue to handle all size of traffic spikes.
 
-Anyway.. I just thought of an improvement or two while writing this up.
+```java
+...
+class ChannelManager...
 
+    /**
+     * If we don't have any data, and we have flushed,
+     * then we can wait on the queue. There is no sense spin-locking.
+     * The take() call will block until there is something to do.
+     *
+     * @return the next byte buffer.
+     * @throws InterruptedException
+     */
+    private ByteBuf waitForNextDataToWrite () throws InterruptedException {
+        ByteBuf dataToWriteToFile;
+        dataToWriteToFile = inputChannel.take ();  //wait until it is not null
+
+        return dataToWriteToFile;
+    }
+
+
+```
+
+The above just calls _**take**_ which will block forever until something else comes on the input channel queue. This is ok because this gets called after we do the _**flush**_ so there is nothing the writer can do if there is nothing to write and we have already called flush if it was in the 40 ms time period.
+
+Anyway.. I just thought of an improvement or two while writing this up. It could be the case that 40 ms flush window did not expire when this got called but there is some data to flush (less than 40 ms worth but some).
+A better way to implement the above would be a _**poll**_ with a timeout as follows:
+
+
+```java
+    /**
+     * If we don't have any data, and we have flushed,
+     * then we can wait on the queue. There is no sense spin-locking.
+     * The poll(time, timeunit) call will block until there is something to do
+     * or until the timeout.
+     *
+     * @return the next byte buffer.
+     * @throws InterruptedException
+     */
+    private ByteBuf waitForNextDataToWrite () throws InterruptedException {
+        ByteBuf dataToWriteToFile;
+
+        dataToWriteToFile =
+                inputChannel.poll (FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS, 
+                        TimeUnit.MILLISECONDS);
+
+        return dataToWriteToFile;
+    }
+
+```

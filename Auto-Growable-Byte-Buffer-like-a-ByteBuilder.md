@@ -262,14 +262,11 @@ This is boon after all. :)
 ### Will it scale?
 
 
-Can you use ByteBuf on a project that handles millions and millions of requests?
-Can you use ByteBuf to write very large files?
-Does it scale?
+Can you use ByteBuf on a project that handles millions and millions of requests and needs to write 200MB to 300MB per second? Can you use ByteBuf to write very large files? Does it scale? Yes it does.
+
+Let's say you are handling a JSON auditing system for a large finance company and you want to write the JSON messages to the file system where it can later be put into SOLR or MongoDB or just stored and dumped on to Hadoop. You just want to collect the raw JSON quickly. 
 
 
-Yes it does.
-
-Let's say you are handling JSON posts and you want to write them to disk.
 Here is a recipe.
 
 ```java
@@ -295,7 +292,7 @@ class InputHandler...
         buffer.add( (byte)',');
         buffer.add( ""+ time () );     //add time stamp
         buffer.add( (byte)',');
-        buffer.add( str(desc) ); //add desc with quotes for valid JSON
+        buffer.add( str( desc ) ); //add desc with quotes for valid JSON
         buffer.add( (byte)',');
         buffer.add ( bodyOfPost );
         buffer.add( "]\n");
@@ -304,9 +301,9 @@ class InputHandler...
 
 The API is easy. It has one add method. Remember to cast char to byte if you want a byte. :)
 When dealing with high-speed I/O, always makes buffer sizes configurable.
-Running an app on an EC2 extra large is not the same as your MacBook Pro or your high-end server rack with NAS SCSI bad ass fibre array of massive disk gak. 
+Running an app on an EC2 extra large is not the same as your MacBook Pro or your high-end server rack with NAS SCSI bad-as$ fibre array of massive disk gak. 
 
-Now instead of writing directly, you put the buffer (ByteBuf) on a transfer queue:
+Now instead of writing directly, you put the buffer (_**ByteBuf**_) on a transfer queue:
 
 ```java
 
@@ -320,8 +317,7 @@ class InputHandler...
         }
 
 ```
-The buffer (ByteBuf) is not created directly, but instead we ask the channelManager for it. The ChannelManager 
-just manages the two queues. 
+The buffer (ByteBuf) is not created directly, but instead we ask the _**channelManager**_ for it. The _**ChannelManager**_  just manages the two queues. 
 
 Another good trick if you have a staging area in Amazon EC2 is write to a RAM disk and have another process move from the RAM disk staging area to long term ESB and even zip push to EC2 S3. 
 You can also purchase extra IOPs and buy a high end I/O instance like a EC2 quadruple extra large.
@@ -330,15 +326,16 @@ are very fast. Use Java for what it is good for and then let battle hardened Uni
 But I digress.
 
 
-The key to the above is the InputHandler does not send the buffer to the writer unless the writer is ready.
-Just keep building it up. The bigger the better within reason. This way when the writer thread has the buffer,
-there is a long time before the writer needs to coordinate. Thread coordination and hand off are key to making this work. You don't want threads hanging around doing nothing and you don't want a lot of thread syncing.
+The key to the above is the _**InputHandler**_ does not send the buffer to the writer unless the writer is ready.
 
-The key to a lot of this is the new JDK 7 TransferQueue. It is a queue with some important extra methods.
-Let's take a look at the channel manager.
+Just keep building it up. The bigger the better (within reason). This way when the writer thread has the buffer, there is a long time before the writer needs to coordinate. Thread coordination and hand off are key to making this work. You don't want threads hanging around doing nothing and you don't want a lot of thread syncing.
+
+The key to a lot of this is the new JDK 7 _**TransferQueue**_. It is a queue with some important extra methods.
+
+Let's take a look at the _**channelManager**_.
 
 ```java
-
+...
 public class ChannelManager ...
 
     /**
@@ -349,15 +346,14 @@ public class ChannelManager ...
      * Byte buffers that have been received from HTTP post, but not written to disk.
      */
     private final TransferQueue<ByteBuf> inputChannel = new LinkedTransferQueue<> ();
-
-
+    ...
 ```
 
-There is a queue for buffers to be written, and then there is a return queue for spent buffers. A spent buffer is one that have already been written to disk. The writer writes from one queue and then returns the spent buffer to the other.
+There is a queue for buffers to be written, and then there is a return queue for spent buffers. A spent buffer is one that has already been written to disk. The writer writes from one queue and then returns the spent buffer to the other.
 
 Pretty simple. You could use the JDK ByteBuffer. However, _**ByteBuf**_ is good enough and much, much easier to use. _**ByteBuf**_ allows you to auto-grow your buffer so you don't have to worry so much about hitting a limit. (You can of course create it so that it does not do this, but I find the ease of use is worth the price.) Let's continue.
 
-One very important key to high-speed I/O is to remember that not all servers have the same performance overhead, and not all apps need the same level of data safety. Make it configurable. Make it configurable. Make it configurable. It is easier to tune if you have a few levers to pull. I don't want to be repetitive, but make it configurable.
+One very important key to high-speed I/O is to remember that not all servers have the same performance overhead, and not all apps need the same level of data safety. Make it configurable. _Make it configurable._ _**Make it configurable!**_. It is easier to tune if you have a few levers to pull. I don't want to be repetitive, but make it configurable. :)
 
 ```java
 
@@ -388,7 +384,7 @@ public class ChannelManager ...
 
 ```
 
-Turning the writer check off is a 5% increase on average in throughput, as there is less thread coordination, but there is more chance of losing data (slightly more, you could lose up to BUFFER_OUT_SIZE_MAX in an outage). Also until you reach BUFFER_OUT_SIZE_MAX, the writer never sees the bytes if you turn this off. You could implement a 40 ms timeout that forces the InputHandler to send what it has every 40 ms if it hasn't already done so in the last 40 ms and this would limit the chance of loss w/o the 5% throughput cost, but I leave that as an exercise for the reader. The 5% loss was acceptable for my applications, and not worth the extra complexity.
+Turning the "_**writer**_ check is ready" off is a 5% increase on average in throughput, as there is less thread coordination, but there is more chance of losing data (slightly more, you could lose up to _**BUFFER_OUT_SIZE_MAX**_ in an outage). Also until you reach _**BUFFER_OUT_SIZE_MAX**_, the writer never sees the bytes if you turn this off. You could implement a 40 ms timeout that forces the _**InputHandler**_ to send what it has every 40 ms if it hasn't already done so in the last 40 ms and this would limit the chance of loss w/o the 5% throughput cost, but I leave that as an exercise for the reader. The 5% loss was acceptable for my applications, and not worth the extra complexity.
 
 Let's continue.
 
@@ -411,7 +407,7 @@ The _**LinkedTransferQueue**_ is a http://docs.oracle.com/javase/7/docs/api/java
 
 The _**TransferQueue**_ is a concurrent queue. _**TransferQueue**_ allows producers, _**InputHandler**_ in our case, to wait for consumers, _**BatchWriter**_ in our case, to receive elements, _**ByteBuf**_. 
 
-_**TransferQueue**_  is used so producers can transfer directly to the consumer if the consumer is waiting. We will show this later in this example. :) This allows our producer (InputHandler) to ask if the writer is waiting or if the writer gets behind just enqueue _**ByteBuf**_ instances on the channel. The _**TransferQueue**_ has non-blocking and time-out versions of _**tryTransfer**_ available. Most importantly for us the _**TransferQueue**_ has the _**hasWaitingConsumer()**_, so we can if there are any consumer threads waiting for items. It is like a reverse peek. A _**TransferQueue**_ can be capacity bound, but  _**LinkedTransferQueue**_ is not. _**LinkedTransferQueue**_ will not block waiting for available space when you offer, which can be good or bad depending on what you are looking for. :) Like _**SynchronousQueue**_, _**put**_ and _**transfer**_ (and offer) are synonyms. I digress.
+_**TransferQueue**_  is used so producers can transfer directly to the consumer if the consumer is waiting. We will show this later in this example. :) This allows our producer (_**InputHandler**_) to ask if the writer is waiting or if the writer gets behind just enqueue _**ByteBuf**_ instances on the channel. The _**TransferQueue**_ has non-blocking and time-out versions of _**tryTransfer**_ available. Most importantly for us the _**TransferQueue**_ has the _**hasWaitingConsumer()**_, so we can if there are any consumer threads waiting for items. It is like a reverse peek. A _**TransferQueue**_ can be capacity bound, but  _**LinkedTransferQueue**_ is not. _**LinkedTransferQueue**_ will not block waiting for available space when you offer, which can be good or bad depending on what you are looking for. :) Like _**SynchronousQueue**_, _**put**_ and _**transfer**_ (and offer) are synonyms. I digress.
 
 Let's return to the _**ChannelManager**_. In a loop that is running in a thread, we do this:
 
@@ -444,8 +440,9 @@ public class ChannelManager ...
 
 This loop will run as long as true is true. :) No but really... it will not. It can be interrupted. 
 If it is, we check a flag, if the flag is set, we exit the loop. :)
+I don't cover the timers or the flag check here at all but it is easy to implement with java.util.concurrent. Thank you Dough Leah.
 
-But that is not the interesting part is it. Let's look at manageInputWriterChannel.
+But that is not the interesting part is it. Let's look at _**manageInputWriterChannel**_.
 
 ```java
 
@@ -487,10 +484,10 @@ public class ChannelManager ...
  
 ```
 
-Let's get all MC Hammer on this and "break it down". "Break it down! (Crazy bridge) Stop, Hammer time!
+Let's get all MC Hammer on this and "break it down". "Break it down!  STOP! Hammer time!
 You can't touch this. Break it down!  Stop, Hammer time! My, my, my music hits me so hard. Makes me say 'Oh my Lord. Thank you for blessing me. With a mind to rhyme and two hype feet! It feels good, when you know you're down. A super dope homeboy from the Oaktown. And I'm known as such. And this is a beat, uh, you can't touch"
 
-Break down. We _**poll**_ the _**inputChannel**_ (_**TrqnsferQueue**_). A _**poll**_ is non-blocking (no wait) and can return _**null**_. If it is _**null**_, then now might be a good time to _**flush**_ the writer so call _**queueEmptyMaybeFlush**_() (covered later).
+Code break down. We _**poll**_ the _**inputChannel**_ (_**TrqnsferQueue**_). A _**poll**_ is non-blocking (no wait) and can return _**null**_. If it is _**null**_, then now might be a good time to _**flush**_ the writer so call _**queueEmptyMaybeFlush**_() (covered later).
 
 ```java
 public class ChannelManager ...
@@ -530,10 +527,11 @@ Then if _**dataToWriteToFile**_ is not null, we know we have some data to send s
 
 
 ```java
-public class ChannelManager ...
-
-    private void manageInputWriterChannel () throws InterruptedException {
 ...
+public class ChannelManager ...
+...
+    private void manageInputWriterChannel () throws InterruptedException {
+         ...
         //We have to check for null again because we could have been interrupted.
         if ( dataToWriteToFile != null ) {
             //Write it
@@ -553,7 +551,7 @@ Let me break that down further:
 public class ChannelManager ...
 
     private void manageInputWriterChannel () throws InterruptedException {
-...
+             ...
             //Write it
             writer.nextBufferToWrite ( dataToWriteToFile );
 
@@ -585,7 +583,7 @@ Without further ado, I present _**queueEmptyMaybeFlush**_:
      */
     private final static long FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS
             = Long.parseLong ( System.getProperty (
-            "NFL.USER_DATA_TRACKER_SERVER.FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS", "40" ) );
+            "my.cool.company.FORCE_FLUSH_AFTER_THIS_MANY_MILI_SECONDS", "40" ) );
 
      /**
      * If we detect that the in-coming transfer queue channel is empty
@@ -614,16 +612,16 @@ Let's take a look at the _**BatchWriter**_
 ```java
 ...
 public class BatchWriter...
-
+    ...
     @Override
     public void nextBufferToWrite ( final ByteBuf bufferOut ) {
         final int size = bufferOut.len ();
         final byte[] bytes = bufferOut.readForRecycle ();
 
         write ( bytes, size );
-...
+        ...
 
-...
+        ...
     }
 
     private void write ( final byte[] bytes, int size ) {
@@ -638,7 +636,7 @@ public class BatchWriter...
 
     }
 
-
+    ...
     private void initOutputStream () {
         ...
         try {
@@ -650,35 +648,35 @@ public class BatchWriter...
         }
     }
 
-
+    ...
     protected OutputStream streamCreator () throws Exception {
         return Files.newOutputStream ( IO.path ( fileName ) ) ;
     }
-
+    ...
 ```
 
 The _**BatchWriter**_ does not know the _**ChannelManger**_ exists.
 The reason there are three methods to write out the file is because the actual implementation does file flip over if the file gets too big, tracks bytes that were written total, bytes written per file, number of flushes, etc. The reason there are two methods to create an output stream is so subclasses can use a different output stream if needed, and so the unit tests can trigger exceptional cases.
 
-Let's briefly cover the methods we used from ByteBuf for this example:
+Let's briefly cover the methods we used from _**ByteBuf**_ for this example:
 
 ```java
 
 BatchWriter.java
-
+...
         final int size = bufferOut.len ();
         final byte[] bytes = bufferOut.readForRecycle ();
 
 ...
  InputHandler.java
-
+...
     /** Current output buffer. */
     private ByteBuf buffer = ByteBuf.create ( BUFFER_OUT_SIZE_MAX );
     ...
         buffer.add( (byte)'[');
-
+...
 ChannelManager.java
-
+...
     public final ByteBuf allocateBuffer ( int size ) {
 
         ByteBuf spentBuffer = recycleChannel.poll ();
@@ -691,7 +689,7 @@ ChannelManager.java
 
 ```
 
-The last one is the key to success of this application. The _**InputHanlder**_ uses the _**ChannelManager**_ to allocate the byte buffer so if there is already a byte buffer that the writer is done with then we just use that one instead of creating large byte arrays and then throwing them away. If there is not one in the _**recycleChannel**_ (_**TransferQueue**_), then just create one. Eventually the system self balances and there are just enough buffers in the queue to handle all size of traffic spikes.
+The last one is the key to success of this example. The _**InputHanlder**_ uses the _**ChannelManager**_ to allocate the byte buffer so if there is already a byte buffer that the writer is done with then we just use that one instead of creating large byte arrays and then throwing them away. If there is not one in the _**recycleChannel**_ (_**TransferQueue**_), then just create one. Eventually the system self balances and there are just enough buffers in the queue to handle all size of traffic spikes.
 
 ```java
 ...
@@ -717,8 +715,7 @@ class ChannelManager...
 
 The above just calls _**take**_ which will block forever until something else comes on the input channel queue. This is ok because this gets called after we do the _**flush**_ so there is nothing the writer can do if there is nothing to write and we have already called flush if it was in the 40 ms time period.
 
-Anyway.. I just thought of an improvement or two while writing this up. It could be the case that 40 ms flush window did not expire when this got called but there is some data to flush (less than 40 ms worth but some).
-A better way to implement the above would be a _**poll**_ with a timeout as follows:
+Anyway.. I just thought of an improvement or two while writing this up. It could be the case that 40 ms flush window did not expire when this _**waitForNextDataToWrite**_ called but there is some data to flush (less than 40 ms worth but some). A better way to implement the above would be a _**poll**_ with a timeout as follows:
 
 
 ```java
@@ -742,3 +739,21 @@ A better way to implement the above would be a _**poll**_ with a timeout as foll
     }
 
 ```
+
+For now I will quit. But not forever. Some final thoughts from the master....
+
+"Too legit! Too legit to quit!
+Sweat running all over my chest (chest) I don't quit no!
+I just press harder than I ever did before going for
+The dreams that I have in store in my mind (mind) and I know
+That I'm makin it I gotta get mine and nobody's takin it away
+(No!) cause Hammer don't play that you try to get mine
+...
+My music is so hard. Makes me think oh my Lord.
+Thank you for blessing me.
+...
+Too legit. Too legit to quit!
+"
+
+If this concept makes it into Boon, I am considering calling it the IOHammer :).
+

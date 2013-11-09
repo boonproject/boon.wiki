@@ -256,3 +256,157 @@ If you want another copy to be given to ByteBuf then do this:
 ```
 
 This is boon after all. :)
+
+### Will it scale?
+
+Can you use ByteBuf on a project that handles millions and millions of requests?
+Can you use ByteBuf to write very large files?
+Does it scale?
+
+
+Yes it does.
+
+Let's say you are handling JSON posts and you want to write them to disk.
+Here is a recipe.
+
+```java
+
+class InputHandler...
+
+
+    /** How big our buffer size is, this is the max size of each write. */
+    public final static int BUFFER_OUT_SIZE_MAX
+            = Integer.parseInt ( System.getProperty ( "my.cool.company.BUFFER_OUT_SIZE_MAX", "100000" ) );
+
+    /** Current output buffer. */
+    private ByteBuf buffer = ByteBuf.create ( BUFFER_OUT_SIZE_MAX );
+
+
+    ...
+    public void receive ( byte[] bodyOfPost, String desc ) { //called by outside world
+
+        //wrap JSON in JSON array to make it valid JSON, and add header
+        //[sequence, timestamp, [...original array]]
+        buffer.add( (byte)'[');
+        buffer.add( "" + index++);     //add sequence number
+        buffer.add( (byte)',');
+        buffer.add( ""+ time () );     //add time stamp
+        buffer.add( (byte)',');
+        buffer.add( str(desc) ); //add desc with quotes for valid JSON
+        buffer.add( (byte)',');
+        buffer.add ( bodyOfPost );
+        buffer.add( "]\n");
+
+```
+
+The API is easy. It has one add method. Remember to cast char to byte if you want a byte. :)
+When dealing with high-speed I/O, always makes buffer sizes configurable.
+Running an app on an EC2 extra large is not the same as your MacBook Pro or your high-end server rack with NAS SCSI bad ass fibre array of massive disk gak. 
+
+Now instead of writing directly, you put the buffer (ByteBuf) on a transfer queue:
+
+```java
+
+class InputHandler...
+
+        /* If the buffer is bigger than max or if the writer is waiting then send
+        buffer on output channel.  */
+        if ( buffer.len () >= BUFFER_OUT_SIZE_MAX || channelManager.isWriterWaiting () ) {
+              channelManager.sendBufferToBeWritten ( buffer );
+              buffer = channelManager.allocateBuffer ( BUFFER_OUT_SIZE_MAX );
+        }
+
+```
+The buffer (ByteBuf) is not created directly, but instead we ask the channelManager for it. The ChannelManager 
+just manages the two queues. 
+
+Another good trick if you have a staging area in Amazon EC2 is write to a RAM disk and have another process move from the RAM disk staging area to long term ESB and even zip push to EC2 S3. 
+You can also purchase extra IOPs and buy a high end I/O instance like a EC2 quadruple extra large.
+(Also you can rysnc the RAM disk to longer term storage. There are many Unix utilities to manage files that
+are very fast. Use Java for what it is good for and then let battle hardened Unix tools do the rest.)
+But I digress.
+
+
+The key to the above is the InputHandler does not send the buffer to the writer unless the writer is ready.
+Just keep building it up. The bigger the better within reason. This way when the writer thread has the buffer,
+there is a long time before the writer needs to coordinate. Thread coordination and hand off are key to making this work. You don't want threads hanging around doing nothing and you don't want a lot of thread syncing.
+
+The key to a lot of this is the new JDK 7 TransferQueue. It is a queue with some important extra methods.
+Let's take a look at the channel manager.
+
+```java
+
+public class ChannelManager ...
+
+    /**
+     * Byte Buffers that are spent (spent = already written to disk) are put back on this queue.
+     */
+    private final TransferQueue<ByteBuf> recycleChannel = new LinkedTransferQueue<> ();
+    /**
+     * Byte buffers that have been received from HTTP post, but not written to disk.
+     */
+    private final TransferQueue<ByteBuf> inputChannel = new LinkedTransferQueue<> ();
+
+
+```
+
+There is a queue for buffers to be written, and then there is a return queue for spent buffers. A spent buffer is one that have already been written to disk. The writer writes from one queue and then returns the spent buffer to the other.
+
+Pretty simple. You could use the JDK ByteBuffer. However, _**ByteBuf**_ is good enough and much, much easier to use. _**ByteBuf**_ allows you to auto-grow your buffer so you don't have to worry so much about hitting a limit. (You can of course create it so that it does not do this, but I find the ease of use is worth the price.) Let's continue.
+
+One very important key to high-speed I/O is to remember that not all servers have the same performance overhead, and not all apps need the same level of data safety. Make it configurable. Make it configurable. Make it configurable. It is easier to tune if you have a few levers to pull. I don't want to be repetitive, but make it configurable.
+
+```java
+
+public class ChannelManager ...
+
+    /**
+     * Determines if we should see if the writer is busy before batching up a lot of
+     * data. Turning this off helps with throughput at the expense of data safety.
+     */
+    private final static boolean TRANSFER_QUEUE_WRITER_WAITING_CHECK
+            = Boolean.parseBoolean ( System.getProperty (
+            "my.cool.company.TRANSFER_QUEUE_WRITER_WAITING_CHECK", "true" ) );
+
+
+    /**
+     * This checks to see if the writer queue is waiting.
+     * We don't want the writer queue to wait, but we also
+     * don't want it to thread sync too much either.
+     */
+    @Override
+    public final boolean isWriterWaiting () {
+        // This call causes about 5% write throughput
+        // it has the advantage of reducing loss of buffered data to be written
+        // in the very rare occurrence of an outage.
+        return TRANSFER_QUEUE_WRITER_WAITING_CHECK &&
+                inputChannel.hasWaitingConsumer ();
+    }
+
+```
+
+Turning the writer check off is a 5% increase on average in throughput, as there is less thread coordination, but there is more chance of losing data (slightly more, you could lose up to BUFFER_OUT_SIZE_MAX in an outage). Also until you reach BUFFER_OUT_SIZE_MAX, the writer never sees the bytes if you turn this off. You could implement a 40 ms timeout that forces the InputHandler to send what it has every 40 ms if it hasn't already done so in the last 40 ms and this would limit the chance of loss w/o the 5% throughput cost, but I leave that as an exercise for the reader. The 5% loss was acceptable for my applications, and not worth the extra complexity.
+
+Let's continue.
+
+Zoom in on this from the last listing...
+
+```java
+
+    @Override
+    public final boolean isWriterWaiting () {
+        return TRANSFER_QUEUE_WRITER_WAITING_CHECK &&
+                inputChannel.hasWaitingConsumer ();
+    }
+
+```
+
+The _**LinkedTransferQueue**_ is your new friend. Don't think so? Read this (http://php.sabscape.com/blog/?p=557)
+The _**LinkedTransferQueue**_ is a http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/TransferQueue.html.
+
+The _**TransferQueue**_ is a concurrent queue. _**TransferQueue**_ allows producers, _**InputHandler**_ in our case, to wait for consumers, _**BatchWriter**_ in our case, to receive elements, _**ByteBuf**_. 
+
+_**TransferQueue**_ are useful where the producers can transfer directly to the consumer if the consumer is waiting. We will show this later in this example. :) This allows our producer (InputHandler) to ask if the writer is waiting or if the writer gets behind just enqueue ByteBuf instances on the channel. The _**TransferQueue**_ has non-blocking and time-out versions of tryTransfer available. Most importantly for us the _**TransferQueue**_ has the _**hasWaitingConsumer()**_, so we can if there are any consumer threads waiting for items. It is like a reverse peek. 
+
+"""
+Like other blocking queues, a TransferQueue may be capacity bounded. If so, an attempted transfer operation may initially block waiting for available space, and/or subsequently block waiting for reception by a consumer. Note that in a queue with zero capacity, such as SynchronousQueue, put and transfer are effectively synonymous."""

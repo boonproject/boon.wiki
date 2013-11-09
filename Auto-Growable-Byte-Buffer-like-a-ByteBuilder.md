@@ -12,7 +12,7 @@ Java Boon - Auto Growable Byte Buffer like a ByteBuilder
 
 Have you ever wanted an easy to use buffer array that grow automatically and/or you can give it a fix size and just add stuff to it? I have. I wrote one too.
 
-EDITOR NOTE: I just used ByteBuf on a project that writes 300MB+ per second. I use a series of ByteBuf over a JDK 7 Transfer queue and the writer returns the ByteBuf on another recycle transfer queue. The system sips memory and destroys I/O. ByteBuf has been battle tested. It works. It is simple to use. Two methods _**add**_, and _**readAndRecycle**_. You don't need a book on how to use a buffer. It does not have a confusing API. This is the thought process behind Boon. Make it easy. :)
+EDITOR NOTE: I just used ByteBuf on a project that writes 300MB+ per second (1 GB per server where each server can handle 1,000,000 per second). I use a series of ByteBuf over a JDK 7 Transfer queue and the writer returns the ByteBuf on another recycle transfer queue. The system sips memory and destroys I/O. ByteBuf has been battle tested. It works. It is simple to use. Two methods _**add**_, and _**readAndRecycle**_. You don't need a book on how to use a buffer. It does not have a confusing API. This is the thought process behind Boon. Make it easy. :)
 
 
 Look.. I can write strings to it (it converts them to UTF-8).
@@ -257,7 +257,10 @@ If you want another copy to be given to ByteBuf then do this:
 
 This is boon after all. :)
 
+# Recipe for high-speed disk I/O in Java
+
 ### Will it scale?
+
 
 Can you use ByteBuf on a project that handles millions and millions of requests?
 Can you use ByteBuf to write very large files?

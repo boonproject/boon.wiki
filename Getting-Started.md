@@ -19,7 +19,7 @@ Add the following dependency
     <dependency>
          <groupId>org.boon</groupId>
          <artifactId>boon</artifactId>
-         <version>1.0-SNAPSHOT</version>
+         <version>0.2-SNAPSHOT</version>
     </dependency>
 
 

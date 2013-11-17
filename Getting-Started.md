@@ -10,9 +10,9 @@ Drop the jar file into your project and follow the examples in the wiki.
 
 # Do you know how to use maven and git?
 
-    We have releases and snapshots here:
+We have releases and snapshots here:
 
-    http://richardhightower.github.io/site/releases/mvn/repo/
+http://richardhightower.github.io/site/releases/mvn/repo/
 
 
 Just add this to your pom.xml:

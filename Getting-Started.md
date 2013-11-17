@@ -1,12 +1,40 @@
 # Do you know how to use Java and you just want the jar file?
 
-
-http://richardhightower.github.io/site/releases/early-days/boon.jar
+Here is the jar file:
+http://richardhightower.github.io/site/releases/0.1/boon.jar
 
 
 Drop the jar file into your project and follow the examples in the wiki.
 
+
+
 # Do you know how to use maven and git?
+
+    We have releases and snapshots here:
+
+    http://richardhightower.github.io/site/releases/mvn/repo/
+
+
+Just add this to your pom.xml:
+
+```
+      <repositories>
+        <repository>
+          <id>boon</id>
+          <url>http://richardhightower.github.io/site/releases/mvn/repo/</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+      </repositories>
+    ...
+    <dependency>
+         <groupId>org.boon</groupId>
+         <artifactId>boon</artifactId>
+         <version>0.1</version>
+    </dependency>
+```
+
+If you prefer to build, then do this:
 
 
     $ git clone https://github.com/RichardHightower/boon.git

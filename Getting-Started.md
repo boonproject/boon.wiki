@@ -1,7 +1,7 @@
 # Do you know how to use Java and you just want the jar file?
 
 Here is the jar file:
-http://richardhightower.github.io/site/releases/0.1/boon.jar
+http://richardhightower.github.io/site/releases/0.2/boon.jar
 
 
 Drop the jar file into your project and follow the examples in the wiki.
@@ -30,7 +30,7 @@ Just add this to your pom.xml:
     <dependency>
          <groupId>org.boon</groupId>
          <artifactId>boon</artifactId>
-         <version>0.1</version>
+         <version>0.2</version>
     </dependency>
 ```
 

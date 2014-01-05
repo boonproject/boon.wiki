@@ -244,6 +244,8 @@ Read from a file
 
 The _**puts**_ method is like _**System.out.println**_ of sorts and is part of Boon.
 
+## Using Streams, Readers, Writers, etc.
+
 Boon also works with Streams, Readers, Writers, etc.
 
 Read from a inputStream using JDK 1.7 Files utility:
@@ -265,6 +267,9 @@ Read from a reader using JDK 1.7 Files utility:
         puts ( "userFromReader", userFromReader );
 
 ```
+
+## Boon and REST
+
 Boon ships with an IO library that makes it easy to read/write from URLs, and other file systems:
 
 ```
@@ -275,7 +280,15 @@ Boon ships with an IO library that makes it easy to read/write from URLs, and ot
 Boon also makes making JSON calls to REST webservices easy as you can use Boon's HTTP utilities as follows:
 
 ```
-         String results = HTTP.postJson("http://foo.com/bar/add/user", mapper.writeValueAsString( user ) );
+         String results = HTTP.postJSON("http://foo.com/bar/add/user", mapper.writeValueAsString( user ) );
          AddUserResponse response = mapper.readValue( results, AddUserResponse.class );
 ```
+
+Here is an example of getting a listing of users from a REST call:
+
+```
+         List <User> userList = mapper.readValue( HTTP.getJSON("http://foo.com/bar/user/listing"), 
+                                            List.class, User.class );
+```
+
 

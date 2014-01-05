@@ -128,3 +128,94 @@ public class JsonTutorial {
 }
 
 ```
+
+Output from the above listing:
+
+```
+json string {"name":"Rick"} 
+mybean MyBean{name='Rick'} 
+root {name=Rick} 
+rootAsMap {name=Rick} 
+json string [{"name":"Diana"},{"name":"Rick"}] 
+mybeans [MyBean{name='Diana'}, MyBean{name='Rick'}] 
+```
+
+
+Examples
+
+Full Data Binding (POJO) Example
+
+Boon's ObjectMapper "just works" for mapping JSON data into plain old Java objects ("POJOs"). For example, given JSON data:
+
+```
+{
+    "gender": "MALE",
+    "name": {
+        "first": "Richard",
+        "last": "Hightower"
+    },
+    "verified": true
+}
+```
+
+To create the above JSON file, you could serialize this Java POJO:
+
+```
+    public class User {
+        public enum Gender { MALE, FEMALE };
+
+        public static class Name {
+            private String first, last;
+
+            public Name( String _first, String _last ) {
+                this.first = _first;
+                this.last = _last;
+            }
+
+            public String getFirst() { return first; }
+            public String getLast() { return last; }
+
+            public void setFirst(String s) { first = s; }
+            public void setLast(String s) { last = s; }
+        }
+
+        private Gender gender;
+        private Name name;
+        private boolean isVerified;
+
+        public Name getName() { return name; }
+        public boolean isVerified() { return isVerified; }
+        public Gender getGender() { return gender; }
+
+        public void setName(Name n) { name = n; }
+        public void setVerified(boolean b) { isVerified = b; }
+        public void setGender(Gender g) { gender = g; }
+    }
+```
+
+To produce the above JSON, you can create a serialize User as follows:
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+
+        User user = new User();
+        user.setGender( User.Gender.MALE );
+        user.setName(new User.Name("Richard", "Hightower"));
+        user.setVerified( true );
+
+        puts ( mapper.writeValueAsString( user ) );
+
+```
+
+This JSON gets produced:
+```
+{
+    "gender": "MALE",
+    "name": {
+        "first": "Richard",
+        "last": "Hightower"
+    },
+    "verified": true
+}
+```
+

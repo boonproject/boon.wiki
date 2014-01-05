@@ -219,3 +219,16 @@ This JSON gets produced:
 }
 ```
 
+```
+//Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        User userFromFile = mapper.readValue( file, User.class );
+
+        puts ( userFromFile );
+
+
+```

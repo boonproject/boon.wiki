@@ -141,7 +141,7 @@ mybeans [MyBean{name='Diana'}, MyBean{name='Rick'}]
 ```
 
 
-Examples
+## Examples of it "just works"
 
 Full Data Binding (POJO) Example
 
@@ -293,7 +293,7 @@ Here is an example of getting a listing of users from a REST call:
 
 
 
-Complete code listing so far for tutorial
+## Complete code listing so far for tutorial
 ```
 package org.boon.json;
 
@@ -548,7 +548,7 @@ You can customize how Strings, Dates, Arrays, Collections, etc. are output quite
 
 Boon can read and write this date format on the fly, and this is the date format that JavaScript browser use to convey dates.
 
-Example of reading LONG date format on the fly to/for
+Example of reading LONG date format on the fly to/for:
 
 ```
         ObjectMapper mapper =  ObjectMapperFactory.create();
@@ -559,7 +559,8 @@ Example of reading LONG date format on the fly to/for
         puts (user2);
 
 ```
-Example of reading JSON string date format on the fly to/for
+
+Example of reading JSON string date format on the fly to/for:
 
 ```
 
@@ -587,7 +588,7 @@ Notice that the long and the JSON style date are written and read with ease.
 
 ## "Raw" Data Binding Example
 
-In cases where you do not have (and don't want to create) specific Java classes to bind JSON to/from, "Untyped data binding" may be a better approach. It is used same way as full data binding, except that the formal binding type is specified simply as Object.class (or Map.class, List.class, String[].class, int[].class, etc. if more specific typing is wanted). So the earlier binding of JSON that represent User data could have been done by:
+In cases where you do not have (and don't want to create) specific Java classes to bind JSON to/from, "Untyped data binding" may be a better approach. It is used same way as full data binding, except that the formal binding type is specified simply as Object.class (or Map.class, List.class, String[].class, int[].class, etc. if more specific typing is wanted). The earlier binding of JSON that represent User data could have been done by:
 
 
 Map<String,Object> userData = mapper.readValue(new File("user.json"), Map.class);
@@ -683,9 +684,9 @@ So if you want to bind data into a List<User> you will need to use:
 ```
 [
     {
-        "gender": "MALE",
+        "gender": "FEMALE",
         "name": {
-            "first": "Rick",
+            "first": "Diana",
             "last": "Hightower"
         },
         "verified": true,
@@ -1034,6 +1035,7 @@ public class JsonTutorial {
         final User diana = BeanUtils.copy( user );
         final User rick = BeanUtils.copy( user );
         diana.getName().setFirst( "Diana" );
+        diana.setGender( User.Gender.FEMALE );
         rick.getName().setFirst( "Rick" );
         diana.setBirthDate( Dates.getUSDate( 8, 21, 1984 ) );
 
@@ -1070,3 +1072,14 @@ public class JsonTutorial {
 ```
 
 ## Annotations
+
+Working with annotations. Boon in general and Boon JSON support specifically is not driven entirely by annotations. There is both a _**JsonParserFactory**_ and a _**JsonSerializerFactory**_ and with those you can override certain behaviors of JSON parsing and serializing. 
+
+There are some annotations that Boon JSON does recognize and they are _**JsonIgnore**_, _**JsonInclude**_ and _**JsonIncludeProperties**_. These JSON properties exist in Boon, but Boon will also recognize these annotations from JsonSmart and Jackson and handle them the same way.
+
+By default (can be overridden with the factory) Boon will not write out nulls, empty lists or values that are default values (int primitive has a default of 0, boolean primitive has a default of false). If you want a value to be written out even if it is empty, null, false or 0, you can use the _**@JsonInclude**_ annotation.
+
+Boon by default outputs all properties and/or fields of an object. Let's say you had an employee directory and an employee has a SSN. You don't want to output an SSN so you can leave it out with a _**@JsonIgnore**_. Let's show how these work in practice.
+
+
+

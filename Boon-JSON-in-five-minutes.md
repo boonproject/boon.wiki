@@ -219,16 +219,63 @@ This JSON gets produced:
 }
 ```
 
+It is just as easy to read and write files:
+
+Now to write/serialize and then read/deserialize this user to/fro to a file.
+
+Write to a file:
 ```
-//Now to write and then read this as a file.
 
         File file = File.createTempFile( "user", ".json" );
 
         mapper.writeValue( file, user );
 
+
+```
+
+Read from a file
+```
         User userFromFile = mapper.readValue( file, User.class );
 
         puts ( userFromFile );
 
 
 ```
+
+The _**puts**_ method is like _**System.out.println**_ of sorts and is part of Boon.
+
+Boon also works with Streams, Readers, Writers, etc.
+
+Read from a inputStream using JDK 1.7 Files utility:
+```
+        Path path = Paths.get(file.toString());
+        InputStream inputStream = Files.newInputStream(path);
+
+        User userFromInput = mapper.readValue( inputStream, User.class );
+        puts ( "userFromInput", userFromInput );
+
+```
+
+Read from a reader using JDK 1.7 Files utility:
+
+```
+
+        Reader reader = Files.newBufferedReader( path, StandardCharsets.UTF_8 );
+        User userFromReader = mapper.readValue( reader, User.class );
+        puts ( "userFromReader", userFromReader );
+
+```
+Boon ships with an IO library that makes it easy to read/write from URLs, and other file systems:
+
+```
+        User userFromURL = mapper.readValue( IO.read("http://fromsomewebsite/user.json"), User.class );
+        puts ( "userFromURL", userFromURL );
+```
+
+Boon also makes making JSON calls to REST webservices easy as you can use Boon's HTTP utilities as follows:
+
+```
+         String results = HTTP.postJson("http://foo.com/bar/add/user", mapper.writeValueAsString( user ) );
+         AddUserResponse response = mapper.readValue( results, AddUserResponse.class );
+```
+

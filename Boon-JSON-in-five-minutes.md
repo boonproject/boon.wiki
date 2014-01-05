@@ -1,0 +1,1072 @@
+## Processing model: Data Binding
+
+Boon mainly focuses on data binding and index overlay. The final interface is always about data binding as it is the most convenient one to use. Data binding allows for conversion between JSON data and Java objects. 
+
+There is no public tree model in Boon JSON. The end users view is always a data binding view. 
+
+The ObjectMapper enables Data binding and is built on top of the _**JsonParser**_ and _**JsonSerializer**_ APIs, and mimics the Jackson API, which is the most popular Java JSON serializer/parser. 
+
+
+You can do simple data binding that only uses standard JDK container types (List, Maps) and scalar types (String, Boolean, Number, nulls). There is even a low-level API that can do wrapper-less (no auto-boxing) primitive arrays. You can also do full data binding that can use full range of Java types including "POJOs" (Plain Old Java Objects) such as Java Beans. Both can be used via the all-powerful ObjectMapper interface.
+
+## Serialization
+
+Serialization is achieved by:
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+        mapper.writeValue(dst, myBean); // where 'dst' can be File, OutputStream or Writer
+```
+
+## Full Data Binding
+
+When using full data binding, deserialization type must be fully specified as something other than Object.class. For example:
+
+```
+  MyBean value = mapper.readValue(src, MyBean.class); // 'src' can be File, InputStream, Reader, String
+```
+
+The main complication is handling of Generic types: if they are used, one has to use the two argument version of **_readValue_** to work around Java Type Erasure:
+
+```
+  List<MyBean> beans = mapper.readValue(src, List.class, MyBean.class);
+
+```
+
+## "Simple" Data Binding
+
+As mentioned above, simple here just means that range of value types is limited to core JDK types. If this is acceptable, deserialization type can be simply defined as Object.class. This can apply at root level (for calls to ObjectMapper, as well as at lower level -- whatever value are declared to be of basic Object type will use Simple data binding. Simple like this:
+
+```
+        Object root = mapper.readValue(src, Object.class);
+        Map<String,Object> rootAsMap =  mapper.readValue(src, Map.class);
+```
+
+# Complete code listing for tutorial
+
+```
+package org.boon.json;
+
+import org.boon.Lists;
+
+import java.io.File;
+import java.util.List;
+import java.util.Map;
+
+import static org.boon.Boon.puts;
+
+/**
+ * Created by rick on 1/4/14.
+ */
+public class JsonTutorial {
+
+
+    public static class MyBean {
+        String name = "Rick";
+
+        @Override
+        public String toString() {
+            return "MyBean{" +
+                    "name='" + name + '\'' +
+                    '}';
+        }
+    }
+
+    public static void main (String... args) throws Exception {
+
+        MyBean myBean = new MyBean();
+        File dst = File.createTempFile("emp", ".json");
+
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+
+        puts ("json string", mapper.writeValueAsString( myBean ));
+
+        mapper.writeValue( dst, myBean ); // where 'dst' can be File, OutputStream or Writer
+
+
+        File src = dst;
+        MyBean value = mapper.readValue(src, MyBean.class); // 'src' can be File, InputStream, Reader, String
+
+
+
+        //MyBean value = mapper.readValue(src, MyBean.class); // 'src' can be File, InputStream, Reader, String
+
+        puts ("mybean", value);
+
+
+
+        Object root = mapper.readValue(src, Object.class);
+        Map<String,Object> rootAsMap =  mapper.readValue(src, Map.class);
+
+        puts ("root", root);
+        puts ("rootAsMap", rootAsMap);
+
+
+
+        MyBean myBean1 = new MyBean(); myBean1.name = "Diana";
+        MyBean myBean2 = new MyBean(); myBean2.name = "Rick";
+
+        dst = File.createTempFile("empList", ".json");
+
+        final List<MyBean> list = Lists.list( myBean1, myBean2 );
+
+        puts ("json string", mapper.writeValueAsString( list ));
+
+        mapper.writeValue( dst, list );
+
+        src = dst;
+
+        List<MyBean> beans = mapper.readValue(src, List.class, MyBean.class);
+
+        puts ("mybeans", beans);
+
+
+
+
+
+    }
+}
+
+```
+
+Output from the above listing:
+
+```
+json string {"name":"Rick"} 
+mybean MyBean{name='Rick'} 
+root {name=Rick} 
+rootAsMap {name=Rick} 
+json string [{"name":"Diana"},{"name":"Rick"}] 
+mybeans [MyBean{name='Diana'}, MyBean{name='Rick'}] 
+```
+
+
+Examples
+
+Full Data Binding (POJO) Example
+
+Boon's ObjectMapper "just works" for mapping JSON data into plain old Java objects ("POJOs"). For example, given JSON data:
+
+```
+{
+    "gender": "MALE",
+    "name": {
+        "first": "Richard",
+        "last": "Hightower"
+    },
+    "verified": true
+}
+```
+
+To create the above JSON file, you could serialize this Java POJO:
+
+```
+    public class User {
+        public enum Gender { MALE, FEMALE };
+
+        public static class Name {
+            private String first, last;
+
+            public Name( String _first, String _last ) {
+                this.first = _first;
+                this.last = _last;
+            }
+
+            public String getFirst() { return first; }
+            public String getLast() { return last; }
+
+            public void setFirst(String s) { first = s; }
+            public void setLast(String s) { last = s; }
+        }
+
+        private Gender gender;
+        private Name name;
+        private boolean isVerified;
+
+        public Name getName() { return name; }
+        public boolean isVerified() { return isVerified; }
+        public Gender getGender() { return gender; }
+
+        public void setName(Name n) { name = n; }
+        public void setVerified(boolean b) { isVerified = b; }
+        public void setGender(Gender g) { gender = g; }
+    }
+```
+
+To produce the above JSON, you can create a serialize User as follows:
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+
+        User user = new User();
+        user.setGender( User.Gender.MALE );
+        user.setName(new User.Name("Richard", "Hightower"));
+        user.setVerified( true );
+
+        puts ( mapper.writeValueAsString( user ) );
+
+```
+
+This JSON gets produced:
+```
+{
+    "gender": "MALE",
+    "name": {
+        "first": "Richard",
+        "last": "Hightower"
+    },
+    "verified": true
+}
+```
+
+It is just as easy to read and write files:
+
+Now to write/serialize and then read/deserialize this user to/fro to a file.
+
+Write to a file:
+```
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+
+```
+
+Read from a file
+```
+        User userFromFile = mapper.readValue( file, User.class );
+
+        puts ( userFromFile );
+
+
+```
+
+The _**puts**_ method is like _**System.out.println**_ of sorts and is part of Boon.
+
+## Using Streams, Readers, Writers, etc.
+
+Boon also works with Streams, Readers, Writers, etc.
+
+Read from a inputStream using JDK 1.7 Files utility:
+```
+        Path path = Paths.get(file.toString());
+        InputStream inputStream = Files.newInputStream(path);
+
+        User userFromInput = mapper.readValue( inputStream, User.class );
+        puts ( "userFromInput", userFromInput );
+
+```
+
+Read from a reader using JDK 1.7 Files utility:
+
+```
+
+        Reader reader = Files.newBufferedReader( path, StandardCharsets.UTF_8 );
+        User userFromReader = mapper.readValue( reader, User.class );
+        puts ( "userFromReader", userFromReader );
+
+```
+
+## Boon and REST
+
+Boon ships with an IO library that makes it easy to read/write from URLs, and other file systems:
+
+```
+        User userFromURL = mapper.readValue( IO.read("http://fromsomewebsite/user.json"), User.class );
+        puts ( "userFromURL", userFromURL );
+```
+
+Boon also makes making JSON calls to REST webservices easy as you can use Boon's HTTP utilities as follows:
+
+```
+         String results = HTTP.postJSON("http://foo.com/bar/add/user", mapper.writeValueAsString( user ) );
+         AddUserResponse response = mapper.readValue( results, AddUserResponse.class );
+```
+
+Here is an example of getting a listing of users from a REST call:
+
+```
+         List <User> userList = mapper.readValue( HTTP.getJSON("http://foo.com/bar/user/listing"), 
+                                            List.class, User.class );
+```
+
+
+
+Complete code listing so far for tutorial
+```
+package org.boon.json;
+
+import org.boon.Lists;
+import org.boon.core.Dates;
+
+import java.io.File;
+import java.io.InputStream;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static org.boon.Boon.puts;
+
+/**
+ * Created by rick on 1/4/14.
+ */
+public class JsonTutorial {
+
+
+    public static class MyBean {
+        String name = "Rick";
+
+        @Override
+        public String toString() {
+            return "MyBean{" +
+                    "name='" + name + '\'' +
+                    '}';
+        }
+    }
+
+
+    public static class User {
+        public enum Gender { MALE, FEMALE };
+
+        public static class Name {
+            private String first, last;
+
+            public Name( String _first, String _last ) {
+                this.first = _first;
+                this.last = _last;
+            }
+
+            public String getFirst() { return first; }
+            public String getLast() { return last; }
+
+            public void setFirst(String s) { first = s; }
+            public void setLast(String s) { last = s; }
+
+            @Override
+            public String toString() {
+                return "Name{" +
+                        "first='" + first + '\'' +
+                        ", last='" + last + '\'' +
+                        '}';
+            }
+        }
+
+        private Gender gender;
+        private Name name;
+        private boolean verified;
+        private Date birthDate;
+
+        public Name getName() { return name; }
+        public boolean isVerified() { return verified; }
+        public Gender getGender() { return gender; }
+
+        public void setName(Name n) { name = n; }
+        public void setVerified(boolean b) { verified = b; }
+        public void setGender(Gender g) { gender = g; }
+
+        public Date getBirthDate() { return birthDate; }
+        public void setBirthDate( Date birthDate ) { this.birthDate = birthDate; }
+
+        @Override
+        public String toString() {
+            return "User{" +
+                    "gender=" + gender +
+                    ", name=" + name +
+                    ", isVerified=" + verified +
+                    '}';
+        }
+    }
+
+
+    public static void part1 () throws Exception {
+
+
+        MyBean myBean = new MyBean();
+        File dst = File.createTempFile("emp", ".json");
+
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+
+        puts ("json string", mapper.writeValueAsString( myBean ));
+
+        mapper.writeValue( dst, myBean ); // where 'dst' can be File, OutputStream or Writer
+
+
+        File src = dst;
+        MyBean value = mapper.readValue(src, MyBean.class); // 'src' can be File, InputStream, Reader, String
+
+        puts ("mybean", value);
+
+
+
+        Object root = mapper.readValue(src, Object.class);
+        Map<String,Object> rootAsMap =  mapper.readValue(src, Map.class);
+
+        puts ("root", root);
+        puts ("rootAsMap", rootAsMap);
+
+
+
+        MyBean myBean1 = new MyBean(); myBean1.name = "Diana";
+        MyBean myBean2 = new MyBean(); myBean2.name = "Rick";
+
+        dst = File.createTempFile("empList", ".json");
+
+        final List<MyBean> list = Lists.list( myBean1, myBean2 );
+
+        puts ("json string", mapper.writeValueAsString( list ));
+
+        mapper.writeValue( dst, list );
+
+        src = dst;
+
+        List<MyBean> beans = mapper.readValue(src, List.class, MyBean.class);
+
+        puts ("mybeans", beans);
+
+
+    }
+
+    public static void part2 () throws Exception {
+
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+
+        User user = new User();
+        user.setGender( User.Gender.MALE );
+        user.setName(new User.Name("Richard", "Hightower"));
+        user.setVerified( true );
+        user.setBirthDate( Dates.getUSDate( 5, 25, 1980 ) );
+
+
+        puts (mapper.writeValueAsString( user ));
+
+
+
+        //Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        User userFromFile = mapper.readValue( file, User.class );
+
+        puts ( "userFromFile", userFromFile );
+
+
+        Path path = Paths.get(file.toString());
+        InputStream inputStream = Files.newInputStream(path);
+
+        User userFromInput = mapper.readValue( inputStream, User.class );
+        puts ( "userFromInput", userFromInput );
+
+
+        Reader reader = Files.newBufferedReader( path, StandardCharsets.UTF_8 );
+        User userFromReader = mapper.readValue( reader, User.class );
+
+        puts ( "userFromReader", userFromReader );
+
+
+    }
+
+    public static void main (String... args) throws Exception {
+
+        part1();
+        part2();
+
+    }
+}
+
+```
+
+# Working with dates
+
+Going back to our user example. By default if you print out a date, it looks like this:
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+        puts ( mapper.writeValueAsString( user ) );
+
+```
+
+The above generates this:
+
+```
+{
+    "gender": "MALE",
+    "name": {
+        "first": "Richard",
+        "last": "Hightower"
+    },
+    "verified": true,
+    "birthDate": 328147200766
+}
+
+...
+//user was initialized as follows:
+    static User user = new User();
+    static {
+        user.setGender( User.Gender.MALE );
+        user.setName(new User.Name("Richard", "Hightower"));
+        user.setVerified( true );
+        user.setBirthDate( Dates.getUSDate( 5, 25, 1980 ) );
+    }
+```
+
+The issue is 328147200766 is not very friendly way to write a date.
+One of the nice things about JSON is it is readable, and that date is not very readable.
+JavaScript formats a date using a standard format, and if you are working with JavaScript, it can easily parse this standard format if you enable it.
+
+Since this date format is the de facto standard, Boon makes it easy to use this format as follows:
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+        puts ( mapper.writeValueAsString( user ) );
+
+```
+
+Generates this user with a human readable date.
+```
+{
+    "gender": "MALE",
+    "name": {
+        "first": "Richard",
+        "last": "Hightower"
+    },
+    "verified": true,
+    "birthDate": "1980-05-26T00:00:00.014Z"
+}
+```
+The date gets converted into GMT and then converted into a human readable string.
+
+You can customize how Strings, Dates, Arrays, Collections, etc. are output quite easily, but that is beyond the scope of the five minute guide.
+
+
+Boon can read and write this date format on the fly, and this is the date format that JavaScript browser use to convey dates.
+
+Example of reading LONG date format on the fly to/for
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+        puts ( mapper.writeValueAsString( user ) );
+
+        User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
+
+        puts (user2);
+
+```
+Example of reading JSON string date format on the fly to/for
+
+```
+
+        ObjectMapper mapper =  ObjectMapperFactory.createUseJSONDates();
+        puts ( mapper.writeValueAsString( user ) );
+
+        User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
+
+        puts (user2);
+
+```
+
+
+Output:
+```
+{"gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":328147200193} 
+User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+
+{"gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.193Z"} 
+User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+
+```
+
+Notice that the long and the JSON style date are written and read with ease.
+
+## "Raw" Data Binding Example
+
+In cases where you do not have (and don't want to create) specific Java classes to bind JSON to/from, "Untyped data binding" may be a better approach. It is used same way as full data binding, except that the formal binding type is specified simply as Object.class (or Map.class, List.class, String[].class, int[].class, etc. if more specific typing is wanted). So the earlier binding of JSON that represent User data could have been done by:
+
+
+Map<String,Object> userData = mapper.readValue(new File("user.json"), Map.class);
+and userData would be like one we would explicit construct by:
+
+```
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        puts( mapper.writeValueAsString( user ) );
+
+
+        //Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        //Reading the value as Object returns a list of map, and in this case a map.
+        Object userFromFile = mapper.readValue( file, Object.class );
+
+        puts( "userFromFile", "type", userFromFile.getClass(), "value", userFromFile );
+
+        //Here we can read it as a map.
+        Map<String, Object> map = (Map<String, Object>) mapper.readValue( file, Map.class );
+
+        
+        puts( "userFromFile", "type", map.getClass(), "value", map );
+
+
+        //We can access this individual properties with the map interface
+        puts( "userFromFile.name", "type", map.get("name").getClass(),
+                "value", map.get("name") );
+
+        //We can even get to the birthdate, notice birthdate gets converted to a date because
+        //boon recognizes the date format string
+        puts( "userFromFile.birthDate", "type", map.get("birthDate").getClass(),
+                "value", map.get("birthDate") );
+
+
+        //Gender gets read in as a string since we did not have an class to let us know it was an enum
+        puts( "userFromFile.gender", "type", map.get("gender").getClass(),
+                "value", map.get("gender") );
+
+       //Since this is boon, we can always convert the map into a field later.
+       User userFromMap =
+               MapObjectConversion.fromMap(
+                       map, User.class);
+
+        puts ( userFromMap );
+
+```
+
+_**Output**_
+```
+{"gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.826Z"} 
+userFromFile type class org.boon.core.value.LazyValueMap value {gender=MALE, birthDate=Sun May 25 17:00:00 PDT 1980, verified=true, name={last=Hightower, first=Richard}} 
+userFromFile type class org.boon.core.value.LazyValueMap value {gender=MALE, birthDate=Sun May 25 17:00:00 PDT 1980, verified=true, name={last=Hightower, first=Richard}} 
+userFromFile.name type class org.boon.core.value.LazyValueMap value {last=Hightower, first=Richard} 
+userFromFile.birthDate type class java.util.Date value Sun May 25 17:00:00 PDT 1980 
+userFromFile.gender type class java.lang.String value MALE 
+User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+
+```
+
+The class _**LazyValueMap**_ implements _**java.util.Map**_. The boon utility class _**MapObjectConversion**_ can read to/fro maps just like _**ObjectMapper**_ can read to/fro JSON.
+
+This obviously works both ways: if you did construct such a Map (or bind from JSON and modify), you could write out just as before, by:
+
+
+```
+    mapper.writeValue(new File("user-modified.json"), userMap);
+```
+
+How does this work? By specifying Map.class, we do not specify generic key/value types. But ObjectMapper does know how to bind JSON data to and from Maps (and Lists, arrays, wrapper types, primitives, primitive arrays), and does just that. Fundamentally JSON data has no "real" type as far as Boon is concerned -- if it can be properly mapped to a type you give, it will be mapped.
+
+## Data Binding with Generics
+
+In addition to binding to POJOs and "simple" types, there is one additional variant: that of binding to generic (typed) containers. This case requires special handling due to so-called Type Erasure (used by Java to implement generics in somewhat backwards compatible way), which prevents you from using something like Collection<String>.class (which does not compile).
+
+So if you want to bind data into a List<User> you will need to use:
+
+
+**Working with generics**
+```
+        mapper.writeValue( file, users  );
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+        puts (userList);
+
+```
+
+**Output**
+```
+[
+    {
+        "gender": "MALE",
+        "name": {
+            "first": "Rick",
+            "last": "Hightower"
+        },
+        "verified": true,
+        "birthDate": "1984-08-22T00:00:00.002Z"
+    },
+    {
+        "gender": "MALE",
+        "name": {
+            "first": "Rick",
+            "last": "Hightower"
+        },
+        "verified": true,
+        "birthDate": "1980-05-26T00:00:00.941Z"
+    }
+]
+```
+
+Full listing so far:
+
+```
+package org.boon.json;
+
+import org.boon.Lists;
+import org.boon.core.Dates;
+import org.boon.core.reflection.BeanUtils;
+import org.boon.core.reflection.MapObjectConversion;
+
+import java.io.File;
+import java.io.InputStream;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static org.boon.Boon.puts;
+
+/**
+ * Created by rick on 1/4/14.
+ */
+public class JsonTutorial {
+
+
+    public static class MyBean {
+        String name = "Rick";
+
+        @Override
+        public String toString() {
+            return "MyBean{" +
+                    "name='" + name + '\'' +
+                    '}';
+        }
+    }
+
+
+    public static class User {
+        public enum Gender {MALE, FEMALE}
+
+        ;
+
+        public static class Name {
+            private String first, last;
+
+            public Name( String _first, String _last ) {
+                this.first = _first;
+                this.last = _last;
+            }
+
+            public String getFirst() {
+                return first;
+            }
+
+            public String getLast() {
+                return last;
+            }
+
+            public void setFirst( String s ) {
+                first = s;
+            }
+
+            public void setLast( String s ) {
+                last = s;
+            }
+
+            @Override
+            public String toString() {
+                return "Name{" +
+                        "first='" + first + '\'' +
+                        ", last='" + last + '\'' +
+                        '}';
+            }
+        }
+
+        private Gender gender;
+        private Name name;
+        private boolean verified;
+        private Date birthDate;
+
+        public Name getName() {
+            return name;
+        }
+
+        public boolean isVerified() {
+            return verified;
+        }
+
+        public Gender getGender() {
+            return gender;
+        }
+
+        public void setName( Name n ) {
+            name = n;
+        }
+
+        public void setVerified( boolean b ) {
+            verified = b;
+        }
+
+        public void setGender( Gender g ) {
+            gender = g;
+        }
+
+        public Date getBirthDate() {
+            return birthDate;
+        }
+
+        public void setBirthDate( Date birthDate ) {
+            this.birthDate = birthDate;
+        }
+
+        @Override
+        public String toString() {
+            return "User{" +
+                    "gender=" + gender +
+                    ", name=" + name +
+                    ", verified=" + verified +
+                    ", birthDate=" + birthDate +
+                    '}';
+        }
+    }
+
+
+    static User user = new User();
+
+    static {
+        user.setGender( User.Gender.MALE );
+        user.setName( new User.Name( "Richard", "Hightower" ) );
+        user.setVerified( true );
+        user.setBirthDate( Dates.getUSDate( 5, 25, 1980 ) );
+    }
+
+    public static void part1() throws Exception {
+
+
+        MyBean myBean = new MyBean();
+        File dst = File.createTempFile( "emp", ".json" );
+
+        ObjectMapper mapper = ObjectMapperFactory.create();
+
+        puts( "json string", mapper.writeValueAsString( myBean ) );
+
+        mapper.writeValue( dst, myBean ); // where 'dst' can be File, OutputStream or Writer
+
+
+        File src = dst;
+        MyBean value = mapper.readValue( src, MyBean.class ); // 'src' can be File, InputStream, Reader, String
+
+        puts( "mybean", value );
+
+
+        Object root = mapper.readValue( src, Object.class );
+        Map<String, Object> rootAsMap = mapper.readValue( src, Map.class );
+
+        puts( "root", root );
+        puts( "rootAsMap", rootAsMap );
+
+
+        MyBean myBean1 = new MyBean();
+        myBean1.name = "Diana";
+        MyBean myBean2 = new MyBean();
+        myBean2.name = "Rick";
+
+        dst = File.createTempFile( "empList", ".json" );
+
+        final List<MyBean> list = Lists.list( myBean1, myBean2 );
+
+        puts( "json string", mapper.writeValueAsString( list ) );
+
+        mapper.writeValue( dst, list );
+
+        src = dst;
+
+        List<MyBean> beans = mapper.readValue( src, List.class, MyBean.class );
+
+        puts( "mybeans", beans );
+
+
+    }
+
+    public static void part2() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.create();
+
+
+        puts( mapper.writeValueAsString( user ) );
+
+
+        //Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        User userFromFile = mapper.readValue( file, User.class );
+
+        puts( "userFromFile", userFromFile );
+
+
+        Path path = Paths.get( file.toString() );
+        InputStream inputStream = Files.newInputStream( path );
+
+        User userFromInput = mapper.readValue( inputStream, User.class );
+        puts( "userFromInput", userFromInput );
+
+
+        Reader reader = Files.newBufferedReader( path, StandardCharsets.UTF_8 );
+        User userFromReader = mapper.readValue( reader, User.class );
+
+        puts( "userFromReader", userFromReader );
+
+
+    }
+
+    public static void part3() throws Exception {
+        part3_1();
+        part3_2();
+    }
+
+    public static void part3_1() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.create();
+        puts( mapper.writeValueAsString( user ) );
+
+        User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
+
+        puts( user2 );
+    }
+
+
+    public static void part3_2() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        puts( mapper.writeValueAsString( user ) );
+
+        User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
+
+        puts( user2 );
+
+    }
+
+    public static void part5() throws Exception {
+
+        puts ("\n\n\n", "\npart5");
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        final User diana = BeanUtils.copy( user );
+        final User rick = BeanUtils.copy( user );
+        diana.getName().setFirst( "Diana" );
+        rick.getName().setFirst( "Rick" );
+        diana.setBirthDate( Dates.getUSDate( 8, 21, 1984 ) );
+
+
+        File file = File.createTempFile( "userList", ".json" );
+
+        List<User> users = Lists.list( diana, rick );
+
+        mapper.writeValue( file, users  );
+
+
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+
+
+        puts (userList);
+
+        puts ( mapper.writeValueAsString( userList ) );
+
+
+    }
+
+    public static void part4() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        puts( mapper.writeValueAsString( user ) );
+
+
+        //Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        Object userFromFile = mapper.readValue( file, Object.class );
+
+        puts( "userFromFile", "type", userFromFile.getClass(), "value", userFromFile );
+
+        Map<String, Object> map = (Map<String, Object>) mapper.readValue( file, Map.class );
+
+        puts( "userFromFile", "type", map.getClass(), "value", map );
+
+
+        puts( "userFromFile.name", "type", map.get("name").getClass(),
+                "value", map.get("name") );
+
+
+        puts( "userFromFile.birthDate", "type", map.get("birthDate").getClass(),
+                "value", map.get("birthDate") );
+
+
+        puts( "userFromFile.gender", "type", map.get("gender").getClass(),
+                "value", map.get("gender") );
+
+
+        User userFromMap =
+               MapObjectConversion.fromMap(
+                       map, User.class);
+
+        puts ( userFromMap );
+
+    }
+
+
+    public static void part6() throws Exception {
+
+        puts ("\n\n\n", "\npart5");
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        final User diana = BeanUtils.copy( user );
+        final User rick = BeanUtils.copy( user );
+        diana.getName().setFirst( "Diana" );
+        rick.getName().setFirst( "Rick" );
+        diana.setBirthDate( Dates.getUSDate( 8, 21, 1984 ) );
+
+
+        File file = File.createTempFile( "userList", ".json" );
+
+        List<User> users = Lists.list( diana, rick );
+
+        mapper.writeValue( file, users  );
+
+
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+
+
+        puts (userList);
+
+        puts ( mapper.writeValueAsString( userList ) );
+
+
+    }
+
+
+    public static void main( String... args ) throws Exception {
+
+        part1();
+        part2();
+        part3();
+        part4();
+        part5();
+
+    }
+}
+
+```
+
+## Annotations

@@ -1,3 +1,7 @@
+[Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon/wiki). 
+Simple opinionated Java for the novice to expert level Java Programmer.
+**Low Ceremony. High Productivity. A real boon to Java to developers!**
+
 ## Boon and JSON
 
 Boon is not a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. 

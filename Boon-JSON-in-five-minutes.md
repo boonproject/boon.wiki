@@ -6,6 +6,9 @@ Boon is not a JSON parsing project. It is more than that, but JSON parsing is in
 ![Fastest JSON Parser around](http://3.bp.blogspot.com/-UY2MSeyvLxY/UrstT-EwK3I/AAAAAAAAEBA/7f40nzmvclw/s1600/boonVJacksonJson.png)
 ![Fastest JSON Parser in the west!](http://4.bp.blogspot.com/-BjpeE7IaFYc/UrsueFC2wZI/AAAAAAAAEBM/XY_Jm2cXf_Q/s1600/largeStringBoon.png)
 
+[Latest round of benchmarks to coincide with release](https://github.com/RichardHightower/json-parsers-benchmark)
+
+
 TOC
 * [Process Model For Data Binding and Serialization](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#processing-model-data-binding)
 * [JSON full data binding](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#full-data-binding)

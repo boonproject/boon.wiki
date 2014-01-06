@@ -16,6 +16,7 @@ Boon is not a JSON parsing project. It is more than that, but JSON parsing is in
 * [Using Annotations to include or exclude properties](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#annotations)
 * [Complete Code listing so far](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#complete-code-listing-so-far)
 * [Primitive Parsing - parse primitive and primitive arrays](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#primitive-parsing)
+* [Customizing JSON parser and serializer with factories](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#json-parse-and-serialize-options)
 
 ## Processing model: Data Binding
 

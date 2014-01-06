@@ -1668,6 +1668,8 @@ You could easily use _**JsonParser**_ to read configuration settings stored as s
 
 Notice as you ponder the overview of _**JsonParser**_ that it supports _**BigDecmimal**_ and _**BigInteger**_ as well.
 
+ 
+
 ### Overview of what the parser can do
 
 ```
@@ -1816,5 +1818,448 @@ public interface JsonParser {
     void close();
 
 }
+
+```
+
+## Advanced JSON Boon
+
+With Boon you can customize the output and input with JsonParserFactory and JsonSerializerFactory as follows:
+
+
+You can basically install custom field serializers and type serializer on the factory:
+
+```
+        AllTypes foo = new AllTypes ();
+        foo.ingnoreMe = "THIS WILL NOT PASS";
+        foo.ignoreMe2 = "THIS WILL NOT PASS EITHER";
+        foo.ignoreMe3 = "THIS WILL NOT PASS TOO";
+
+        foo.setDate ( new Date() );
+        foo.setBar ( FooEnum.BAR );
+        foo.setFoo ( FooEnum.FOO );
+        foo.setString ( "Hi Mom" );
+        AllTypes foo2 = BeanUtils.copy( foo );
+        foo.setAllType ( foo2 );
+        foo2.setString ( "Hi Dad" );
+        foo.setAllTypes ( Lists.list( BeanUtils.copy( foo2 ), BeanUtils.copy( foo2 )) );
+
+        final JsonSerializer serializer = new JsonSerializerFactory ()
+                .useAnnotations ()
+                .addFilter ( new FieldFilter () {
+                    @Override
+                    public boolean include ( Object parent, FieldAccess fieldAccess ) {
+                        if ( fieldAccess.getName().equals( "ignoreMe3" ) ) {
+                            return false;
+                        } else {
+                            return true;
+                        }
+                    }
+                } ).addPropertySerializer ( new CustomFieldSerializer () {
+
+                    @Override
+                    public boolean serializeField ( JsonSerializerInternal serializer, Object parent,
+                                                    FieldAccess fieldAccess, CharBuf builder ) {
+                        if ( fieldAccess.getType ().equals ( long.class ) &&
+                                fieldAccess.getName ().endsWith ( "Date" ) ) {
+
+                            builder.addJsonFieldName ( fieldAccess.getName () );
+                            Date date = Conversions.toDate ( fieldAccess.getLong ( parent ) );
+
+                            final String jsonDateString = Dates.jsonDate ( date );
+
+                            builder.add ( jsonDateString );
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                } ).addTypeSerializer ( FooBasket.class, new AbstractCustomObjectSerializer ( FooBasket.class ) {
+
+                    @Override
+                    public void serializeObject ( JsonSerializerInternal serializer, Object instance, CharBuf builder ) {
+                        builder.addString ( "[\"wiki\",\"wiki\",\"wiki\"]" );
+                    }
+                } )
+                .create ();
+        String json = serializer.serialize ( foo ).toString ();
+         puts (json);
+
+        boolean ok = json.contains  ("[\"wiki\",\"wiki\",\"wiki\"]" ) || die();
+
+
+        puts (json);
+        AllTypes testMe = jsonParser.parse( AllTypes.class, json);
+
+         ok |= testMe.equals ( foo ) || die();
+
+
+
+
+        ok |= testMe.ingnoreMe == null || die();
+
+        puts (testMe.ignoreMe2);
+        ok |= testMe.ignoreMe2 == null || die();
+
+        puts (testMe.ignoreMe3);
+        ok |= testMe.ignoreMe3 == null || die();
+
+        ok |= testMe.someDate > 0 || die();
+
+```
+
+This is just a quick example. A full listing and explanation is due, but that would not fit in a five minute discussion. :)
+
+The AllType class used in the example:
+
+```
+package org.boon.json;
+
+import org.boon.json.annotations.JsonIgnore;
+import org.boon.json.annotations.JsonIgnoreProperties;
+
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+@JsonIgnoreProperties ("ignoreMe2")
+public class AllTypes {
+
+
+    public FooBasket getFooBasket () {
+        return fooBasket;
+    }
+
+    public void setFooBasket ( FooBasket fooBasket ) {
+        this.fooBasket = fooBasket;
+    }
+
+    FooBasket fooBasket = new FooBasket ();
+
+    String ignoreMe3;
+
+    String ignoreMe2;
+
+    int myInt;
+    boolean myBoolean;
+    short myShort;
+    long myLong;
+    String string;
+    String string2;
+    BigDecimal bigDecimal;
+    BigInteger bigInteger;
+    Date date;
+
+    float myFloat;
+    double myDouble;
+    byte myByte;
+
+    FooEnum foo;
+    FooEnum bar;
+
+    @JsonIgnore
+    String ingnoreMe;
+
+
+    long someDate = new Date (  ).getTime ();
+
+
+
+    AllTypes allType;
+
+    List<AllTypes> allTypes = new ArrayList<> (  );
+
+
+    public String getString2 () {
+        return string2;
+    }
+
+    public void setString2 ( String string2 ) {
+        this.string2 = string2;
+    }
+
+    public List<AllTypes> getAllTypes () {
+        return allTypes;
+    }
+
+    public void setAllTypes ( List<AllTypes> allTypes ) {
+        this.allTypes = allTypes;
+    }
+
+    public AllTypes getAllType () {
+        return allType;
+    }
+
+    public void setAllType ( AllTypes allType ) {
+        this.allType = allType;
+    }
+
+    public byte getMyByte () {
+        return myByte;
+    }
+
+    public void setMyByte ( byte myByte ) {
+        this.myByte = myByte;
+    }
+
+    public int getMyInt () {
+        return myInt;
+    }
+
+    public void setMyInt ( int myInt ) {
+        this.myInt = myInt;
+    }
+
+    public boolean isMyBoolean () {
+        return myBoolean;
+    }
+
+    public void setMyBoolean ( boolean myBoolean ) {
+        this.myBoolean = myBoolean;
+    }
+
+    public short getMyShort () {
+        return myShort;
+    }
+
+    public void setMyShort ( short myShort ) {
+        this.myShort = myShort;
+    }
+
+    public long getMyLong () {
+        return myLong;
+    }
+
+    public void setMyLong ( long myLong ) {
+        this.myLong = myLong;
+    }
+
+    public String getString () {
+        return string;
+    }
+
+    public void setString ( String string ) {
+        this.string = string;
+    }
+
+
+    public float getMyFloat () {
+        return myFloat;
+    }
+
+    public void setMyFloat ( float myFloat ) {
+        this.myFloat = myFloat;
+    }
+
+    public double getMyDouble () {
+        return myDouble;
+    }
+
+    public void setMyDouble ( double myDouble ) {
+        this.myDouble = myDouble;
+    }
+
+
+    public BigDecimal getBigDecimal () {
+        return bigDecimal;
+    }
+
+    public void setBigDecimal ( BigDecimal bigDecimal ) {
+        this.bigDecimal = bigDecimal;
+    }
+
+    public BigInteger getBigInteger () {
+        return bigInteger;
+    }
+
+    public void setBigInteger ( BigInteger bigInteger ) {
+        this.bigInteger = bigInteger;
+    }
+
+
+    public Date getDate () {
+        return date;
+    }
+
+    public void setDate ( Date date ) {
+        this.date = date;
+    }
+
+
+    public FooEnum getFoo () {
+        return foo;
+    }
+
+    public void setFoo ( FooEnum foo ) {
+        this.foo = foo;
+    }
+
+    public FooEnum getBar () {
+        return bar;
+    }
+
+    public void setBar ( FooEnum bar ) {
+        this.bar = bar;
+    }
+
+
+    @Override
+    public boolean equals ( Object o ) {
+        if ( this == o ) return true;
+        if ( !( o instanceof AllTypes ) ) return false;
+
+        AllTypes allTypes1 = ( AllTypes ) o;
+
+        if ( myBoolean != allTypes1.myBoolean ) return false;
+        if ( myByte != allTypes1.myByte ) return false;
+        if ( Double.compare ( allTypes1.myDouble, myDouble ) != 0 ) return false;
+        if ( Float.compare ( allTypes1.myFloat, myFloat ) != 0 ) return false;
+        if ( myInt != allTypes1.myInt ) return false;
+        if ( myLong != allTypes1.myLong ) return false;
+        if ( myShort != allTypes1.myShort ) return false;
+        if ( bigDecimal != null ? !bigDecimal.equals ( allTypes1.bigDecimal ) : allTypes1.bigDecimal != null )
+            return false;
+        if ( bigInteger != null ? !bigInteger.equals ( allTypes1.bigInteger ) : allTypes1.bigInteger != null )
+            return false;
+        if ( string != null ? !string.equals ( allTypes1.string ) : allTypes1.string != null ) return false;
+        if ( string2 != null ? !string2.equals ( allTypes1.string2 ) : allTypes1.string2 != null ) return false;
+
+        if (allTypes == null && allTypes1.allTypes.size () == 0) {
+            return true;
+        } else {
+
+            if ( allTypes != null ? !allTypes.equals ( allTypes1.allTypes ) : allTypes1.allTypes != null ) return false;
+
+        }
+
+        if ( date != null  && allTypes1.date!=null) {
+
+            long delta = Math.abs ( date.getTime () - allTypes1.date.getTime ());
+
+            if ( delta < 1000) {
+                return true;
+            } else {
+                return false;
+            }
+
+        }
+
+       if ( allType != null ? !allType.equals ( allTypes1.allType ) : allTypes1.allType != null ) return false;
+        if ( bar != allTypes1.bar ) return false;
+        if ( foo != allTypes1.foo ) return false;
+
+
+        return true;
+    }
+
+    @Override
+    public int hashCode () {
+        int result;
+        long temp;
+        result = myInt;
+        result = 31 * result + ( myBoolean ? 1 : 0 );
+        result = 31 * result + ( int ) myShort;
+        result = 31 * result + ( int ) ( myLong ^ ( myLong >>> 32 ) );
+        result = 31 * result + ( string != null ? string.hashCode () : 0 );
+        result = 31 * result + ( string2 != null ? string2.hashCode () : 0 );
+        result = 31 * result + ( bigDecimal != null ? bigDecimal.hashCode () : 0 );
+        result = 31 * result + ( bigInteger != null ? bigInteger.hashCode () : 0 );
+        result = 31 * result + ( date != null ? date.hashCode () : 0 );
+        result = 31 * result + ( myFloat != +0.0f ? Float.floatToIntBits ( myFloat ) : 0 );
+        temp = Double.doubleToLongBits ( myDouble );
+        result = 31 * result + ( int ) ( temp ^ ( temp >>> 32 ) );
+        result = 31 * result + ( int ) myByte;
+        result = 31 * result + ( foo != null ? foo.hashCode () : 0 );
+        result = 31 * result + ( bar != null ? bar.hashCode () : 0 );
+        result = 31 * result + ( allType != null ? allType.hashCode () : 0 );
+        result = 31 * result + ( allTypes != null ? allTypes.hashCode () : 0 );
+        return result;
+    }
+
+    @Override
+    public String toString () {
+        return "AllTypes{" +
+                "myInt=" + myInt +
+                ", myBoolean=" + myBoolean +
+                ", myShort=" + myShort +
+                ", myLong=" + myLong +
+                ", string='" + string + '\'' +
+                ", string2='" + string2 + '\'' +
+                ", bigDecimal=" + bigDecimal +
+                ", bigInteger=" + bigInteger +
+                ", date=" + date +
+                ", myFloat=" + myFloat +
+                ", myDouble=" + myDouble +
+                ", myByte=" + myByte +
+                ", foo=" + foo +
+                ", bar=" + bar +
+                ", allType=" + allType +
+                ", allTypes=" + allTypes +
+                '}';
+    }
+}
+```
+
+## Json parse and serialize options
+
+You customize the settings via the factories.
+You can customize if the parser and serializer uses fields, properties or both.
+You can also customize how the parser should parser the data (strict or relaxed or even ASCII PLIST style).
+
+
+
+```
+
+        JsonParserFactory jsonParserFactory = new JsonParserFactory()
+                .useFieldsFirst().useFieldsOnly().usePropertiesFirst().usePropertyOnly() //one of these
+                .plistStyle() //allow parsing of ASCII PList style files
+                .lax() //allow loose parsing of JSON like JSON Smart
+                .strict() //opposite of lax
+                .setCharset( StandardCharsets.UTF_8 ) //Set the standard charset, defaults to UTF_8
+                .setChop( true ) //chops up buffer overlay buffer (more discussion of this later)
+                .setLazyChop( true ) //similar to chop but only does it after map.get
+                ;
+
+        JsonSerializerFactory jsonSerializerFactory = new JsonSerializerFactory()
+                .useFieldsFirst().useFieldsOnly().usePropertiesFirst().usePropertyOnly() //one of these
+                //.addPropertySerializer(  )  customize property output
+                //.addTypeSerializer(  )      customize type output
+                .useJsonFormatForDates() //use json dates
+                //.addFilter(  )   add a property filter to exclude properties
+                .includeEmpty().includeNulls().includeDefaultValues() //override defaults
+                .handleComplexBackReference() //uses identity map to track complex back reference and avoid them
+                .setHandleSimpleBackReference( true ) //looks for simple back reference for parent
+                .setCacheInstances( true ) //turns on caching for immutable objects
+                ;
+
+
+```
+
+
+Once you have the factories you can create parsers, serializers or object mappers with them as follows:
+
+```
+
+        //You can use parser and serializer directly.
+        final JsonParser jsonParser = jsonParserFactory.create();
+        final JsonSerializer jsonSerializer = jsonSerializerFactory.create();
+
+        File file = File.createTempFile( "userList", ".json" );
+        String jsonString = jsonSerializer.serialize( users ).toString();
+        IO.write( IO.path( file.toString()), jsonString);
+        List<User> users2 = jsonParser.parseListFromFile( User.class, file.toString() );
+  
+        // Or you can pass them to the ObjectMapper interface you know and love, 
+        // just pass the factories to it.
+        ObjectMapper mapper = ObjectMapperFactory.create(jsonParserFactory, jsonSerializerFactory);
+
+
+        mapper.writeValue( file, users  );
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+        puts (userList);
+        puts ( mapper.writeValueAsString( userList ) );
+
+
 
 ```

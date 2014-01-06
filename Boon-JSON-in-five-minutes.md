@@ -2,7 +2,7 @@
 
 Boon is not a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about.
 
-
+* [Process Model For Data Binding](#processing-model-data-binding)
 
 ## Processing model: Data Binding
 

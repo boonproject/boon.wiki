@@ -1,7 +1,7 @@
 ## Boon and JSON
 
 Boon is not a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. 
-[Boon is the fastest way to serialize and parse JSON in Java so far.](http://rick-hightower.blogspot.com/2013/12/boon-json-parser-seems-to-be-fastest.html). In addition it has a very easy to use, convention-based API.
+[Boon is the fastest way to serialize and parse JSON in Java so far.](http://rick-hightower.blogspot.com/2013/12/boon-json-parser-seems-to-be-fastest.html). It is faster at object serialization, enabling JSON expressions, JSON parsing and much more. Boon JSON is FAST! In addition it has a very easy to use, convention-based API.
 
 ![Fastest JSON Parser around](http://3.bp.blogspot.com/-UY2MSeyvLxY/UrstT-EwK3I/AAAAAAAAEBA/7f40nzmvclw/s1600/boonVJacksonJson.png)
 ![Fastest JSON Parser in the west!](http://4.bp.blogspot.com/-BjpeE7IaFYc/UrsueFC2wZI/AAAAAAAAEBM/XY_Jm2cXf_Q/s1600/largeStringBoon.png)
@@ -24,6 +24,7 @@ TOC
 * [Complete Code listing so far](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#complete-code-listing-so-far)
 * [Primitive Parsing - parse primitive and primitive arrays](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#primitive-parsing)
 * [Customizing JSON parser and serializer with factories](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#json-parse-and-serialize-options)
+* [Boon is faster than Jackson, GSON and others](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#boon-speed)
 
 ## Processing model: Data Binding
 
@@ -2612,4 +2613,3 @@ Boon is substantially faster!
 ```
 
 Boon wins the object serialization battle.
-

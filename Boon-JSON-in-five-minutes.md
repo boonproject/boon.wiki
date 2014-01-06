@@ -10,12 +10,12 @@ Boon is not a JSON parsing project. It is more than that, but JSON parsing is in
 * [Just works philosophy by example](#examples-of-it-just-works)
 * [Boon and REST, HTTP GET  POST](#boon-and-rest)
 * [Code Listing so far](#complete-code-listing-so-far-for-tutorial)
-* [Working with Dates, smart standard date hanlding](#working-with-dates)
+* [Working with Dates - smart standard date handling](#working-with-dates)
 * [Raw data binding](#raw-data-binding-example)
 * [Data bindings with Generics](#data-binding-with-generics)
 * [Using Annotations to include or exclude properties](#annotations)
 * [Complete Code listing so far](#complete-code-listing-so-far)
-* [Primitive Parsing, parse primitive and primitive arrays](#primitive-parsing)
+* [Primitive Parsing - parse primitive and primitive arrays](#primitive-parsing)
 
 ## Processing model: Data Binding
 

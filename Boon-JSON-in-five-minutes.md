@@ -1,3 +1,9 @@
+## Boon and JSON
+
+Boon is not a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about.
+
+
+
 ## Processing model: Data Binding
 
 Boon mainly focuses on data binding and index overlay. The final interface is always about data binding as it is the most convenient one to use. Data binding allows for conversion between JSON data and Java objects. 

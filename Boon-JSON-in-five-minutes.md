@@ -2690,3 +2690,43 @@ No active view means, all fields are not filtered by @JsonView as follows:
  
 Since we did not have a _**view**_, then the _**empId**_ was not filtered.
 
+Let me break this down a little. If you did not get it yet...
+
+To activate a view you do this:
+
+```
+      serializer = new JsonSerializerFactory().useAnnotations().setView( "internal" ).create();
+```
+
+The above creates a serializer for the view names "_**internal**_".
+
+
+The developer uses the @JsonViews annotations to turn on or turn off views.
+
+```
+  public static class User {
+ 
+ 
+      @JsonViews( ignoreWithViews = {"public"},
+              includeWithViews = {"internal"})
+      private String empId = "555-55-5555";
+```
+
+The above says: turn off this field if the serializer is _**public**_, but include it if the _**view**_ is _**internal**_.
+
+Since we used the _**internal**_ view name when we created the serializer, it will not put the _**empId**_ in the serialization.
+
+If you use a view name, as this is written, it will only output _**empId**_ if the view name is _**internal**_.
+
+_**ignoreWithViews**_ and _**includeWithViews**_ take a list of view names so a field can be written out with multiple views and excluded from multiple views.
+
+Your view names could be _**user-listing**_, _**user-form**_, etc. The idea being, I want to use the same DTO but I don't always want all of the fields sent.
+
+To exclude the _**empId**_, you would create the _**serializer**_ as follows:
+
+```
+      JsonSerializer serializer = new JsonSerializerFactory().useAnnotations().setView( "public" ).create();
+      String str = serializer.serialize( rick ).toString();
+```
+
+Thoughts?

@@ -25,6 +25,7 @@ TOC
 * [Primitive Parsing - parse primitive and primitive arrays](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#primitive-parsing)
 * [Customizing JSON parser and serializer with factories](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#json-parse-and-serialize-options)
 * [Boon is faster than Jackson, GSON and others](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#boon-speed)
+* [Filtering fields based on active view](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#jsonviews)
 
 ## Processing model: Data Binding
 

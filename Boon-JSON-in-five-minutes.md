@@ -42,7 +42,7 @@ As mentioned above, simple here just means that range of value types is limited 
         Map<String,Object> rootAsMap =  mapper.readValue(src, Map.class);
 ```
 
-# Complete code listing for tutorial
+# Complete code listing for tutorial so far
 
 ```
 package org.boon.json;
@@ -1140,4 +1140,471 @@ usersFromFileAsJSON
         "birthDate": "1980-05-26T00:00:00.822Z"
     }
 ]
+```
+
+## Complete code listing so far
+
+```
+package org.boon.json;
+
+import org.boon.Lists;
+import org.boon.core.Dates;
+import org.boon.core.reflection.BeanUtils;
+import org.boon.core.reflection.MapObjectConversion;
+import org.boon.json.annotations.JsonIgnore;
+import org.boon.json.annotations.JsonInclude;
+
+import java.io.File;
+import java.io.InputStream;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static org.boon.Boon.puts;
+
+/**
+ * Created by rick on 1/4/14.
+ */
+public class JsonTutorial {
+
+
+    public static class MyBean {
+        String name = "Rick";
+
+        @Override
+        public String toString() {
+            return "MyBean{" +
+                    "name='" + name + '\'' +
+                    '}';
+        }
+    }
+
+
+    public static class User {
+
+        @JsonIgnore
+        private String ssn = "555-55-5555";
+
+        @JsonInclude
+        private String status = null;
+
+        public enum Gender {MALE, FEMALE}
+
+
+
+        public static class Name {
+            private String first, last;
+
+            public Name( String _first, String _last ) {
+                this.first = _first;
+                this.last = _last;
+            }
+
+            public String getFirst() {
+                return first;
+            }
+
+            public String getLast() {
+                return last;
+            }
+
+            public void setFirst( String s ) {
+                first = s;
+            }
+
+            public void setLast( String s ) {
+                last = s;
+            }
+
+            @Override
+            public String toString() {
+                return "Name{" +
+                        "first='" + first + '\'' +
+                        ", last='" + last + '\'' +
+                        '}';
+            }
+        }
+
+        private Gender gender;
+        private Name name;
+        private boolean verified;
+        private Date birthDate;
+
+        public Name getName() {
+            return name;
+        }
+
+        public boolean isVerified() {
+            return verified;
+        }
+
+        public Gender getGender() {
+            return gender;
+        }
+
+        public void setName( Name n ) {
+            name = n;
+        }
+
+        public void setVerified( boolean b ) {
+            verified = b;
+        }
+
+        public void setGender( Gender g ) {
+            gender = g;
+        }
+
+        public Date getBirthDate() {
+            return birthDate;
+        }
+
+        public void setBirthDate( Date birthDate ) {
+            this.birthDate = birthDate;
+        }
+
+        @Override
+        public String toString() {
+            return "User{" +
+                    "gender=" + gender +
+                    ", name=" + name +
+                    ", verified=" + verified +
+                    ", birthDate=" + birthDate +
+                    '}';
+        }
+    }
+
+
+    static User user = new User();
+
+    static {
+        user.setGender( User.Gender.MALE );
+        user.setName( new User.Name( "Richard", "Hightower" ) );
+        user.setVerified( true );
+        user.setBirthDate( Dates.getUSDate( 5, 25, 1980 ) );
+    }
+
+    public static void part1() throws Exception {
+
+
+        MyBean myBean = new MyBean();
+        File dst = File.createTempFile( "emp", ".json" );
+
+        ObjectMapper mapper = ObjectMapperFactory.create();
+
+        puts( "json string", mapper.writeValueAsString( myBean ) );
+
+        mapper.writeValue( dst, myBean ); // where 'dst' can be File, OutputStream or Writer
+
+
+        File src = dst;
+        MyBean value = mapper.readValue( src, MyBean.class ); // 'src' can be File, InputStream, Reader, String
+
+        puts( "mybean", value );
+
+
+        Object root = mapper.readValue( src, Object.class );
+        Map<String, Object> rootAsMap = mapper.readValue( src, Map.class );
+
+        puts( "root", root );
+        puts( "rootAsMap", rootAsMap );
+
+
+        MyBean myBean1 = new MyBean();
+        myBean1.name = "Diana";
+        MyBean myBean2 = new MyBean();
+        myBean2.name = "Rick";
+
+        dst = File.createTempFile( "empList", ".json" );
+
+        final List<MyBean> list = Lists.list( myBean1, myBean2 );
+
+        puts( "json string", mapper.writeValueAsString( list ) );
+
+        mapper.writeValue( dst, list );
+
+        src = dst;
+
+        List<MyBean> beans = mapper.readValue( src, List.class, MyBean.class );
+
+        puts( "mybeans", beans );
+
+
+    }
+
+    public static void part2() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.create();
+
+
+        puts( mapper.writeValueAsString( user ) );
+
+
+        //Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        User userFromFile = mapper.readValue( file, User.class );
+
+        puts( "userFromFile", userFromFile );
+
+
+        Path path = Paths.get( file.toString() );
+        InputStream inputStream = Files.newInputStream( path );
+
+        User userFromInput = mapper.readValue( inputStream, User.class );
+        puts( "userFromInput", userFromInput );
+
+
+        Reader reader = Files.newBufferedReader( path, StandardCharsets.UTF_8 );
+        User userFromReader = mapper.readValue( reader, User.class );
+
+        puts( "userFromReader", userFromReader );
+
+
+    }
+
+    public static void part3() throws Exception {
+        part3_1();
+        part3_2();
+    }
+
+    public static void part3_1() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.create();
+        puts( mapper.writeValueAsString( user ) );
+
+        User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
+
+        puts( user2 );
+    }
+
+
+    public static void part3_2() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        puts( mapper.writeValueAsString( user ) );
+
+        User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
+
+        puts( user2 );
+
+    }
+
+    public static void part5() throws Exception {
+
+        puts ("\n\n\n", "\npart5");
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        final User diana = BeanUtils.copy( user );
+        final User rick = BeanUtils.copy( user );
+        diana.getName().setFirst( "Diana" );
+        rick.getName().setFirst( "Rick" );
+        diana.setBirthDate( Dates.getUSDate( 8, 21, 1984 ) );
+
+
+        File file = File.createTempFile( "userList", ".json" );
+
+        List<User> users = Lists.list( diana, rick );
+
+        mapper.writeValue( file, users  );
+
+
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+
+
+        puts (userList);
+
+        puts ( mapper.writeValueAsString( userList ) );
+
+
+    }
+
+    public static void part4() throws Exception {
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        puts( mapper.writeValueAsString( user ) );
+
+
+        //Now to write and then read this as a file.
+
+        File file = File.createTempFile( "user", ".json" );
+
+        mapper.writeValue( file, user );
+
+        Object userFromFile = mapper.readValue( file, Object.class );
+
+        puts( "userFromFile", "type", userFromFile.getClass(), "value", userFromFile );
+
+        Map<String, Object> map = (Map<String, Object>) mapper.readValue( file, Map.class );
+
+        puts( "userFromFile", "type", map.getClass(), "value", map );
+
+
+        puts( "userFromFile.name", "type", map.get("name").getClass(),
+                "value", map.get("name") );
+
+
+        puts( "userFromFile.birthDate", "type", map.get("birthDate").getClass(),
+                "value", map.get("birthDate") );
+
+
+        puts( "userFromFile.gender", "type", map.get("gender").getClass(),
+                "value", map.get("gender") );
+
+
+        User userFromMap =
+               MapObjectConversion.fromMap(
+                       map, User.class);
+
+        puts ( userFromMap );
+
+    }
+
+
+    public static void part6() throws Exception {
+
+        puts ("\n\n\n", "\npart6");
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+
+
+        final User diana = BeanUtils.copy( user );
+        final User rick = BeanUtils.copy( user );
+        diana.getName().setFirst( "Diana" );
+        diana.setGender( User.Gender.FEMALE );
+        rick.getName().setFirst( "Rick" );
+        diana.setBirthDate( Dates.getUSDate( 8, 21, 1984 ) );
+
+
+        File file = File.createTempFile( "userList", ".json" );
+
+        List<User> users = Lists.list( diana, rick );
+
+        mapper.writeValue( file, users  );
+
+
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+
+
+        puts (userList);
+
+        puts ( mapper.writeValueAsString( userList ) );
+
+
+    }
+
+    public static void part7() throws Exception {
+
+        puts ("\n\n\n", "\npart7");
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseAnnotations( true );
+
+
+        /* Create two users. */
+        final User diana = BeanUtils.copy( user );
+        final User rick = BeanUtils.copy( user );
+        diana.getName().setFirst( "Diana" );
+        diana.setGender( User.Gender.FEMALE );
+        rick.getName().setFirst( "Rick" );
+        diana.setBirthDate( Dates.getUSDate( 8, 21, 1984 ) );
+
+        File file = File.createTempFile( "userList", ".json" );
+        List<User> users = Lists.list( diana, rick );
+
+
+        /* Inspect the JSON of the users from the file. */
+        puts ("users", mapper.writeValueAsString( users ) );
+
+
+        /* Write users out to file. */
+        mapper.writeValue( file, users  );
+
+        /* Reader Users back from file. */
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+
+
+        puts ("userListBeansReadFromFile", userList);
+
+        /* Inspect the JSON of the users from the file. */
+        puts ("usersFromFileAsJSON", mapper.writeValueAsString( userList ) );
+
+
+    }
+
+    public static void main( String... args ) throws Exception {
+
+        part1();
+        part2();
+        part3();
+        part4();
+        part5();
+        part6();
+        part7();
+
+
+    }
+}
+
+```
+
+Output so far
+
+```
+json string {"name":"Rick"} 
+mybean MyBean{name='Rick'} 
+root {name=Rick} 
+rootAsMap {name=Rick} 
+json string [{"name":"Diana"},{"name":"Rick"}] 
+mybeans [MyBean{name='Diana'}, MyBean{name='Rick'}] 
+{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":328147200833} 
+userFromFile User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+userFromInput User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+userFromReader User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":328147200833} 
+User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.833Z"} 
+User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Richard","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.833Z"} 
+userFromFile type class org.boon.core.value.LazyValueMap value {ssn=555-55-5555, gender=MALE, birthDate=Sun May 25 17:00:00 PDT 1980, verified=true, name={last=Hightower, first=Richard}} 
+userFromFile type class org.boon.core.value.LazyValueMap value {ssn=555-55-5555, gender=MALE, birthDate=Sun May 25 17:00:00 PDT 1980, verified=true, name={last=Hightower, first=Richard}} 
+userFromFile.name type class org.boon.core.value.LazyValueMap value {last=Hightower, first=Richard} 
+userFromFile.birthDate type class java.util.Date value Sun May 25 17:00:00 PDT 1980 
+userFromFile.gender type class java.lang.String value MALE 
+User{gender=MALE, name=Name{first='Richard', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980} 
+
+
+
+ 
+part5 
+[User{gender=MALE, name=Name{first='Diana', last='Hightower'}, verified=true, birthDate=Tue Aug 21 17:00:00 PDT 1984}, User{gender=MALE, name=Name{first='Rick', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980}] 
+[{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Diana","last":"Hightower"},"verified":true,"birthDate":"1984-08-22T00:00:00.989Z"},{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Rick","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.833Z"}] 
+
+
+
+ 
+part6 
+[User{gender=FEMALE, name=Name{first='Diana', last='Hightower'}, verified=true, birthDate=Tue Aug 21 17:00:00 PDT 1984}, User{gender=MALE, name=Name{first='Rick', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980}] 
+[{"ssn":"555-55-5555","gender":"FEMALE","name":{"first":"Diana","last":"Hightower"},"verified":true,"birthDate":"1984-08-22T00:00:00.991Z"},{"ssn":"555-55-5555","gender":"MALE","name":{"first":"Rick","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.833Z"}] 
+
+
+
+ 
+part7 
+users [{"status":null,"gender":"FEMALE","name":{"first":"Diana","last":"Hightower"},"verified":true,"birthDate":"1984-08-22T00:00:00.992Z"},{"status":null,"gender":"MALE","name":{"first":"Rick","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.833Z"}] 
+userListBeansReadFromFile [User{gender=FEMALE, name=Name{first='Diana', last='Hightower'}, verified=true, birthDate=Tue Aug 21 17:00:00 PDT 1984}, User{gender=MALE, name=Name{first='Rick', last='Hightower'}, verified=true, birthDate=Sun May 25 17:00:00 PDT 1980}] 
+usersFromFileAsJSON [{"status":null,"gender":"FEMALE","name":{"first":"Diana","last":"Hightower"},"verified":true,"birthDate":"1984-08-22T00:00:00.992Z"},{"status":null,"gender":"MALE","name":{"first":"Rick","last":"Hightower"},"verified":true,"birthDate":"1980-05-26T00:00:00.833Z"}] 
+
+Process finished with exit code 0
+
 ```

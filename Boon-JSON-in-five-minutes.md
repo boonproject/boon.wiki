@@ -2730,3 +2730,39 @@ To exclude the _**empId**_, you would create the _**serializer**_ as follows:
 ```
 
 Thoughts?
+
+
+Further Reading:
+===
+
+If you are new to boon start here: 
+
+* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
+* [More...](https://github.com/RichardHightower/boon/wiki/_pages)
+* [Boon Home](https://github.com/RichardHightower/boon/wiki)
+* [Boon Source](https://github.com/RichardHightower/boon/wiki)
+
+
+Why Boon
+====
+Easily read in files into lines or a giant string with one method call.
+Boon has Slice notation for dealing with Strings, Lists, primitive arrays, etc.
+If you are from Groovy land, Ruby land, Python land, or whatever land, and you have to use
+Java then Boon might give you some relief. If you are like me, and you like to use Java,
+then Boon is for you too.
+
+Core Boon Philosophy
+===
+Core Boon will never have any dependencies.
+It will always be able to run as a single jar.
+
+
+===
+
+Contact Info
+
+
+[blog](http://rick-hightower.blogspot.com/)|[twitter](https://twitter.com/RickHigh|[infoq]http://www.infoq.com/author/Rick-Hightower|[stackoverflow](http://stackoverflow.com/users/2876739/rickhigh)|[java lobby](http://java.dzone.com/users/rhightower)|Other | richard high tower AT g mail dot c-o-m (Rick Hightower)|[work](http://www.mammatustech.com/)|[cloud](http://cloud.mammatustech.com/)|[nosql](http://nosql.mammatustech.com/)

@@ -1082,4 +1082,62 @@ By default (can be overridden with the factory) Boon will not write out nulls, e
 Boon by default outputs all properties and/or fields of an object. Let's say you had an employee directory and an employee has a SSN. You don't want to output an SSN so you can leave it out with a _**@JsonIgnore**_. Let's show how these work in practice.
 
 
+Continuing our example before, let's create an SSN that we don't want output with JsonIgnore and a status string that we want written even if it is null or empty.
 
+
+Using @_**JsonIgnore**_ and @_**JsonInclude**_
+```
+    public class User {
+
+        @JsonIgnore
+        private String ssn = "555-55-5555";
+
+        @JsonInclude
+        private String status = null;
+
+```
+
+*Write them out*
+```
+        /* Write users out to file. */
+        mapper.writeValue( file, users  );
+
+        /* Reader Users back from file. */
+        List<User> userList = mapper.readValue( file, List.class, User.class  );
+
+
+        puts ("userListBeansReadFromFile", userList);
+
+        /* Inspect the JSON of the users from the file. */
+        puts ("usersFromFileAsJSON", mapper.writeValueAsString( userList ) );
+
+```
+
+
+**Output**
+```
+
+usersFromFileAsJSON 
+[
+    {
+        "status": null,
+        "gender": "FEMALE",
+        "name": {
+            "first": "Diana",
+            "last": "Hightower"
+        },
+        "verified": true,
+        "birthDate": "1984-08-22T00:00:00.910Z"
+    },
+    {
+        "status": null,
+        "gender": "MALE",
+        "name": {
+            "first": "Rick",
+            "last": "Hightower"
+        },
+        "verified": true,
+        "birthDate": "1980-05-26T00:00:00.822Z"
+    }
+]
+```

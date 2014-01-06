@@ -15,6 +15,7 @@ Boon is not a JSON parsing project. It is more than that, but JSON parsing is in
 * [Data bindings with Generics](#data-binding-with-generics)
 * [Using Annotations to include or exclude properties](#annotations)
 * [Complete Code listing so far](#complete-code-listing-so-far)
+* [Primitive Parsing, parse primitive and primitive arrays](#primitive-parsing)
 
 ## Processing model: Data Binding
 

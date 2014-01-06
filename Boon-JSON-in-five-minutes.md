@@ -2613,3 +2613,79 @@ Boon is substantially faster!
 ```
 
 Boon wins the object serialization battle.
+
+
+## JsonViews
+
+Boon allows fields to be included or ignored if a view is active.
+
+Returning to our User example.
+Let's say you have a user with the following empId that may or may not be active based on a view as follows:
+
+```
+    public static class User {
+
+
+        @JsonViews( ignoreWithViews = {"public"},
+                includeWithViews = {"internal"})
+        private String empId = "555-55-5555";
+
+```
+
+To activate the inclusion of empId field, you activate the _**public**_ view.
+No active view means all fields will be active with JsonViews. 
+To filter a field from a view, you must activate a view.
+
+Here is an example and some sample output to show how this works:
+
+```
+
+        final User rick = BeanUtils.copy( user );
+        rick.getName().setFirst( "Rick" );
+
+        boolean ok = true;
+
+
+        JsonSerializer serializer = new JsonSerializerFactory().useAnnotations().setView( "public" ).create();
+        String str = serializer.serialize( rick ).toString();
+
+        puts (str);
+        ok |= !str.contains( "\"empId\":" ) || die(str);
+
+```
+
+Here we serialize using the _**public**_ view so as expected, we do not get the _**empId**_
+
+```
+{"status":null,"gender":"MALE","name":{"first":"Rick","last":"Hightower"},"verified":true,"birthDate":328147200024} 
+```
+
+Next we serialize with the _**internal**_ view so as expected we do get the _**empId**_.
+
+```
+
+        serializer = new JsonSerializerFactory().useAnnotations().setView( "internal" ).create();
+        str = serializer.serialize( rick ).toString();
+        ok |= str.contains( "\"empId\":" ) || die(str);
+
+        puts (str);
+```
+
+Here is the empId as expected:
+
+```
+{"empId":"555-55-5555","status":null,"gender":"MALE","name":{"first":"Rick","last":"Hightower"},"verified":true,"birthDate":328147200024} 
+
+```
+No active view means, all fields are not filtered by @JsonView as follows:
+
+```
+        serializer = new JsonSerializerFactory().useAnnotations().create();
+        str = serializer.serialize( rick ).toString();
+        ok |= str.contains( "\"empId\":" ) || die(str);
+
+        puts (str);
+```
+ 
+Since we did not have a _**view**_, then the _**empId**_ was not filtered.
+

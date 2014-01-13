@@ -2846,6 +2846,26 @@ Now you might think to handle the above you need a lot of annotations and you ma
 
 Less fiddling with annotations. More getting stuff done.
 
+
+##Using annotations to customize serialization property
+
+If you want to change the name of a property, you can use the following:
+
+```
+public class Person {
+
+    @JsonProperty ( "moniker" )
+    public String name;
+
+    @SerializedName ( "homeTown" )
+    public String city;
+
+```
+
+@JsonProperty is a Jackson style annotation. 
+@SerializedName is a Gson style annotation.
+You can use either one, they do the same thing, change the way the object is written and read from JSON. 
+
 Thoughts?
 
 

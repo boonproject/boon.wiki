@@ -2750,6 +2750,101 @@ To exclude the _**empId**_, you would create the _**serializer**_ as follows:
       String str = serializer.serialize( rick ).toString();
 ```
 
+
+## Subclasses, Interfaces and Abstract classes
+
+Boon knows how to deal with subclasses, interfaces and abstract classes without intervention for proper 
+field serialization. It just does the right thing.
+
+Check out the following example:
+
+```
+public class Person {
+    public Pet pet;
+    public Animal pet2;
+
+…
+}
+```
+
+```
+
+public interface Animal {
+
+
+    void name(String name);
+}
+
+```
+
+
+```
+package org.boon.json.test;
+
+public abstract class Pet implements Animal{
+
+    public String name;
+
+    public void name (String name) {
+        this.name = name;
+    }
+}
+
+```
+
+```
+
+public class Dog extends Pet implements Animal{
+    public boolean barks;
+}
+
+```
+
+
+Now you might think to handle the above you need a lot of annotations and you may even need to read some additional documentation, but no! It just works. Demonstrated as follows:
+
+```
+        Person person = new Person();
+        person.name = "Rick";
+        person.city = "Tucson";
+        person.pet = new Dog ();
+        person.pet2 = new Dog ();
+        person.pet.name = "Mooney";
+        person.pet2.name ( "Annabel" );
+
+        ((Dog)person.pet).barks = true;
+
+        ObjectMapper mapper = ObjectMapperFactory.createUseAnnotations( true );
+
+
+
+        puts ( mapper.toJson ( person ) );
+
+        Map <String, Object> map = ( Map<String, Object> ) mapper.fromJson ( mapper.toJson ( person ), Map.class );
+
+        Map <String, Object> petMap = ( Map<String, Object> ) map.get ( "pet" );
+        Map <String, Object> pet2Map = ( Map<String, Object> ) map.get ( "pet" );
+
+        String className = (String)petMap.get("class");
+
+        boolean ok = className.endsWith ( ".Dog" )  || die(className);
+
+        className = (String)pet2Map.get("class");
+
+        ok = className.endsWith ( ".Dog" )  || die(className);
+
+        Person person2 = mapper.fromJson ( mapper.toJson ( person ), Person.class );
+
+        Dog dog = (Dog)person2.pet;
+        ok = dog.name.equals ( "Mooney" )  || die( dog.name );
+
+        dog = (Dog)person2.pet2;
+        ok = dog.name.equals ( "Annabel" )  || die( dog.name );
+
+```
+
+Less fiddling with annotations. More getting stuff done.
+
 Thoughts?
 
 

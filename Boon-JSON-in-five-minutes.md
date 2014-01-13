@@ -30,6 +30,7 @@ TOC
 * [Customizing JSON parser and serializer with factories](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#json-parse-and-serialize-options)
 * [Boon is faster than Jackson, GSON and others](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#boon-speed)
 * [Filtering fields based on active view](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#jsonviews)
+* [Working with subclasses, interfaces and abstract classes](https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes#subclasses-interfaces-and-abstract-classes)
 
 ## Processing model: Data Binding
 

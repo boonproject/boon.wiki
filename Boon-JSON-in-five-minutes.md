@@ -46,18 +46,35 @@ You can do simple data binding that only uses standard JDK container types (List
 
 Serialization is achieved by:
 
+**Jackson style**
 ```
         ObjectMapper mapper =  ObjectMapperFactory.create();
         mapper.writeValue(dst, myBean); // where 'dst' can be File, OutputStream or Writer
+```
+
+**Gson Style**
+
+```
+        ObjectMapper mapper =  ObjectMapperFactory.create();
+        String dst = mapper.toJson(myBean); 
 ```
 
 ## Full Data Binding
 
 When using full data binding, deserialization type must be fully specified as something other than Object.class. For example:
 
+**Jackson style**
 ```
   MyBean value = mapper.readValue(src, MyBean.class); // 'src' can be File, InputStream, Reader, String
 ```
+
+
+**Gson style**
+```
+  MyBean value = mapper.fromJson(src, MyBean.class); // 'src' can be File, InputStream, Reader, String
+```
+
+Boon supports both Jackson and Gson style annotations so if you are coming from those project or are used to those projects, Boon should just work.
 
 The main complication is handling of Generic types: if they are used, one has to use the two argument version of **_readValue_** to work around Java Type Erasure:
 

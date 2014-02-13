@@ -238,15 +238,17 @@ In addition to converting _**java.util.Lists**_ and _**java.util.Maps**_ into Ja
 ```
 
 output
+
 ```java
 Rick Employee From JSON LIST  Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
 Rick Employee From JSON LIST  Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
-```java
+```
+
 The _**fromJson**_ works just like you expect with both lists and maps. If the arguments or fields match it does the conversion. A match could mean we are checking a sub list or a sub map. Lists and Maps are interchangeable for conversion. 
 
 Boon JSON support has _**@JsonIgnore**_, _**@JsonView**_, _**@JsonProperty**_ (from Jackson),_** @Expose**_, _**@SerializedName**_ (from GSON), as well as support for @Inject, @In, reading config files in JSON, excluding properties, relaxed mode JSON, direct binary UTF-8 mode, and so much more. We will not cover any of that in this article. And Boon JSON is wicked, wicked fast. Faster (sometimes 2 to 3x faster) commonly used JSON libs. 
 
-This concludes longer drawn out conversations. Let's cover some edge cases of toList, toMap, toJson, fromList, fromMap, and fromJson.
+This concludes longer drawn out conversations. Let's cover some edge cases of _**toList**_, _**toMap**_, _**toJson**_, _**fromList**_, _**fromMap**_, and _**fromJson**_.
 
 ## Cookbook for using toList, toMap, toJson, etc.
 
@@ -282,6 +284,7 @@ The above test ends up calling this constructor.
 ```
 
 You can also do the conversion from a map instead of a list which is the more common case for JSON mapping.
+
 ```java
     @Test
     public void testBasicFromMaps() {

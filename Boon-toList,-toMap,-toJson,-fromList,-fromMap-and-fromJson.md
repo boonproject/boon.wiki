@@ -30,13 +30,13 @@ Let's express the same employee data
 but this time lets just use vanilla List and Maps.
 
 This employee is called Rick and we will store his info in _**rickList**_ and _**rickMap**_ as follows:
-```
+```java
         List<Object> rickList;
         Map<String, Object> rickMap;
 ```
 
 Employee as a list:
-```
+```java
         /** Creating a list. */
         rickList = list( "Rick", 29, list( "Jason", 21 ) );
 
@@ -44,7 +44,7 @@ Employee as a list:
 
 
 Employee as a map:
-```
+```java
         /** Creating a map. */
         rickMap = map(
                 "name", "Rick",
@@ -57,7 +57,7 @@ The function _**map**_ and _**list**_ are part of the Boon core lib. They help y
 
 Let's just show these as follows:
 
-```
+```java
         /** Showing the list and map. */
         puts( "Rick List", rickList );
         puts( "Rick Map ", rickMap );
@@ -68,7 +68,7 @@ The _**puts**_ function is a nice helper function that is a bit easier to use th
 
 The output of the above is as follows:
 
-```
+```java
 Rick List [Rick, 29, [Jason, 21]] 
 Rick Map  {name=Rick, age=29, boss={name=Jason, age=21}} 
 ```
@@ -76,7 +76,7 @@ Rick Map  {name=Rick, age=29, boss={name=Jason, age=21}}
 Just to show that there is no funny business, lets also print out the class info.
 
 code
-```
+```java
 
         /** Showing the list and map with type info. */
         puts( "Rick List    ", rpad(rickList, 60),  rickList.getClass() );
@@ -85,7 +85,7 @@ code
 ```
 
 output
-```
+```java
 
 Rick List     [Rick, 29, [Jason, 21]]                            class java.util.ArrayList 
 Rick Map      {name=Rick, age=29, boss={name=Jason, age=21}}     class java.util.LinkedHashMap 
@@ -98,7 +98,7 @@ So now we have an easy way to work with lists and maps, but what about accessing
 Boon implements slice notation and indexing so you can easily traverse a map of map of lists of maps.
 
 code
-```
+```java
         /** Indexing the list and map with boon slice index operator. */
         puts( "Rick's Name",  idx( rickList,     0 ), "     from", rickList );
         puts( "Rick's Name",  idx( rickMap, "name" ), "     from", rickMap  );
@@ -108,7 +108,7 @@ code
 ```
 
 output
-```
+```java
 Rick's Name Rick      from [Rick, 29, [Jason, 21]] 
 Rick's Name Rick      from {name=Rick, age=29, boss={name=Jason, age=21}} 
 Boss Name Jason 
@@ -116,7 +116,7 @@ Boss Name Jason
 ```
 Now to convert list and maps into JSON in Boon is easy (and very fast). (There is also a path notation like GPATH, and sorting, criteria, filtering but I don't want to get too far off track.)
 
-```
+```java
         String rickJsonList = toJson( rickList );
         String rickJsonMap  = toJson( rickMap );
 ```
@@ -124,7 +124,7 @@ Now to convert list and maps into JSON in Boon is easy (and very fast). (There i
 Let's see what the JSON data looks like:
 
 code
-```
+```java
         puts( "Rick JSON List", rpad( rickJsonList, 60 ), "len", rickJsonList.length() );
         puts( "Rick JSON Map ", rpad( rickJsonMap,  60 ), "len", rickJsonMap.length()  );
 
@@ -135,14 +135,14 @@ code
 ```
 
 output
-```
+```java
 Rick JSON List ["Rick",29,["Jason",21]]                                     len 24 
 Rick JSON Map  {"name":"Rick","age":29,"boss":{"name":"Jason","age":21}}    len 57 
 ```
 
 I found to really highlight the difference in size that using _**lpad**_ instead of _**rpad**_ works.
 
-```
+```java
 LEFT PAD really shows the difference 
 Rick JSON List                                     ["Rick",29,["Jason",21]] len 24 
 Rick JSON Map     {"name":"Rick","age":29,"boss":{"name":"Jason","age":21}} len 57 
@@ -154,7 +154,7 @@ If you are handling 100,000 WebSocket connections and trying to push out 1,000,0
 
 You can convert lists and maps into Java objects as follows:
 
-```
+```java
         /** Converting from List to objects */
         Employee rickEmployee =  fromList( rickList,  employee);
 
@@ -164,13 +164,13 @@ You can convert lists and maps into Java objects as follows:
 
 Let's see what that actually looks like:
 
-```
+```java
         puts (                   "Rick Employee From List      ", rickEmployee);
         puts (                   "Rick Employee From Map       ", rickEmployee);
 ```
 
 output
-```
+```java
 Rick Employee From List       Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
 Rick Employee From Map        Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
 ```
@@ -180,7 +180,7 @@ If the arguments match it does the conversion. A match could mean we are checkin
 In order for the above to work. I added a toString method to the Employee class.
 
 Update to class
-```
+```java
     public static Class<Employee> employee = Employee.class;
 
     public static class Employee {
@@ -225,7 +225,7 @@ I also added constructors to guide the JSON mapper how to convert a JSON list in
 
 In addition to converting _**java.util.Lists**_ and _**java.util.Maps**_ into Java objects, you can also convert JSON Lists and JSON Maps into Java objects as follows: 
 
-```
+```java
 
         /** Converting from JSON List to objects */
         rickEmployee =  fromJson( rickJsonList, employee );
@@ -238,10 +238,10 @@ In addition to converting _**java.util.Lists**_ and _**java.util.Maps**_ into Ja
 ```
 
 output
-```
+```java
 Rick Employee From JSON LIST  Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
 Rick Employee From JSON LIST  Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
-```
+```java
 The _**fromJson**_ works just like you expect with both lists and maps. If the arguments or fields match it does the conversion. A match could mean we are checking a sub list or a sub map. Lists and Maps are interchangeable for conversion. 
 
 Boon JSON support has _**@JsonIgnore**_, _**@JsonView**_, _**@JsonProperty**_ (from Jackson),_** @Expose**_, _**@SerializedName**_ (from GSON), as well as support for @Inject, @In, reading config files in JSON, excluding properties, relaxed mode JSON, direct binary UTF-8 mode, and so much more. We will not cover any of that in this article. And Boon JSON is wicked, wicked fast. Faster (sometimes 2 to 3x faster) commonly used JSON libs. 
@@ -252,7 +252,7 @@ This concludes longer drawn out conversations. Let's cover some edge cases of to
 
 Let's do a bit of a cookbook of fromList and toList
 
-```
+```java
 
     @Test
     public void testBasicFromList() {
@@ -270,7 +270,7 @@ The _**die**_ function was inspired from Perl.
 
 The above test ends up calling this constructor.
 
-```
+```java
 
     public static class Employee {
 
@@ -282,7 +282,7 @@ The above test ends up calling this constructor.
 ```
 
 You can also do the conversion from a map instead of a list which is the more common case for JSON mapping.
-```
+```java
     @Test
     public void testBasicFromMaps() {
         Employee emp = fromMap( map( "name", ( Object ) "Rick", "age", 29 ), Employee.class );
@@ -298,7 +298,7 @@ You can also do the conversion from a map instead of a list which is the more co
 When using maps you do not use a constructor and technically you don't need one when using fields, but you should have one. By default the mapping happens with the fields for maps and constructors for lists. You do not need to define a constructor at all for maps, and you do not have to have a no arg constructor. It just works. :) It is recommended that you define a constructor for lists because without it you are relying on field order. So if you do not use a constructor with lists to object conversion, please for the love of all that is holy have a serialization test to validate that someone does not add a field and screw everything up. In short, if you do list to object conversion, please, please, please define a constructor for each type of list you handle.
 
 You can mix and match list of maps or maps of lists as shown by this test:
-```
+```java
 
     @Test
     public void testFromMapWithAList() {
@@ -318,7 +318,7 @@ You can mix and match list of maps or maps of lists as shown by this test:
 
 
 This we did earlier in the tutorial section.
-```
+```java
 
     @Test
     public void testListWithSubList() {
@@ -345,7 +345,7 @@ This we did earlier in the tutorial section.
 
 
 The above calls this constructor.
-```
+```java
 
 
         public Employee( String name, int age, Employee boss ) {
@@ -359,7 +359,7 @@ The above calls this constructor.
 
 Did you also know that you could do this?
 
-```
+```java
     @Test
     public void testListWithSubListWithSubList() {
 
@@ -401,7 +401,7 @@ Did you also know that you could do this?
 
 
 The above calls this constructor.
-```
+```java
 
         public Employee( String name, int age, Employee boss, List<Employee> reports ) {
             this.name = name;
@@ -416,7 +416,7 @@ Think about that for a moment. Let that gel. Not only is the boss list converted
 
 You can also use a list or opt not to use a constructor at all:
 
-```
+```java
 
     @Test
     public void testListNotUsingConstructor() {
@@ -463,7 +463,7 @@ Never believe me without proof. :)
 
 Here we take a map of lists and maps and convert them into json then back to a map of lists and then into Employee.
 
-```
+```java
 
     @Test
     public void testFromJsonMapWithAList() {
@@ -486,7 +486,7 @@ Here we take a map of lists and maps and convert them into json then back to a m
 
 Here we take a list of list of lists of maps and lists them into json then back to a map of lists and then into Employee.
 
-```
+```java
 
     @Test
     public void testListWithSubListWithSubListUsingJson() {
@@ -530,7 +530,7 @@ The ability to go from a map or JSON map to a Java object has been in boon for a
 The ability to go from a list or JSON list into a Java object was added oh… let me think.. let me think… yesterday. If you have issues with the list to map / list, whatever, let me know. File an issue. I will add a test case and fix it.
 
 Here is the complete code listing for this example:
-```
+```java
 package org.boon.core.reflection;
 
 import org.boon.Lists;

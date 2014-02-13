@@ -8,6 +8,7 @@ Let me explain the best way I know how by showing you some code:
 
 Let's say you have an Employee class like so: 
 
+### Basic employee java object
 ```java
     public static Class<Employee> employee = Employee.class;
 
@@ -23,19 +24,21 @@ This is a pretty run of the mill Java class.
 An employee has a name, an age, a boss and a list of direct reports (employees who report to him).
 
 
-## Employees in other formats
+## Employees in other formats (list, map, JSON)
 When you are integrating with other systems via messaging, reading CSV files, getting data from the filesystem, etc. not everyone will express employees in the same way. The rise of XML and JSON is mainly due to the need to share data between disparate systems that might not have the exact same concept as you do of an employee. 
 
 Let's express the same employee data
 but this time lets just use vanilla List and Maps.
 
 This employee is called Rick and we will store his info in _**rickList**_ and _**rickMap**_ as follows:
+### List rick and Map rick
 ```java
         List<Object> rickList;
         Map<String, Object> rickMap;
 ```
 
 Employee as a list:
+### Employee as a list
 ```java
         /** Creating a list. */
         rickList = list( "Rick", 29, list( "Jason", 21 ) );
@@ -44,6 +47,8 @@ Employee as a list:
 
 
 Employee as a map:
+
+### Employee as a map
 ```java
         /** Creating a map. */
         rickMap = map(
@@ -57,6 +62,8 @@ The function _**map**_ and _**list**_ are part of the Boon core lib. They help y
 
 Let's just show these as follows:
 
+
+### Printing list and map employee out (System.out)
 ```java
         /** Showing the list and map. */
         puts( "Rick List", rickList );
@@ -75,6 +82,8 @@ Rick Map  {name=Rick, age=29, boss={name=Jason, age=21}}
 
 Just to show that there is no funny business, lets also print out the class info.
 
+
+### No really.. they are just java.util.Map and java.util.List
 code
 ```java
 
@@ -97,6 +106,8 @@ So now we have an easy way to work with lists and maps, but what about accessing
 ## Slicing and dicing lists and maps
 Boon implements slice notation and indexing so you can easily traverse a map of map of lists of maps.
 
+
+### indexing lists and maps with idx, idxMap, idxList, idxBoolean, idxString, etc.
 code
 ```java
         /** Indexing the list and map with boon slice index operator. */
@@ -116,6 +127,8 @@ Boss Name Jason
 ```
 Now to convert list and maps into JSON in Boon is easy (and very fast). (There is also a path notation like GPATH, and sorting, criteria, filtering but I don't want to get too far off track.)
 
+
+### Converting lists and maps to JSON
 ```java
         String rickJsonList = toJson( rickList );
         String rickJsonMap  = toJson( rickMap );
@@ -123,6 +136,8 @@ Now to convert list and maps into JSON in Boon is easy (and very fast). (There i
 
 Let's see what the JSON data looks like:
 
+
+### Size matters (sometimes)
 code
 ```java
         puts( "Rick JSON List", rpad( rickJsonList, 60 ), "len", rickJsonList.length() );
@@ -142,6 +157,7 @@ Rick JSON Map  {"name":"Rick","age":29,"boss":{"name":"Jason","age":21}}    len 
 
 I found to really highlight the difference in size that using _**lpad**_ instead of _**rpad**_ works.
 
+output with lpad
 ```java
 LEFT PAD really shows the difference 
 Rick JSON List                                     ["Rick",29,["Jason",21]] len 24 
@@ -154,6 +170,8 @@ If you are handling 100,000 WebSocket connections and trying to push out 1,000,0
 
 You can convert lists and maps into Java objects as follows:
 
+
+### Converting lists and maps into Employee objects
 ```java
         /** Converting from List to objects */
         Employee rickEmployee =  fromList( rickList,  employee);
@@ -164,6 +182,8 @@ You can convert lists and maps into Java objects as follows:
 
 Let's see what that actually looks like:
 
+
+### Inspecting the employees
 ```java
         puts (                   "Rick Employee From List      ", rickEmployee);
         puts (                   "Rick Employee From Map       ", rickEmployee);
@@ -175,11 +195,11 @@ Rick Employee From List       Employee{name='Rick', age=29, boss=Employee{name='
 Rick Employee From Map        Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
 ```
 
-If the arguments match it does the conversion. A match could mean we are checking a sub list or a sub map. Lists and Maps are interchangeable for conversion. 
+If the arguments match it does the conversion. A match could mean we are checking a sub list or a sub map as well. Lists and Maps are interchangeable for conversion (but map conversion is older and better tested). 
 
-In order for the above to work. I added a toString method to the Employee class.
+In order for the above to work. I added a _**toString**_ method to the Employee class.
 
-Update to class
+### Update to Employee class toString and some constructors
 ```java
     public static Class<Employee> employee = Employee.class;
 
@@ -225,6 +245,7 @@ I also added constructors to guide the JSON mapper how to convert a JSON list in
 
 In addition to converting _**java.util.Lists**_ and _**java.util.Maps**_ into Java objects, you can also convert JSON Lists and JSON Maps into Java objects as follows: 
 
+### Reading JSON map and list into Employee
 ```java
 
         /** Converting from JSON List to objects */
@@ -244,7 +265,7 @@ Rick Employee From JSON LIST  Employee{name='Rick', age=29, boss=Employee{name='
 Rick Employee From JSON LIST  Employee{name='Rick', age=29, boss=Employee{name='Jason', age=21, boss=executive}} 
 ```
 
-The _**fromJson**_ works just like you expect with both lists and maps. If the arguments or fields match it does the conversion. A match could mean we are checking a sub list or a sub map. Lists and Maps are interchangeable for conversion. 
+The _**fromJson**_ works just like you expect with both lists and maps (and if it does not let me know). If the arguments or fields match it does the conversion. A match could mean we are checking a sub list or a sub map. Lists and Maps are interchangeable for conversion. 
 
 Boon JSON support has _**@JsonIgnore**_, _**@JsonView**_, _**@JsonProperty**_ (from Jackson),_** @Expose**_, _**@SerializedName**_ (from GSON), as well as support for @Inject, @In, reading config files in JSON, excluding properties, relaxed mode JSON, direct binary UTF-8 mode, and so much more. We will not cover any of that in this article. And Boon JSON is wicked, wicked fast. Faster (sometimes 2 to 3x faster) commonly used JSON libs. 
 
@@ -254,6 +275,8 @@ This concludes longer drawn out conversations. Let's cover some edge cases of _*
 
 Let's do a bit of a cookbook of fromList and toList
 
+
+### Basic test
 ```java
 
     @Test
@@ -272,6 +295,8 @@ The _**die**_ function was inspired from Perl.
 
 The above test ends up calling this constructor.
 
+
+### Constructor that gets called
 ```java
 
     public static class Employee {
@@ -285,6 +310,8 @@ The above test ends up calling this constructor.
 
 You can also do the conversion from a map instead of a list which is the more common case for JSON mapping.
 
+
+### Basic map conversion
 ```java
     @Test
     public void testBasicFromMaps() {
@@ -298,9 +325,14 @@ You can also do the conversion from a map instead of a list which is the more co
 
 ```
 
-When using maps you do not use a constructor and technically you don't need one when using fields, but you should have one. By default the mapping happens with the fields for maps and constructors for lists. You do not need to define a constructor at all for maps, and you do not have to have a no arg constructor. It just works. :) It is recommended that you define a constructor for lists because without it you are relying on field order. So if you do not use a constructor with lists to object conversion, please for the love of all that is holy have a serialization test to validate that someone does not add a field and screw everything up. In short, if you do list to object conversion, please, please, please define a constructor for each type of list you handle.
+When using maps you do not use a constructor and technically you don't need one when using fields, but you should have one. By default the mapping happens with the fields for maps and constructors for lists. You do not need to define a constructor at all for maps, and you do not have to have a no arg constructor. It just works. :) 
+
+It is recommended that you define a constructor for lists because without it you are relying on field order. So if you do not use a constructor with lists to object conversion, please for the love of all that is holy have a serialization test to validate that someone does not add a field and screw everything up. In short, if you do list to object conversion, please, please, please define a constructor for each type of list you handle.
 
 You can mix and match list of maps or maps of lists as shown by this test:
+
+
+### Turning a map with a list into an Employee with an Employee boss
 ```java
 
     @Test
@@ -321,6 +353,9 @@ You can mix and match list of maps or maps of lists as shown by this test:
 
 
 This we did earlier in the tutorial section.
+
+
+### Turning a list with a list into an Employee with an Employee boss
 ```java
 
     @Test
@@ -348,6 +383,8 @@ This we did earlier in the tutorial section.
 
 
 The above calls this constructor.
+
+### This constructor gets called
 ```java
 
 
@@ -362,6 +399,8 @@ The above calls this constructor.
 
 Did you also know that you could do this?
 
+
+### Creating an Employee from a list that has a boss list and a reports list made up of lists
 ```java
     @Test
     public void testListWithSubListWithSubList() {
@@ -403,7 +442,7 @@ Did you also know that you could do this?
 
 
 
-The above calls this constructor.
+### The above calls this constructor.
 ```java
 
         public Employee( String name, int age, Employee boss, List<Employee> reports ) {
@@ -419,6 +458,7 @@ Think about that for a moment. Let that gel. Not only is the boss list converted
 
 You can also use a list or opt not to use a constructor at all:
 
+### Look mom. No constructors! 
 ```java
 
     @Test
@@ -466,6 +506,7 @@ Never believe me without proof. :)
 
 Here we take a map of lists and maps and convert them into json then back to a map of lists and then into Employee.
 
+# Mixed set of maps and lists from from Map to JSON, back into Map and then into Employee
 ```java
 
     @Test
@@ -489,6 +530,8 @@ Here we take a map of lists and maps and convert them into json then back to a m
 
 Here we take a list of list of lists of maps and lists them into json then back to a map of lists and then into Employee.
 
+
+# Mixed set of lists and from List to JSON, and back into Map and then into Employee
 ```java
 
     @Test

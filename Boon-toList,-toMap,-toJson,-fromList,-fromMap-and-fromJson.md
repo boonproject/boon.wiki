@@ -8,7 +8,7 @@ Let me explain the best way I know how by showing you some code:
 
 Let's say you have an Employee class like so: 
 
-```
+```java
     public static Class<Employee> employee = Employee.class;
 
     public static class Employee {

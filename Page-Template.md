@@ -48,13 +48,16 @@ If you are new to boon start here:
 * [Boon provides easy Java objects from lists, from maps and from JSON.](http://rick-hightower.blogspot.com/2014/02/boon-fromlist-frommap-and-fromjson.html)
 
 
-Why Boon
+Why Boon?
 ====
 Easily read in files into lines or a giant string with one method call.
-Boon has Slice notation for dealing with Strings, Lists, primitive arrays, etc.
+Works with files, URLs, class-path, etc. Boon IO support will surprise you how easy it is.
+Boon has Slice notation for dealing with Strings, Lists, primitive arrays, Tree Maps, etc.
 If you are from Groovy land, Ruby land, Python land, or whatever land, and you have to use
-Java then Boon might give you some relief. If you are like me, and you like to use Java,
-then Boon is for you too.
+Java then Boon might give you some relief from API bloat. 
+If you are like me, and you like to use Java, then Boon is for you too.
+Boon lets Java be Java, but adds the missing productive APIs from Python, Ruby, and Groovy.
+Boon may not be Ruby or Groovy, but its a real Boon to Java development.
 
 Core Boon Philosophy
 ===

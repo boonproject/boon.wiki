@@ -33,6 +33,9 @@ If you are new to boon start here:
 * [More...](https://github.com/RichardHightower/boon/wiki/_pages)
 * [Boon Home](https://github.com/RichardHightower/boon/wiki)
 * [Boon Source](https://github.com/RichardHightower/boon/wiki)
+* [Introducing Boon October 2013](http://rick-hightower.blogspot.com/2013/10/introducing-boon-for-java.html)
+* [Java Slice Notation](http://rick-hightower.blogspot.com/2013/10/java-slice-notation-to-split-up-strings.html)
+* [What if Java collections were easy to search and sort?](http://rick-hightower.blogspot.com/2013/11/what-if-java-collections-and-java.html)
 
 
 Why Boon
@@ -47,6 +50,11 @@ Core Boon Philosophy
 ===
 Core Boon will never have any dependencies.
 It will always be able to run as a single jar.
+This is not just NIH, but it is partly.
+My view of what Java needs is more inline with what Python, Ruby and Groovy provide.
+Boon is an addition on top of the JVM to make up the difference between the harder to use APIs that come with Java and the types of utilities that are built into Ruby, Python, PHP, Groovy etc. 
+Boon is a Java centric view of those libs. 
+The vision of Boon and the current implementation is really far apart.
 
 
 ===

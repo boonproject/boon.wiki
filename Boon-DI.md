@@ -11,9 +11,11 @@ Java Boon is not meant to be a replacement for CDI, Weld, Java EE, Spring, Dagge
 Java Boon DI has no class loader magic or runtime byte code manipulate or recompilation step. 
 It is just a library. It works with Tomcat, JBoss, Netty, Swing apps, Vert.x, etc. Just drop it into your project and it works. No magic sauce. No class path scanning either. 
 
-Now you may want or need those things but they are counter to what Boon is all about so you can use Boon for a good chunk of your DI needs and Spring, CDI, and Guice for the rest. 
+Boon DI allows you to create objects in a very Scala, Guice, Python style instead of having 20+ constructors or factories. It also allows you to inject JSON configured objects which can be loaded based on namespace and environment config rules. Boon DI is less than other DIs for some things, but more than other DIs for some other important concepts. 
 
-Boon DI was designed to be compatible with Spring, CDI, Dagger and Guice. 
+Now you may want or need those things from Spring or Java EE but they are counter to what Boon is all about so you can use Boon for a good chunk of your DI needs and Spring, CDI, Java EE and Guice for the rest. 
+
+Boon DI was designed to be compatible with Spring, CDI (Java EE), Dagger and Guice. 
 
 
 ### Boon DI
@@ -24,9 +26,9 @@ Boon DI has some unique characteristics in that it works really well with JSON. 
 
 I was not planning on implementing a DI lib until later this year, but I tried to use Dagger (Guice fork) on a project with Vert.x and after four hours of struggling, I broke down and wrote a simple DI framework that just supported @_**Inject**_, then one night I added @_**PostContruct**_, @_**Named**_, @_**Autowire**_ and a few other things. 
 
-Then I gave it the ability to inject JSON serialized objects and a few other things, and here we are. Boon tends to look more like Guice, Dagger and CDI and less like Spring. To me Spring is a bit long in the tooth and Bob Lee and company were on to something. It took me a while to realize this because I am a big Spring fan, but Bob Lee was right. I like CDI but not as much as Guice and Dagger. I digress. Let's continue.
+Then I gave it the ability to inject JSON serialized objects and a few other things, and here we are. Boon tends to look more like Guice, Dagger and CDI and less like Spring. To me Spring is a bit long in the tooth and Bob Lee and company were on to something. Gavin King jumped the shark with CDI. It took me a while to realize this because I am a big Spring fan, but Bob Lee was right. I like CDI but not as much as Guice and Dagger. I digress. Let's continue. I learned Spring, then CDI then Guice. I prefer Guice/Dagger, CDI and the Spring.
 
-I could write a 100 page guide on Boon DI. I wish I could document as fast as I can code, but to give you a brief flavor for what it can do, look at my bastardized version of the Dagger/Guice coffee app, which has become more of a breakfast app because I added bacon! Everything is better with bacon.
+I could write a 100 page guide on Boon DI. I wish I could document as fast as I can code, but to give you a brief flavor for what it can do, look at my bastardized version of the Dagger/Guice coffee app, which has become more of a breakfast app because I added bacon! Everything is better with bacon. Then after this sample, I will cover some things that Boon DI has that the rest do not. Use Boon for most, and then use Java EE/Spring/Guice for the pieces that Boon DI does not have.
 
 ```java
 

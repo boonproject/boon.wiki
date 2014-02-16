@@ -1,25 +1,32 @@
 ### What are the goals of Boon?
 
-The main goal of Boon is to reduce the productivity delta between 
-Java and Python/Groovy/Ruby. The idea is to just create a lower ceremony APIs. 
-Less Java like APIs, and more getting things done quickly APIs.
-If reading a file takes one line of code in Ruby/Python/Groovy, then it will also in Java.
-If slice notation is part of those language, then Boon will have it to.
+Total world domination. 
+
+**Other goals:**
+
+_**The main goal of Boon is to reduce the productivity delta between **_
+_**Java and Python/Groovy/Ruby. **_
+
+The idea is to just create a lower ceremony APIs. Less Java like APIs, and more getting things done quickly APIs. That is the goal really. 
+
+If reading a file takes one line of code in Ruby/Python/Groovy, then it will also in Java. You really have to check out the Boon I/O library it really takes things to the next level of ease of use.
+
+If slice notation is part of those language, then Boon has to. The best Boon can have in Java syntax. Often times the differences between Boon and some other languages is just a few characters (instead of 20 lines differences). Boon makes easy things easy and tries to be a battery included lib. 
 
 Part of this is to make lists, maps, and sets feel like they are part of the core language instead of APIs.
 This includes mimicking map literals, list literals, and set literals.
 
-Boon is a Java celebration. Boon is pro Java. 
+Boon is a Java celebration. Boon is pro Java. That said if you love some other language and "I have to use Java at work", then Boon is for you. 
 
 Reflection, collections, invoke dynamic, unsafe access, slice notation, 
 string manipulation, conversion, validation, universal methods,
-XPath like queries for objects, SQL like queries for objects, etc. 
+XPath like queries for objects, SQL like queries for objects, DI, sorting, searching, dependency injection, REST, websocket, messaging, high speed file I/O, etc. 
 
 These are areas where Boon will focus.
 
 ### Do you plan on integrating with Guava?
 
-No. Boon plans on competing with Guava.
+No. Boon _**plans**_ on competing with Guava.
 Boon will have its own collection libs.
 Boon has a collection query language already.
 It is still Alpha but it is already useable.
@@ -28,62 +35,93 @@ It is a merger of DataRepo.
 https://github.com/RichardHightower/datarepo
 
 This is not to say that you can't use Boon and Guava
-on the same project because you can.
+on the same project because you can. Boon is trying to do a lot more than Guava but where it overlaps, I think you will prefer the Boon versions of what Guava provides. If not, then use Guava. 
 
 Also Boon works with Sets, Lists, etc. so it is compatible
 with Guava.
 
 It is to say, that Boon and Guava have different design goals.
 We would rather do Boon stuff than integration.
+If you want to create a spin off Boon / Guava remix, then please do. 
 
 ### Do you plan on integrating with Spring / CDI / Guice / Struts / Wicket / etc.?
 
 No. No. No. No. No.
 Spring is a nice integration library that marries disparate frameworks into a cohesive set.
-Boon is the polar opposite. 
+Boon is the polar opposite. Boon never wants to be a one stop super framework for integrating all other frameworks for Java. 
+
 Core Boon has a no dependencies except the JDK mantra.
 
-Boon is a lib. You can use it with Guice, Struts, Spring, CDI, etc., but
-it will never have dependencies to any of those.
+Boon is a lib. You can use it with Guice, Struts, Spring, Jackson, CDI, etc., but
+it will never have dependencies to any of those. NEVER.
 
-Also, a lightweight _**non-byte-code-manipulation**_ injection framework is on the roadmap.
+
+Also Boon has its own DI library. It is lightweight and quite refreshing to work with.
+It is easy to integrate with Spring, CDI, Guice, Dagger and more. 
+It supports many standard annotations and many de facto standards. 
+It works with @Inject, @Autowired, @Named, etc. without depending on any lib but what comes with the JDK.
+
+
+### Do you plan on competing with Spring?
+
+Spring what? DI? AOP?
+
+Spring is a 9,000 pound all consuming gorilla framework, and Boon cannot compete directly with it due to its sheer volume and girth.
+
+Boon is not a direct competitor to Spring. Boon does not seek to work with every popular OS framework on earth and make the pluggable and then later replace them with Boon alternatives. 
+
+But where Boon and Spring overlap, I think you will like the Boon versions. 
+ 
+Boon provides alternatives to Spring DI, but it can also be used with Spring DI and CDI (Java EE version of the same).  There are clear design goals and decisions that are different with Spring DI.
+
+Boon DI works with standard annotations and is compatible with Spring, CDI, and Guice/Dagger. You can, and might need to switch out Boon DI for Guice/Dagger or CDI or Spring, and we make it easy on purpose. You can also combine Boon DI with Spring, Guice/Dagger and CDI easily.
+
+
+Boon DI supports 0 XML by choice. Boon DI does support JSON. Boon DI does not have to carry around years of DI bloat. Boon DI allows configuration with JSON. Boon loves JSON. You can pretty much do anything with JSON and Boon. You can @Inject JSON. You can create objects with JSON arrays (lists) and JSON objects (maps). Boon tries hard to marry Java and JSON at a very deep level. Boon tries to make JSON feel more like Java Style Object Notation instead of JavaScript Object Notation. Deep integration at ever level. Boon lets you index, and search JSON, and invoked Java objects with JSON. Boon wants you to forget where JSON starts and Java stops. 
+
+
+### Does Boon compete with Jackson?
+
+Yes. Boon provides JSON parsing and serialization with speeds comparable and often exceeding GSON and Jackson.
 
 ### How do you feel about annotations?
 
-Boon will be compatible with annotations, but never require them.
+Boon will be compatible with annotations, but never require compile time dependencies on annotations.
 We don't believe in runtime annotations where the annotations 
 tie your code to a particular framework.
+It feels dirty and unclean. 
 
 ### Will you integrate with Hibernate or JPA?
 
 No. We might have our own lightweight weight ORM (no session / stateless), but
-we will never integrate with Hibernate or JPA.
+we will never integrate with Hibernate or JPA. NEVER.
+(No plans to do a Hibernate or JPA clone. There are just a lot more interesting things to do.)
 
 ### Do you not like Hibernate, Spring, Guice, etc.?
 
 We do like them. Boon is not an integration lib. 
-Boon is a drop-a-jar-file-into-your-project-and-start-using-our-lib lib.
+Boon is a drop-a-jar-file-into-your-project-and-start-using-our-lib lib and it works.
+One jar. One jar. Just one jar.
 
 
 ### Do you plan on integrating with Jackson?
 
 No. Boon has its own JSON parser and we plan on doing 
 JSON serialization as well as a new binary format that is similar 
-to Hessian, Avro, ProtocolBufs, but simpler and easier to port.
+to Hessian, Avro, ProtocolBufs, but simpler and easier to port and works with Python, PHP, Ruby, and Go.
 
-We also plan on creating a custom configuration format that is not
-XML, and not JSON. It is just for Java configuration, and DI.
+We have a custom configuration format that is not
+XML, and not JSON (it is lax JSON that allows comments). 
+It is just for Java configuration, and DI.
 
-Isn't Jackson faster? It might be. It also might have more features.
-Our plan is to be faster than Jackson. But, we have bigger fish to fry at 
-the moment.
+### Isn't Jackson faster? 
 
-Boon wants to have the fastest JSON parser and JSON serializer/deserializer.
+No. Benchmarks show that Boon is comparable but slightly faster in many use cases and in some use cases 2x to 4x as fast as Jackson. Boon seems to have the fastest JSON parser and JSON serializer/deserializer based on benchmarks (quite a bit faster, but realize that others can optimize their libs so it can only be faster at a give point in time so it seems to be faster right now Feb 2014).
 
 ## Does boon have a web framework?
 
 No. It is on the roadmap. 
-
+Soon. 
 Boon wants to have the lightest weight, all-Java, fastest, web framework.
 
 Boon favors Vert.x over Java EE. 
@@ -102,10 +140,19 @@ Universal methods are like operators. Think of the method **idx** as the univers
 
 You can use **len**, **idx**, and **slc** with collections, maps, Java Beans, etc.
 
+
+I might add **_lengthOf_**, **_indexOf_**, _**sliceOf**_, _**endSliceOf**_, etc.
+Java diehards love verbosity. Sometimes it is better not to fight.
+
+
+
+I might add **_lengthOfAStringPassedToTheArgumentOfThisMethod_**? Just kidding.
+
+
 ## Does boon have a string manipulation lib?
 
 Yes. There is **org.boon.Str** (slice notion, universal methods, common String methods), 
-**org.boon.StringScanner**, and **org.boon.core.Conversions**. 
+**org.boon.StringScanner**, and **org.boon.core.Conversions**. The string manipulation is getting bigger and bigger. I need to write a document. 
 
 We have a lib that does byte searching, char searching and string searching.
 We try to do our searching as close to the metal as possible for speed, and to avoid 
@@ -163,41 +210,59 @@ of arrays, and to make dealing with bytes and char arrays easier.
 
 ## Does boon have a validation framework?
 
-Not yet. But we plan on merging the validation / conversion framework 
-from Crank. 
+We do. No docs yet. It is based on validation framework from Crank (another framework that I wrote).
+Boon is not just me, but it is quite a bit me (90%). I hope that will change, but I need to find some like-minded smart dudes who would like to work a lot of hours for free who are not already on another project. Until then, Rick=Boon. Without Stephane Landelle, Boon would not be near as good as it is now. 
+Stephane also added Boon to the global maven repo.
 
 ## Does Boon have a Criteria API?
 
-Yes, but currently it just works against collections.
+Yes, but currently it just works against collections, JSON, Maps, Java Objects, and more.
+
 See https://github.com/RichardHightower/datarepo
 
 We plan (sometime way in the future) to support 
-queries against SQL and JMX.
+queries against SQL and JMX, but no time too soon.
 
 ## Does Boon have a REST framework?
 
-No but it will.
-This will be a separate project.
+Almost. REST and websocket. 
+I thought of how I wanted to do it after I wrote the DI framework and the fromList.
+I was working out on Feb 2014 (day after Valentine's day), and I had an idea pop into my head.
+I already use JSON to Java constructors (with recursive type checking works with JSON array, List, Map and JSON object), it would be small potatoes to do this for a method call. 
+So I am about 4 hours from creating a 1 line of code REST framework. :)
+
+I am _**not**_ a big fan of JAX-RS. I like Spring REST and love Grails REST and Python REST support but _**do not**_ like JAX-RS. Not even a little bit. NOT. EVEN. A. LITTLE. BIT. BLOAT! I hate when I get a JAX-RS project and I can't find the code for all of the annotations. If you need 30 methods to annotate two lines of Java code then something is really, really wrong. If this is what annotations means to you, then I hate annotations. Boon will create something more inline with Grails REST for plain Java.
+
+
+
+## Does Boon have a templating system?
+No. But it will. I view templating as vital for the mission of Boon. I have written a few. I will write one for Boon.
+It will be similar to Handlebars++. 
+
+
+## Does Boon have an expression language?
+
+Mostly no. It does have a way to easily index into an object with the syntax "company.department[0].employee.firstName" which would get all of the employees first name in the first department of the company object and it has "company.departmentMap["engineering"].employee.firstName" which does the same thing but for a map. So it has a GPATH like thing but no expression. It has an expression DSL, and a sorting DSL. But... Anyway.. It really needs a first class expression language something like OGNL. 
 
 
 ## What are the priorities?
 
-1. Get core done and up to 90% plus code coverage
+1. Get core done and up to 90% plus code coverage (core.. what is core? Not sure. It changes.)
 2. Core includes string manipulation, JSON parsing, JSON serialization, slice notation, universal methods, I/O utilities, Conversions utils, reflection, process management, configuration, benchmarking framework, JMX, templating, expressions in strings, scheduler, etc. 
 3. Document and promote the core. 
 4. Should be feature compatible with base Groovy/Python/Ruby string manipulation, slice notation and dynamic objects (as much as possible), process management, and I/O.
-5. Performance tuning. When Boon does something. It should always strive to be the fastest and easier to use. 
+5. Performance tuning. When Boon does something. It should always strive to be the fastest and easier to use. (See JSON performance to see that we lived up to this promise and see that the date of the promise in git and you will see that we are living up to what we have promised.)
 
 The first five items go on in parallel for some time.
 
 
-1. Write a logging framework that adds log4j features (formatting) to standard JDK w/o depending on any libs. Output to log4j, standard logging w/o compile time dependencies (using invoke dynamic) (Feb 2014)
-2. Lightweight easy-to-use, no-byte-code manipulation DI framework, no annotations required (March 2014)
-3. REST framework, no annotations required, no dependencies, easy to configure, FAST! This one will integrate with Servlet API (Jetty), Vert.x, as well as its own. 100% JSON. No XML. JSON invocation. (April 2014)
-4. Boon universal object serialization format similar to Avro, Hessian, Thrift, and Google protocol Bufs (May 2014). Port this to Ruby, Python, PHP, and create tons, and tons of documentation so it is really easy to use.
+1. Write a logging framework that adds log4j features (formatting) to standard JDK w/o depending on any libs. Output to log4j, standard logging w/o compile time dependencies (using invoke dynamic) (Feb 2014-NOTE DONE)
+2. Lightweight easy-to-use, no-byte-code manipulation DI framework, no annotations required (March 2014 - DONE)
+3. REST framework, no annotations required, no dependencies, easy to configure, FAST! This one will integrate with Servlet API (Jetty), Vert.x, as well as its own. 100% JSON. No XML. JSON invocation. (April 2014 - NOT DONE but on schedule)
+4. Boon universal object serialization format similar to Avro, Hessian, Thrift, and Google protocol Bufs (May 2014). Port this to Ruby, Python, PHP, and create tons, and tons of documentation so it is really easy to use. (I may give up on this one as Java JSON seems good enough. And JSON lists instead of JSON maps which Boon supports so JSON Lists + GZIP is close enough for my current needs, but I really want do this).
 Find more details on what I am thinking on this subject at: http://rick-hightower.blogspot.com/2013/10/dreaming-about-boon-object.html
-5. Get Criteria API to work against SQL (lists, maps only). 
-6. Create SQL serialization/deserialization framework.
+5. Get Criteria API to work against SQL (lists, maps only) (DROPPED FROM LIST). 
+6. Create SQL serialization/deserialization framework (DROPPED FROM LIST).
 
 
 
@@ -218,7 +283,7 @@ I want my programming life to be easier so I can focus on providing value instea
 
 ## What things does Boon try to avoid?
 
-XML. Annotations. Java EE.
+XML. Annotations. Java EE. 
 
 They all have there place but Boon will not have nothing to do with any of them. 
 
@@ -229,16 +294,16 @@ Sometimes. I like strongly typed languages.
 
 ## Why not write this in Scala?
 
-We prefer Java.
+I prefer Java. I am a Java guy. To each his own.
 
 
 ## Why not write this in Groovy?
 
-We like Groovy. Groovy already has this stuff in it.
+I LOVE Groovy. Groovy already has this stuff in it.
 Groovy is its own language so it is not confined like Boon is.
 Groovy extends the Java language to make JVM development easier.
 Boon writes an easy-to-use set of Java APIs to make JVM development easier.
-Boon will try to do Groovy like things with the confines of Java syntax.
+Boon will try to do Groovy like things within the confines of Java syntax.
 
 
 ## Why not just use Apache Lang and Apache I/O?
@@ -247,6 +312,7 @@ Go ahead. More power to you.
 
 Those are great tools.
 
+I don't ever use them personally, but feel free.
 
 
 Thoughts
@@ -309,4 +375,3 @@ Contact Info
 
 
 [blog](http://rick-hightower.blogspot.com/)|[twitter](https://twitter.com/RickHigh|[infoq]http://www.infoq.com/author/Rick-Hightower|[stackoverflow](http://stackoverflow.com/users/2876739/rickhigh)|[java lobby](http://java.dzone.com/users/rhightower)|Other | richard high tower AT g mail dot c-o-m (Rick Hightower)|[work](http://www.mammatustech.com/)|[cloud](http://cloud.mammatustech.com/)|[nosql](http://nosql.mammatustech.com/)
-

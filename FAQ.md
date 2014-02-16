@@ -47,8 +47,12 @@ If you want to create a spin off Boon / Guava remix, then please do.
 ### Do you plan on integrating with Spring / CDI / Guice / Struts / Wicket / etc.?
 
 No. No. No. No. No.
+
+I love Spring and was an early adopter, but lately I have been wooed by CDI and Guice/Dagger. CDI is one of the few things that I love from Java EE. So while once a big fan of Spring, now I am less of a fan, but still have tons of Respect for Spring and the community around Spring.
+
 Spring is a nice integration library that marries disparate frameworks into a cohesive set.
-Boon is the polar opposite. Boon never wants to be a one stop super framework for integrating all other frameworks for Java. 
+
+Boon is the polar opposite. Boon never wants to be a one stop super framework for integrating all other frameworks for Java. Boon is very opinionated and unkind. It does not care what is popular. It more cares about what it thinks should be popular. 
 
 Core Boon has a no dependencies except the JDK mantra.
 
@@ -61,6 +65,7 @@ It is easy to integrate with Spring, CDI, Guice, Dagger and more.
 It supports many standard annotations and many de facto standards. 
 It works with @Inject, @Autowired, @Named, etc. without depending on any lib but what comes with the JDK.
 
+If I create another framework that is an integration of Boon and Spring or an integration of Vert.x and Boon, it will NOT BE CALLED BOON. It will have another name. There will never be 50 Boon sub-projects Boon will be a Java productivity pack. It will not be a super framework.
 
 ### Do you plan on competing with Spring?
 
@@ -77,12 +82,12 @@ Boon provides alternatives to Spring DI, but it can also be used with Spring DI 
 Boon DI works with standard annotations and is compatible with Spring, CDI, and Guice/Dagger. You can, and might need to switch out Boon DI for Guice/Dagger or CDI or Spring, and we make it easy on purpose. You can also combine Boon DI with Spring, Guice/Dagger and CDI easily.
 
 
-Boon DI supports 0 XML by choice. Boon DI does support JSON. Boon DI does not have to carry around years of DI bloat. Boon DI allows configuration with JSON. Boon loves JSON. You can pretty much do anything with JSON and Boon. You can @Inject JSON. You can create objects with JSON arrays (lists) and JSON objects (maps). Boon tries hard to marry Java and JSON at a very deep level. Boon tries to make JSON feel more like Java Style Object Notation instead of JavaScript Object Notation. Deep integration at ever level. Boon lets you index, and search JSON, and invoked Java objects with JSON. Boon wants you to forget where JSON starts and Java stops. 
+Boon DI supports 0 XML by choice. Boon DI does support JSON. Boon DI does not to carry around years of DI bloat. Boon DI allows configuration with JSON. Boon loves JSON. You can pretty much do anything with JSON and Boon. You can @Inject JSON. You can create objects with JSON arrays (lists) and JSON objects (maps). Boon tries hard to marry Java and JSON at a very deep level. Boon tries to make JSON feel more like Java Style Object Notation instead of JavaScript Object Notation. Deep integration at ever level. Boon lets you index, and search JSON, and invoked Java objects with JSON. Boon wants you to forget where JSON starts and Java stops. 
 
 
-### Does Boon compete with Jackson?
+### Does Boon compete with Jackson/GSON?
 
-Yes. Boon provides JSON parsing and serialization with speeds comparable and often exceeding GSON and Jackson.
+Yes. Some. Boon provides JSON parsing and serialization with speeds comparable and often exceeding GSON and Jackson. If you are looking for a mature stable well tested JSON framework that works well with Android and Java then_** GSON makes a lot of sense to me**_.  If you are looking for a mature stable well tested JSON framework that works well with every Java REST framework known to man, _**then Jackson is an obvious choice**_. If you want to handle JSON like you would XML, _**then use Jackson**_. If you want to use a binary format that is like JSON for Java, then use Jackson._** I have used Jackson. I like Jackson. I have a lot of respect for Tatau and Jackson.**_ If you read my blog far enough, you can see that I have used Jackson and Spring REST to great effect. But... I need to write my own JSON parser, JSON serializer because I want to do things with JSON and Java that other people don't like DI config files, direct JSON query, direct JSON indexing, direct JSON search, direct JSON filters, and I want to be as seem-less as working with Java. I am not trying to compete against Jackson and GSON. I am trying to do something different. JSON is intrinsic to Boon. JSON is in the very DNA of Boon. Boon bleeds JSON so.... Boon JSON parsing is based on an interface and you could plug in Jackson or GSON if you wanted features that they provide that Boon does not have. Boon mimics the GSON and Jackson API realizing that those are the ones people know. Boon is not a JSON parser project, but I might have a Boon fork that does nothing but JSON since Boon JSON support seems to get Boon a lot of press. I worked on the Groovy JSON parser and JSON serializer. I offered to help and my patch was accepted. It is a forked version of what comes with Boon. I offered to the same for Vert.x. Why? I love Vert.x and Groovy. Boon is not us versus them. It is a collaboration and learning experience.
 
 ### How do you feel about annotations?
 
@@ -225,7 +230,12 @@ queries against SQL and JMX, but no time too soon.
 
 ## Does Boon have a REST framework?
 
-Almost. REST and websocket. 
+No. But sort of Yes. But really no.
+
+Boon will never have a REST framework. It will have a JSON invoker lib that will allow you to easily expose Java as JSON based REST endpoints with Vert.x, Netty and Servlet. Boon has to be Boon. Boon is just about core Java. There will not be Boon-REST, Boon-WebSocket, Boon-SQL, etc. There will just be Boon. With Boon and Servlets or Boon and Vert.x or Boon and Vert.x, Boon will enable easy REST endpoints but will not depend on Servlets, Netty or Vert.x. :) 
+
+It will make more sense soon. Boon is just a lib. 
+
 I thought of how I wanted to do it after I wrote the DI framework and the fromList.
 I was working out on Feb 2014 (day after Valentine's day), and I had an idea pop into my head.
 I already use JSON to Java constructors (with recursive type checking works with JSON array, List, Map and JSON object), it would be small potatoes to do this for a method call. 
@@ -313,6 +323,30 @@ Go ahead. More power to you.
 Those are great tools.
 
 I don't ever use them personally, but feel free.
+
+
+### Do you plan on competing with Java EE?
+
+Not directly. You could use Boon with Java EE. I am not anti-Java EE, I personally prefer Vert.x and Netty.
+
+## Do you plan on competing against Hazelcast?
+
+No. There is some overlap, but not intentional. Boon does not want to be an enterprise cache or a distributed data grid.
+
+## Do you plan on competing against MongoDB?
+
+Yes. Boon plans on destroying MongoDB. Boon is mortal enemies with MongoDB.
+It may take years, but MongoDB is the ultimate target of destruction.
+
+## Do you plan on competing with Netty and Vert.x?
+
+No. Never. Boon has some HTTP libs but they are based on java.net.URL. I'd like to make it pluggable so you can use Vert.x or Netty as underpinnings but probably not. I never plan on rewriting or competing with Netty or Vert.x. I like them. 
+
+## Do you plan on competing against Groovy?
+
+If you can use Groovy at work, please do. Nice language. Great platform. If you have a choice between Groovy/Grails or Boon, pick Groovy/Grails. Seriously. I am a fan. 
+
+
 
 
 Thoughts

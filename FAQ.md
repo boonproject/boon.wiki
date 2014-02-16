@@ -87,7 +87,13 @@ Boon DI supports 0 XML by choice. Boon DI does support JSON. Boon DI does not to
 
 ### Does Boon compete with Jackson/GSON?
 
-Yes. Some. Boon provides JSON parsing and serialization with speeds comparable and often exceeding GSON and Jackson. If you are looking for a mature stable well tested JSON framework that works well with Android and Java then_** GSON makes a lot of sense to me**_.  If you are looking for a mature stable well tested JSON framework that works well with every Java REST framework known to man, _**then Jackson is an obvious choice**_. If you want to handle JSON like you would XML, _**then use Jackson**_. If you want to use a binary format that is like JSON for Java, then use Jackson._** I have used Jackson. I like Jackson. I have a lot of respect for Tatau and Jackson.**_ If you read my blog far enough, you can see that I have used Jackson and Spring REST to great effect. But... I need to write my own JSON parser, JSON serializer because I want to do things with JSON and Java that other people don't like DI config files, direct JSON query, direct JSON indexing, direct JSON search, direct JSON filters, and I want to be as seem-less as working with Java. I am not trying to compete against Jackson and GSON. I am trying to do something different. JSON is intrinsic to Boon. JSON is in the very DNA of Boon. Boon bleeds JSON so.... Boon JSON parsing is based on an interface and you could plug in Jackson or GSON if you wanted features that they provide that Boon does not have. Boon mimics the GSON and Jackson API realizing that those are the ones people know. Boon is not a JSON parser project, but I might have a Boon fork that does nothing but JSON since Boon JSON support seems to get Boon a lot of press. I worked on the Groovy JSON parser and JSON serializer. I offered to help and my patch was accepted. It is a forked version of what comes with Boon. I offered to the same for Vert.x. Why? I love Vert.x and Groovy. Boon is not us versus them. It is a collaboration and learning experience.
+Yes. Some. Boon provides JSON parsing and serialization with speeds comparable and often exceeding GSON and Jackson. If you are looking for a mature stable well tested JSON framework that works well with Android and Java then_** GSON makes a lot of sense to me**_.  If you are looking for a mature stable well tested JSON framework that works well with every Java REST framework known to man, _**then Jackson is an obvious choice**_. If you want to handle JSON like you would XML, _**then use Jackson**_. 
+
+If you want to use a binary format that is like JSON for Java, then use Jackson. I have used Jackson. I like Jackson. I have a lot of respect for Tatau and Jackson. If you read my blog far enough, you can see that I have used Jackson and Spring REST to great effect. 
+
+But... I need to write my own JSON parser, JSON serializer because I want to do things with JSON and Java that other people don't do like DI config files, direct JSON query, direct JSON indexing, direct JSON search, direct JSON filters, and I want JSON to be as seem-less as working with Java. I am not trying to compete against Jackson and GSON. I am trying to do something different. JSON is intrinsic to Boon. JSON is in the very DNA of Boon. Boon bleeds JSON so.... Boon JSON parsing is based on an interface and you could plug in Jackson or GSON if you wanted features that they provide that Boon does not have. 
+
+Boon mimics the GSON and Jackson API realizing that those are the ones people know (I may be dumb but I am not stupid). Boon is not a JSON parser project, but I might have a Boon fork that does nothing but JSON since Boon JSON support seems to get Boon a lot of press but Boon's life mission is not be be a JSON parser like Jackson and GSON.  I worked on the Groovy JSON parser and JSON serializer. I offered to help and my patch was accepted. It is a forked version of what comes with Boon. I offered to do the same for Vert.x. Why? I love Vert.x and Groovy. Boon is not us versus them. It is a collaboration and learning experience.
 
 ### How do you feel about annotations?
 
@@ -104,9 +110,9 @@ we will never integrate with Hibernate or JPA. NEVER.
 
 ### Do you not like Hibernate, Spring, Guice, etc.?
 
-We do like them. Boon is not an integration lib. 
+We do like them. Boon is not an integration lib. I am not anti-Spring.
 Boon is a drop-a-jar-file-into-your-project-and-start-using-our-lib lib and it works.
-One jar. One jar. Just one jar.
+_**One jar. One jar. Just one jar.**_
 
 
 ### Do you plan on integrating with Jackson?
@@ -121,13 +127,14 @@ It is just for Java configuration, and DI.
 
 ### Isn't Jackson faster? 
 
-No. Benchmarks show that Boon is comparable but slightly faster in many use cases and in some use cases 2x to 4x as fast as Jackson. Boon seems to have the fastest JSON parser and JSON serializer/deserializer based on benchmarks (quite a bit faster, but realize that others can optimize their libs so it can only be faster at a give point in time so it seems to be faster right now Feb 2014).
+No. Benchmarks show that Boon is comparable but slightly faster in many use cases and in some use cases 2x to 4x as fast as Jackson (GSON is usually slower than Jackson). Boon seems to have the fastest JSON parser and JSON serializer/deserializer based on benchmarks (quite a bit faster, but realize that others can optimize their libs so it can only be faster at a give point in time so it seems to be faster right now Feb 2014).
 
 ## Does boon have a web framework?
 
 No. It is on the roadmap. 
 Soon. 
 Boon wants to have the lightest weight, all-Java, fastest, web framework.
+I need to implement the template framework.
 
 Boon favors Vert.x over Java EE. 
 

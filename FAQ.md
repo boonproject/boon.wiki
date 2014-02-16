@@ -4,8 +4,7 @@ Total world domination.
 
 **Other goals:**
 
-_**The main goal of Boon is to reduce the productivity delta between **_
-_**Java and Python/Groovy/Ruby. **_
+_**The main goal of Boon is to reduce the productivity delta between Java and Python/Groovy/Ruby.**_
 
 The idea is to just create a lower ceremony APIs. Less Java like APIs, and more getting things done quickly APIs. That is the goal really. 
 

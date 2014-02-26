@@ -1,11 +1,10 @@
 
-
 [Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon/wiki). 
 Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
 
-Java Boon - Subject
+Java Boon - Faster than JDK String Parsing with Boon
 ===
 
 #### Many languages have convenient String manipulation notation (Ruby, Groovy and Python). Boon adds this to Java.####

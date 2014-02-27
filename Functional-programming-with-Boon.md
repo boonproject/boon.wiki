@@ -138,10 +138,137 @@ Here is one you don't see much in other Java functional frameworks:
 
 EasyJava (framework that I wrote as an experiment) had _**currying**_ and all sorts of wild stuff, so I might port some of that here. Boon is a refined version of EasyJava. EasyJava still has many more features but no tests. Boon has tests and docs. EasyJava was my experiment. Boon is my delivery. I might not add currying. Let me know.
 
-**Description of code example one sentence**
-```java
+Speed
+====
 
-code example 
+
+```
+Static reflection 3724 
+reflection 3792 
+wrap 3900 
+java for loop 3286 
+anon reflection 3407 
+Function 2641 
+```
+
+The anonymous inner class for a function is actually faster than a for loop for the example given.
+Yeah... it is fast!
+
+```java
+ public static void main (String... args) {
+
+
+        long start;
+        long stop;
+        List<HRObject> wrap;
+        List<Employee> list = Lists.list(new Employee("Bob"), new Employee("Sally"));
+        ListsTest obj = new ListsTest();
+
+        for (int index = 0; index < 2_000_000; index++) {
+
+            list.add(new Employee("TEST" + index));
+        }
+
+
+        Object function = new Object() {
+            final HRObject hr(Employee e) {return new HRObject(e);}
+        };
+
+
+        for (int index = 0; index < 100; index++) {
+            wrap = (List<HRObject>) Lists.mapBy(list, function);
+            fakeCall(wrap);
+        }
+
+        for (int index = 0; index < 100; index++) {
+            wrap = (List<HRObject>) Lists.mapBy(list, ListsTest.class, "createHRO" );
+            fakeCall(wrap);
+        }
+
+        for (int index = 0; index < 100; index++) {
+            wrap = (List<HRObject>) Lists.mapBy(list, obj, "createHROMethod" );
+            fakeCall(wrap);
+        }
+
+        for (int index = 0; index < 100; index++) {
+            wrap = (List<HRObject>) Lists.mapBy(list, function);
+            fakeCall(wrap);
+        }
+
+
+
+
+
+
+
+        start = System.currentTimeMillis();
+        for (int index = 0; index < 100; index++) {
+             wrap = (List<HRObject>) Lists.mapBy(list, ListsTest.class, "createHRO" );
+            fakeCall(wrap);
+        }
+        stop = System.currentTimeMillis();
+        puts ("Static reflection", (stop - start));
+
+
+        start = System.currentTimeMillis();
+        for (int index = 0; index < 100; index++) {
+            wrap = (List<HRObject>) Lists.mapBy(list, obj, "createHROMethod" );
+            fakeCall(wrap);
+        }
+        stop = System.currentTimeMillis();
+        puts ("reflection", (stop - start));
+
+
+        start = System.currentTimeMillis();
+        for (int index = 0; index < 100; index++) {
+            wrap = Lists.wrap(HRObject.class, list );
+            fakeCall(wrap);
+        }
+        stop = System.currentTimeMillis();
+        puts ("wrap", (stop - start));
+
+
+        start = System.currentTimeMillis();
+        for (int index = 0; index < 100; index++) {
+            wrap = new ArrayList(20);
+
+            for (Employee employee : list) {
+
+                wrap.add(new HRObject(employee));
+            }
+            fakeCall(wrap);
+        }
+        stop = System.currentTimeMillis();
+        puts ("java for loop", (stop - start) );
+
+
+        start = System.currentTimeMillis();
+        for (int index = 0; index < 100; index++) {
+            wrap = (List<HRObject>) Lists.mapBy(list, function);
+            fakeCall(wrap);
+        }
+        stop = System.currentTimeMillis();
+        puts ("anon reflection", (stop - start) );
+
+
+
+        start = System.currentTimeMillis();
+        for (int index = 0; index < 100; index++) {
+            wrap =  Lists.mapBy(list, new Function<Employee, HRObject>() {
+                @Override
+                public HRObject apply(Employee employee) {
+                    return new HRObject(employee);
+                }
+            });
+            fakeCall(wrap);
+        }
+        stop = System.currentTimeMillis();
+        puts ("Function", (stop - start) );
+
+
+
+    }
+
 ```
 
 Thoughts

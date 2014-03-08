@@ -820,9 +820,126 @@ public class PathExpressions {
 
 ```
 
+### Full output
+```output
+______________________________ From JAVA Objects ______________________________ 
+ 
+get the name of the first department Engineering 
+get the employees from the second department
+Employee{id=1, salary=100, firstName='Dianna', lastName='Hightower'} 
+Employee{id=2, salary=200, firstName='Derek', lastName='Smith'} 
+Employee{id=3, salary=300, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'} 
+
+
+get all employees in all departments
+Employee{id=1, salary=100, firstName='Rick', lastName='Hightower'} 
+Employee{id=2, salary=200, firstName='John', lastName='Smith'} 
+Employee{id=3, salary=300, firstName='Drew', lastName='Donaldson'} 
+Employee{id=4, salary=400, firstName='Nick', lastName='LaySacky'} 
+Employee{id=1, salary=100, firstName='Dianna', lastName='Hightower'} 
+Employee{id=2, salary=200, firstName='Derek', lastName='Smith'} 
+Employee{id=3, salary=300, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'} 
+
+
+Get the name of every department [Engineering, HR] 
+
+get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Tonya, Sue] 
+
+get the all of the phone numbers of all of the employees
+555-555-1212 
+555-555-1215 
+555-555-1214 
+555-555-1213 
+555-555-1216 
+555-555-1217 
+555-555-1218 
+555-555-1219 
+555-555-1220 
+555-555-1221 
+
+______________________________ From LIST MAPS ______________________________ 
+ 
+Now from lists and maps 
+get the name of the first department Engineering 
+get the employees from the second department
+{id=1, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=2, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}} 
+{id=3, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}} 
+{id=4, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1221]}} 
+
+
+get all employees in all departments
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1212]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}} 
+{id=1, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=2, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}} 
+{id=3, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}} 
+{id=4, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1221]}} 
+
+
+Get the name of every department [Engineering, HR] 
+
+get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Tonya, Sue] 
+
+get the all of the phone numbers of all of the employees
+555-555-1212 
+555-555-1215 
+555-555-1214 
+555-555-1213 
+555-555-1216 
+555-555-1217 
+555-555-1218 
+555-555-1219 
+555-555-1220 
+555-555-1221 
+
+______________________________ From JSON ______________________________ 
+ 
+[{"name":"Engineering","employees":[{"id":1,"salary":100,"firstName":"Rick","lastName":"Hightower","contactInfo":{"phoneNumbers":["555-555-1212"]}},{"id":2,"salary":200,"firstName":"John","lastName":"Smith","contactInfo":{"phoneNumbers":["555-555-1215","555-555-1214","555-555-1213"]}},{"id":3,"salary":300,"firstName":"Drew","lastName":"Donaldson","contactInfo":{"phoneNumbers":["555-555-1216"]}},{"id":4,"salary":400,"firstName":"Nick","lastName":"LaySacky","contactInfo":{"phoneNumbers":["555-555-1217"]}}]},{"name":"HR","employees":[{"id":1,"salary":100,"firstName":"Dianna","lastName":"Hightower","contactInfo":{"phoneNumbers":["555-555-1218"]}},{"id":2,"salary":200,"firstName":"Derek","lastName":"Smith","contactInfo":{"phoneNumbers":["555-555-1219"]}},{"id":3,"salary":300,"firstName":"Tonya","lastName":"Donaldson","contactInfo":{"phoneNumbers":["555-555-1220"]}},{"id":4,"salary":400,"firstName":"Sue","lastName":"LaySacky","contactInfo":{"phoneNumbers":["555-555-1221"]}}]}] 
+get the name of the first department Engineering 
+get the employees from the second department
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1221]}, firstName=Sue} 
+
+
+get all employees in all departments
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1212]}, firstName=Rick} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick} 
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1221]}, firstName=Sue} 
+
+
+Get the name of every department [Engineering, HR] 
+
+get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Tonya, Sue] 
+
+get the all of the phone numbers of all of the employees
+555-555-1212 
+555-555-1215 
+555-555-1214 
+555-555-1213 
+555-555-1216 
+555-555-1217 
+555-555-1218 
+555-555-1219 
+555-555-1220 
+555-555-1221 
+```
+
 ## FAQ
 What about XPath and GPath style expressions?
 Boon does not have those yet.
 If it added them, then it would be a different function name than indexOf (also called idx).
 Boon does have the DataRepo which uses Boon path expressions to query objects with all manners of criteria, but the criteria objects take path expression not the other way around. You can do the same sorts of things as XPath or GPath but the syntax is not as small.
 What Boon really needs is a small expression language of some sorts....
+

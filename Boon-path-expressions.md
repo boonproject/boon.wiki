@@ -9,7 +9,7 @@ Java Boon - Boon path expressions for Java instances, Map/List and JSON
 #### Many languages have path expressions. Boon adds this to Java.####
 
 
-Boon has powerful path expressions that work with objects, lists and maps. 
+Boon has powerful path expressions that work with objects, lists and maps. It also works with JSON. Full examples of Java, Maps/Lists and JSON are included in this tutorial.
 
 It supports expressions like:
 

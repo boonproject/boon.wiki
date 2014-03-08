@@ -94,6 +94,7 @@ Now I create a couple of departments with a few employees in each department as 
 Now that we setup some objects, let's see how the path expressions work.
 Boon has the _**puts**_ method like Ruby.
 
+
 ### Path expression [0].name to grab department name from first item in list
 ```java
         puts ( "get the name of the first department",
@@ -101,7 +102,7 @@ Boon has the _**puts**_ method like Ruby.
 
 ```
 
-The path expression "[0].name" evaluates to get the first item in the departments list ("[0]") and then get the department name (".name") property or field from that item.
+The path expression _**"[0].name"**_ evaluates to get the first item in the departments list (_**"[0]"**_) and then get the department name (_**".name")**_ property or field from that item.
 
 The above outputs:
 
@@ -116,8 +117,9 @@ putl("get the employees from the second department",
 ```
 
 
-Note that the putl command is like the puts, but it puts each item on its own line and if one of the items
-is a list it outputs that as well each on its own line.
+Note that the _**putl**_ command is like the _**puts**_, but it _**puts**_ each item on its own line and if one of the items is a list it outputs that as well each on its own line.
+
+The indexOf gets a list of employees from the second department (List<Employee> employees).
 
 ```output
 
@@ -141,8 +143,11 @@ Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'}
                 indexOf(departments, "this.employees"));
 ```
 
-The this is optional. It might make the code more readable if you have a root object.
-The indexOf in this example returns a List<Employee> containing all of the employees from each department
+The expression _**this.employees**_ to get all employees from every department. Ponder on that for a moment.
+It is an important concept.
+
+The _**this**_ is optional. It might make the code more readable if you have a root object.
+The _**indexOf**_ in this example returns a List<Employee> containing all of the employees from each department
 
 ```output
 get all employees in all departments
@@ -261,7 +266,7 @@ So let's create the same structure, but this time let's use maps and lists inste
 
 So how does indexOf work against this list of maps and lists... Let's see...
 
-
+### Same path expressions for lists and maps as Java instances
 ```java
         puts ( "get the name of the first department",
                 indexOf( departments, "[0].name") );
@@ -296,8 +301,13 @@ So how does indexOf work against this list of maps and lists... Let's see...
 
 ```
 
+As you can see is the same and the output is very similar as well.
+
+
+### Same path expressions for lists and maps as Java instances begets almost same output
 ```output
 get the name of the first department Engineering 
+
 get the employees from the second department
 {id=1, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
 {id=2, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1218]}} 
@@ -335,16 +345,16 @@ get the all of the phone numbers of all of the employees
 
 ## Using path expressions for JSON
 
+Let's parse a JSON sting and then read then use the path expressions against the lists and maps that are returned:
+
+
+## JSON String
 ```json
 [
   {
     "name":"Engineering",
     "employees":[
-      {
-        "id":1,
-        "salary":100,
-        "firstName":"Rick",
-        "lastName":"Hightower",
+      { "id":1, "salary":100, "firstName":"Rick", "lastName":"Hightower",
         "contactInfo":{
           "phoneNumbers":[
             "555-555-1212"
@@ -352,10 +362,7 @@ get the all of the phone numbers of all of the employees
         }
       },
       {
-        "id":2,
-        "salary":200,
-        "firstName":"John",
-        "lastName":"Smith",
+        "id":2, "salary":200, "firstName":"John", "lastName":"Smith",
         "contactInfo":{
           "phoneNumbers":[
             "555-555-1215",
@@ -365,10 +372,7 @@ get the all of the phone numbers of all of the employees
         }
       },
       {
-        "id":3,
-        "salary":300,
-        "firstName":"Drew",
-        "lastName":"Donaldson",
+        "id":3, "salary":300, "firstName":"Drew", "lastName":"Donaldson",
         "contactInfo":{
           "phoneNumbers":[
             "555-555-1216"

@@ -20,7 +20,7 @@ It supports expressions like:
 *  employees.firstName
 *  employees.contactInfo.phoneNumbers
 
-The power in these expressions compared to many other similar efforts is Boon will happily traverse lists of lists of lists to retrieve a property and return back a single list. There are few path expressions that do this. It is crazy powerful.
+The power in these expressions compared to many other similar efforts is Boon will _**happily traverse lists of lists of lists to retrieve a property and return back a single list**_. There are few path expressions that do this. It is crazy powerful.
 
 The path expressions makes the basis of the Boon in-memory object query system (Boon Data Repo), the _**handlebars**_ engine (_**Boon Templates**_), the JSTL engine (Boon Templates), the velocity engine (Boon Templates) and the free marker engine (Boon Templates). The path expressions also gets used by _** Boon Dependency Injection**_ and Boon Validation framework.
 

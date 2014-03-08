@@ -819,3 +819,10 @@ public class PathExpressions {
 }
 
 ```
+
+## FAQ
+What about XPath and GPath style expressions?
+Boon does not have those yet.
+If it added them, then it would be a different function name than indexOf (also called idx).
+Boon does have the DataRepo which uses Boon path expressions to query objects with all manners of criteria, but the criteria objects take path expression not the other way around. You can do the same sorts of things as XPath or GPath but the syntax is not as small.
+What Boon really needs is a small expression language of some sorts....

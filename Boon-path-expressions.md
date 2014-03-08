@@ -3,7 +3,7 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
 
-Java Boon - Boon path expressions
+Java Boon - Boon path expressions for Java instances, Map/List and JSON
 ===
 
 #### Many languages have path expressions. Boon adds this to Java.####

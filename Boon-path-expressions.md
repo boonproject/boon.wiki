@@ -1,6 +1,17 @@
-Boon has powerful path expressions. 
+Boon has powerful path expressions that work with objects, lists and maps. 
 
-The path expressions make the basis of the Boon in-memroy object query system (Boon Data Repo), the handlebars engine (Boon Templates), the JSTL engine (Boon Templates), the velocity engine (Boon Templates) and the free marker engine (Boon Templates). The path expressions also get used by Boon Dependency Injection and Boon Validation framework.
+It supports expressions like:
+
+*  [0].name 
+*  [1].employees
+*  this.employees 
+*  name
+*  employees.firstName
+*  employees.contactInfo.phoneNumbers
+
+The power in these expressions compared to many other similar efforts is Boon will happily traverse lists of lists of lists to retrieve a property and return back a single list. There are few path expressions that do this. It is crazy powerful.
+
+The path expressions makes the basis of the Boon in-memroy object query system (Boon Data Repo), the handlebars engine (Boon Templates), the JSTL engine (Boon Templates), the velocity engine (Boon Templates) and the free marker engine (Boon Templates). The path expressions also gets used by Boon Dependency Injection and Boon Validation framework.
 
 You can use them as well. They are quite accessible. Let's review. First step, let's create some objects to do some path expressions against. (Also you will need the latest snapshot of 0.12 or 0.13 or later as I fixed some issues as I wrote the docs which is always a good reason for writing docs).
 
@@ -86,10 +97,122 @@ Boon has the _**puts**_ method like Ruby.
 
 ```
 
-The path expression "[0].name" evaluates to get the first item in the departments list and the get the department name property or field from that item.
+The path expression "[0].name" evaluates to get the first item in the departments list ("[0]") and then get the department name (".name") property or field from that item.
 
 The above outputs:
 
 ```output
 get the name of the first department Engineering 
+```
+
+###  [1].employees Get the employees from the second department
+```java
+putl("get the employees from the second department",
+                indexOf(departments, "[1].employees"));
+```
+
+
+Note that the putl command is like the puts, but it puts each item on its own line and if one of the items
+is a list it outputs that as well each on its own line.
+
+```output
+
+get the employees from the second department
+Employee{id=1, salary=100, firstName='Dianna', lastName='Hightower'}
+
+Employee{id=2, salary=200, firstName='Derek', lastName='Smith'}
+
+Employee{id=3, salary=300, firstName='Tonya', lastName='Donaldson'}
+
+Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'}
+
+
+```
+
+
+### this.employees to get all employees
+```java
+
+        putl("get all employees in all departments",
+                indexOf(departments, "this.employees"));
+```
+
+The this is optional. It might make the code more readable if you have a root object.
+The indexOf in this example returns a List<Employee> containing all of the employees from each department
+
+```output
+get all employees in all departments
+Employee{id=1, salary=100, firstName='Rick', lastName='Hightower'} 
+Employee{id=2, salary=200, firstName='John', lastName='Smith'} 
+Employee{id=3, salary=300, firstName='Drew', lastName='Donaldson'} 
+Employee{id=4, salary=400, firstName='Nick', lastName='LaySacky'} 
+Employee{id=1, salary=100, firstName='Dianna', lastName='Hightower'} 
+Employee{id=2, salary=200, firstName='Derek', lastName='Smith'} 
+Employee{id=3, salary=300, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'} 
+```
+
+
+### Getting the name of every department
+
+```java
+
+        puts ( "Get the name of every department",
+                indexOf(departments, "name") );
+```
+The indexOf returns a list of Strings.
+
+```output
+Get the name of every department [Engineering, HR] 
+```
+
+
+### employees.firstName  Get the first name of every employee in every department
+```java
+
+        puts ( "get the first name of every employee",
+                indexOf(departments, "employees.firstName") );
+```
+The indexOf returns a list of strings of every firstName of every employee in each department.
+
+```output
+get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Tonya, Sue] 
+```
+
+
+
+### employees.contactInfo.phoneNumbers Get all phone numbers of all employees in each department
+```java
+
+
+        putl("\n get the all of the phone numbers of all of the employees",
+                indexOf(departments, "employees.contactInfo.phoneNumbers"));
+
+```
+The indexOf returns a list of strings with the phone number of every employee in every department.
+
+```output
+get the all of the phone numbers of all of the employees
+555-555-1212 
+555-555-1215 
+555-555-1214 
+555-555-1213 
+555-555-1216 
+555-555-1217 
+555-555-1218 
+555-555-1219 
+555-555-1220 
+555-555-1221 
+```
+
+Now you say that is all well in good but I read in large JSON files of lists and maps and I need a way to slice and dice that JSON map. :)
+
+Boon does JSON too. Boon does slicing of lists and maps as well.
+
+Boon allows you to create lists and maps on the fly with its "Gee I wish Java had Map and List literals" static utility functions. Boon is all about static utility functions. :)
+
+So let's create the same structure, but this time let's use maps and lists instead of Java objects.
+
+```java
+
 ```

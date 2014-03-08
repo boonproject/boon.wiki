@@ -15,6 +15,10 @@ The path expressions makes the basis of the Boon in-memroy object query system (
 
 You can use them as well. They are quite accessible. Let's review. First step, let's create some objects to do some path expressions against. (Also you will need the latest snapshot of 0.12 or 0.13 or later as I fixed some issues as I wrote the docs which is always a good reason for writing docs).
 
+
+## Path Expressions with instances of Java classes
+
+
 For the sake of brevity, I will leave out the getter/setter/toString/equals/hashCode and misc Java trivia. The complete listing will be at the end of the page.
 
 ```java
@@ -207,6 +211,9 @@ get the all of the phone numbers of all of the employees
 
 Now you say that is all well in good but I read in large JSON files of lists and maps and I need a way to slice and dice that JSON map. :)
 
+
+## Path Expressions with Lists and Maps
+
 Boon does JSON too. Boon does slicing of lists and maps as well.
 
 Boon allows you to create lists and maps on the fly with its "Gee I wish Java had Map and List literals" static utility functions. Boon is all about static utility functions. :)
@@ -214,5 +221,114 @@ Boon allows you to create lists and maps on the fly with its "Gee I wish Java ha
 So let's create the same structure, but this time let's use maps and lists instead of Java objects.
 
 ```java
+        List<?> list = list(
+                    map(    "name", "Engineering",
+                            "employees", list(
+                               map("id", 1, "salary", 100, "firstName", "Rick", "lastName", "Hightower",
+                                       "contactInfo", map("phoneNumbers",
+                                                            list("555-555-1212")
+                                                        )
+                               ),
+                               map("id", 2, "salary", 200, "firstName", "John", "lastName", "Smith",
+                                       "contactInfo", map("phoneNumbers", list("555-555-1215",
+                                                                    "555-555-1214", "555-555-1213"))),
+                               map("id", 3, "salary", 300, "firstName", "Drew", "lastName", "Donaldson",
+                                       "contactInfo", map("phoneNumbers", list("555-555-1216"))),
+                               map("id", 4, "salary", 400, "firstName", "Nick", "lastName", "LaySacky",
+                                       "contactInfo", map("phoneNumbers", list("555-555-1217")))
 
+                            )
+                    ),
+                    map(    "name", "HR",
+                        "employees", list(
+                            map("id", 1, "salary", 100, "firstName", "Dianna", "lastName", "Hightower",
+                                    "contactInfo",
+                                        map("phoneNumbers", list("555-555-1218"))),
+                            map("id", 2, "salary", 200, "firstName", "Derek", "lastName", "Smith",
+                                    "contactInfo",
+                                        map("phoneNumbers", list("555-555-1218"))),
+                            map("id", 3, "salary", 300, "firstName", "Tonya", "lastName", "Donaldson",
+                                    "contactInfo", map("phoneNumbers", list("555-555-1218"))),
+                            map("id", 4, "salary", 400, "firstName", "Sue", "lastName", "LaySacky",
+                                    "contactInfo", map("phoneNumbers", list("555-555-1218")))
+
+                        )
+                    )
+
+        );
+
+```
+
+So how does indexOf work against this list of maps and lists... Let's see...
+
+
+```java
+        puts ( "get the name of the first department",
+                indexOf( departments, "[0].name") );
+
+
+        putl("get the employees from the second department",
+                indexOf(departments, "[1].employees"));
+
+        puts();
+
+
+        putl("get all employees in all departments",
+                indexOf(departments, "this.employees"));
+
+        puts();
+
+
+        puts ( "Get the name of every department",
+                indexOf(departments, "name") );
+
+        puts();
+
+
+        puts ( "get the first name of every employee",
+                indexOf(departments, "employees.firstName") );
+
+        puts();
+
+
+        putl("get the all of the phone numbers of all of the employees",
+                indexOf(departments, "employees.contactInfo.phoneNumbers"));
+
+```
+
+```output
+get the name of the first department Engineering 
+get the employees from the second department
+{id=1, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=2, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=3, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=4, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1218]}} 
+
+
+get all employees in all departments
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1212]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}} 
+{id=1, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=2, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=3, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=4, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1218]}} 
+
+
+Get the name of every department [Engineering, Engineering] 
+
+get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Tonya, Sue] 
+
+get the all of the phone numbers of all of the employees
+555-555-1212 
+555-555-1215 
+555-555-1214 
+555-555-1213 
+555-555-1216 
+555-555-1217 
+555-555-1218 
+555-555-1218 
+555-555-1218 
+555-555-1218 
 ```

@@ -482,6 +482,8 @@ Then the rest is the same as before.
                 indexOf(departments, "employees.contactInfo.phoneNumbers"));
 ```
 
+
+## Output for using indexOf against JSON
 ```output
 get the name of the first department Engineering 
 

@@ -1,8 +1,19 @@
+[Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon/wiki). 
+Simple opinionated Java for the novice to expert level Java Programmer.
+**Low Ceremony. High Productivity. A real boon to Java to developers!**
+
+
+Java Boon - Boon Sorting for Java, JSON and Java collections
+===
+
+#### Many languages have built in support to easily sort lists, maps, JSON and Java objects. Boon adds this to Java.####
+
+
 ## Boon Sorting Java objects, lists/maps and JSON
 
 Boon allows you to easily sort Java instances or Maps/Lists or JSON. 
 
-
+Let's get a bird's eye view....
 
 ### sort, sortBy, sortNullFirst, sortDesc (natural and property sort)
 
@@ -25,14 +36,12 @@ sort(employees,
 
 ```
 
-There are many flavors of sorts, there is sort, sortNullFirst, sortDesc, sortDescNullsFirst, and they work with Iterable, List, Collection and array. There is even a version of sort that allows every field to be sorted in a different manner (ascending null first, descending null last, and so on). You can sort by properties or complete paths. You can also sort JSON, List/Maps or Java instances (POJOs). It is truly awesome!
+There are many flavors of sorts, there is sort, sortNullFirst, sortDesc, sortDescNullsFirst, and they work with **Iterable**, **List**, **Collection** and **array**. There is even a version of sort that allows every field to be sorted in a different manner (ascending null first, descending null last, and so on). You can sort by **properties** or property paths. You can also sort JSON, List/Maps or Java instances (POJOs) all from Boon. It is truly awesome!
 
-The sorting of text always uses collation so you will not get weird garbage. It you specify "this" as property name or you don't specify a property or property path, then the object will be sorted using natural sort order which means the object will be sorted by comparable or if the object does not implement comparable then it will be sorted based on a sortable field names "name", "orderBy", "title", or a property ending in "Name", or the first basic comparable type found in the object. Boon follows the ideology of convention over configuration. Lastly if no suitable natural sort key can be found Boon throws an exception. In practice, it just works!
+Boon is all about convention over configuration and complicated documentation. For example, the sorting of text always uses collation so you will not get weird garbage. It you specify "this" as property name or you don't specify a property or property path, then the object will be sorted using _**natural sort order**_ which means the object will be sorted by comparable or if the object does not implement comparable then it will be sorted based on a sortable field names like "name", "orderBy", "title", or a property or field ending in "Name", or the first basic comparable type found in the object. Boon follows the ideology of convention over configuration. Lastly if no suitable natural sort key can be found Boon throws an exception. In practice, it just works! We have an example of sorting an object using a natural sort but without the object being comparable.
 
 ### min, max, greatest, least, and more
 Boon allows you to easily perform the following operations and these build on top of Boon sorting capabilities.
-
- 
 
 
 ```java
@@ -48,6 +57,8 @@ search(employees, employee);       //find an employee
 int index = searchForIndex(employees, employee); //find the position of the employee in the list
 ```
 
+Boon also has a full in-memory database like utility called data repo that allows you to sort using Java collections as indexes. Boon also has a filtering library. Those are covered in other Boon documents. 
+Boon has a lot of useful features. It is more than the sum of its parts. 
 
 
 Let's set up an example:
@@ -1190,6 +1201,3 @@ public class SortingObjects {
 ### There is a lot more to boon than this
 
 If this piqued your interests you should read up on Boon path expressions which are used in this example. You should also read about Boon data repo which is an in-memory query engine for Java class instances and Java collections. Boon has sorting, filtering, validation, path expressions, and an in-memory query engine. Boon also supports JSON via dependency injection, JSON configuration files, JSON parsing, JSON serializing, JSON side-ways serializing for speed (read / write from arrays instead ob JSON objects), and JSON to Java call marshaling. Boon also has a handlebars based template lib. Come explore Boon. 
-
-
-

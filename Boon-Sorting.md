@@ -44,6 +44,8 @@ max(employees, "salary");     //Return the employee with the maximum salary
 greatest(employees, "salary", 5);  //Return the top five salaried employees
 min(employees, "salary");          //get the lowest paid employee
 least(employees, "salary", 5);     //get the lowest five employees
+search(employees, employee);       //find an employee
+int index = searchForIndex(employees, employee); //find the position of the employee in the list
 ```
 
 
@@ -119,27 +121,685 @@ Boon has added simple utility functions to make the creation of Maps and Lists e
             );
 
 
+
+        Object jsonObject = fromJson(json);
+        List<?> jsonDepartments = (List<?>) jsonObject;
+        List<?> jsonEmployees = (List<Employee>) indexOf(jsonDepartments, "employees");
+
+
+```
+
+Here is the JSON that we will be working with:
+
+```json
+[
+    {
+        "name": "Engineering",
+        "employees": [
+            {
+                "id": 1,
+                "salary": 100,
+                "firstName": "Rick",
+                "lastName": "Hightower",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-0000"
+                    ]
+                }
+            },
+            {
+                "id": 2,
+                "salary": 200,
+                "firstName": "John",
+                "lastName": "Smith",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-1215",
+                        "555-555-1214",
+                        "555-555-1213"
+                    ]
+                }
+            },
+            {
+                "id": 3,
+                "salary": 300,
+                "firstName": "Drew",
+                "lastName": "Donaldson",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-1216"
+                    ]
+                }
+            },
+            {
+                "id": 4,
+                "salary": 400,
+                "firstName": "Nick",
+                "lastName": "LaySacky",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-1217"
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "name": "HR",
+        "employees": [
+            {
+                "id": 5,
+                "salary": 100,
+                "firstName": "Dianna",
+                "lastName": "Hightower",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-1218"
+                    ]
+                }
+            },
+            {
+                "id": 6,
+                "salary": 200,
+                "firstName": "Derek",
+                "lastName": "Smith",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-1219"
+                    ]
+                }
+            },
+            {
+                "id": 7,
+                "salary": 300,
+                "firstName": "Tonya",
+                "lastName": "Donaldson",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-1220"
+                    ]
+                }
+            },
+            {
+                "id": 8,
+                "salary": 400,
+                "firstName": "Sue",
+                "lastName": "LaySacky",
+                "contactInfo": {
+                    "phoneNumbers": [
+                        "555-555-9999"
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "name": "Manufacturing",
+        "employees": [
+
+        ]
+    },
+    {
+        "name": "Sales",
+        "employees": [
+
+        ]
+    },
+    {
+        "name": "Marketing",
+        "employees": [
+
+        ]
+    }
+]
+```
+
+### First let's cover the java
+
+
+
+```java
+        List<Employee> employees = (List<Employee>) indexOf(departmentsList, "employees");
+
+```
+
+Now we can start working with the employees. Note that puts works like Ruby puts, and putl is like puts but it puts each object on a newline. (The indexOf method uses a boon path expression to grab every employee from every department, read the short tutorial on boon path expression or just trust me that this does what I said or just assume employees is a list of employees).
+
+```java
+
+
+        putl ( "Max employee by natural order",
+                max(employees) );
+
+
+        putl ( "Greatest top 5 employee by natural order",
+                greatest(employees, 5) );
+
+
+        putl ( "Min employee by natural order",
+                min(employees) );
+
+
+        putl ( "Least top 5 employee by natural order",
+                least(employees, 5) );
+
+
+        putl ( "Who makes the most?",
+                max(employees, "salary") );
+
+
+        putl ( "Who are the top five earners?",
+                greatest(employees, "salary", 5) );
+
+
+        putl ( "Who makes the least?",
+                min(employees, "salary") );
+
+
+        putl ( "Who are the lowest paid?",
+                least(employees, "salary", 5) );
+
+
+
+
+
+        sort(employees);
+
+
+        sort( employees, "lastName");
+
+        putl( "Sorted employees by lastName", employees);
+
+
+        sort( departmentList );
+
+        putl( "Sorted department in natural order", departmentList);
+
+
+        sort( employees, sortBy( "department.name" ),
+                         sortByDescending( "lastName" ),
+                         sortBy( "firstName" ) );
+
+        putl("Sort employees by department name, descending lastName and" +
+                " ascending firstName", employees);
+
+
+        sort(employees,
+                sortBy("contactInfo.phoneNumbers[0]"));
+
+
+        putl("Sort by phone numbers", employees);
+
+
+        sort( employees,
+                sortByDescending("contactInfo.phoneNumbers[0]") );
+
+
+        putl("Sort by phone numbers descending", employees);
+
+```
+
+The above begets the following output:
+
+```output
+
+
+Max employee by natural order
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'}
+
+Greatest top 5 employee by natural order (natural order for employees is sort by first name)
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+
+Min employee by natural order
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'}
+
+Least top 5 employee by natural order
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+
+Who makes the most? (sort on salary)
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'}
+
+Who are the top five earners?
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+
+Who makes the least?
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'}
+
+Who are the lowest paid?
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+
+Sorted employees by lastName
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+
+Sorted department in natural order
+Department{name='Engineering', employees=[1, 2, 3, 4]} 
+Department{name='HR', employees=[5, 6, 7, 8]} 
+Department{name='Manufacturing', employees=[]} 
+Department{name='Marketing', employees=[]} 
+Department{name='Sales', employees=[]} 
+
+Sort employees by department name, descending lastName and ascending firstName
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+
+Sort by phone numbers
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+
+Sort by phone numbers descending
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+
 ```
 
 
+## Working with List/Map and JSON
+
+You can easily sort list of maps and this works out well for JSON objects which can be read in easily and readily as list of maps (Boon ships with the fastest known JSON parser on the JVM--Yep faster that the one your thinking of, and quite a few you never heard of and that other one that is spelled funny too).
+
+### Working with lists of maps
+```java
+
+        List<?> employeeObjects = (List<?>) indexOf(departmentObjects, "employees");
+```
+
+### Working with json list of maps
+
+```java
+
+        Object jsonObject = fromJson(json);
+        List<?> jsonDepartments = (List<?>) jsonObject;
+        List<?> jsonEmployees = (List<Employee>) indexOf(jsonDepartments, "employees");
+```
+
+The sorting code is the same as before.
 
 
+Now here is the output:
+
+```output
+
+______________________________ From LIST MAPS ______________________________ 
+ 
+
+Who makes the most?
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}}
+
+Who are the top five earners?
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}} 
+{id=8, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-9999]}} 
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+{id=7, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+
+Who makes the least?
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-0000]}}
+
+Who are the lowest paid?
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-0000]}} 
+{id=5, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+{id=6, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}} 
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+
+Sorted employees by lastName
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+{id=7, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}} 
+{id=5, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-0000]}} 
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}} 
+{id=8, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-9999]}} 
+{id=6, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+
+Sorted department in natural order
+{name=Engineering, employees=[{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-0000]}}, {id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}}, {id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}}, {id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}}]} 
+{name=HR, employees=[{id=5, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}}, {id=6, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}}, {id=7, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}}, {id=8, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-9999]}}]} 
+{name=Manufacturing, employees=[]} 
+{name=Sales, employees=[]} 
+{name=Marketing, employees=[]} 
+
+Sort by phone numbers
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-0000]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}} 
+{id=5, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=6, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}} 
+{id=7, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}} 
+{id=8, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-9999]}} 
+
+Sort by phone numbers descending
+{id=8, salary=400, firstName=Sue, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-9999]}} 
+{id=7, salary=300, firstName=Tonya, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1220]}} 
+{id=6, salary=200, firstName=Derek, lastName=Smith, contactInfo={phoneNumbers=[555-555-1219]}} 
+{id=5, salary=100, firstName=Dianna, lastName=Hightower, contactInfo={phoneNumbers=[555-555-1218]}} 
+{id=4, salary=400, firstName=Nick, lastName=LaySacky, contactInfo={phoneNumbers=[555-555-1217]}} 
+{id=3, salary=300, firstName=Drew, lastName=Donaldson, contactInfo={phoneNumbers=[555-555-1216]}} 
+{id=2, salary=200, firstName=John, lastName=Smith, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}} 
+{id=1, salary=100, firstName=Rick, lastName=Hightower, contactInfo={phoneNumbers=[555-555-0000]}} 
+
+______________________________ From JSON ______________________________ 
+ 
+Who makes the most?
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick}
+
+Who are the top five earners?
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick} 
+{id=8, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-9999]}, firstName=Sue} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+{id=7, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+
+Who makes the least?
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick}
+
+Who are the lowest paid?
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick} 
+{id=5, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+{id=6, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+
+Sorted employees by lastName
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+{id=7, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick} 
+{id=5, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick} 
+{id=8, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-9999]}, firstName=Sue} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+{id=6, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+
+Sorted department in natural order
+{employees=[{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick}, {id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John}, {id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew}, {id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick}], name=Engineering} 
+{employees=[{id=5, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna}, {id=6, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek}, {id=7, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya}, {id=8, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-9999]}, firstName=Sue}], name=HR} 
+{employees=[], name=Manufacturing} 
+{employees=[], name=Sales} 
+{employees=[], name=Marketing} 
+
+Sort employees by department name, descending lastName and ascending firstName
+{id=6, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick} 
+{id=8, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-9999]}, firstName=Sue} 
+{id=5, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+{id=7, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+
+Sort by phone numbers
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick} 
+{id=5, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=6, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+{id=7, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+{id=8, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-9999]}, firstName=Sue} 
+
+Sort by phone numbers descending
+{id=8, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-9999]}, firstName=Sue} 
+{id=7, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1220]}, firstName=Tonya} 
+{id=6, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1219]}, firstName=Derek} 
+{id=5, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-1218]}, firstName=Dianna} 
+{id=4, lastName=LaySacky, salary=400, contactInfo={phoneNumbers=[555-555-1217]}, firstName=Nick} 
+{id=3, lastName=Donaldson, salary=300, contactInfo={phoneNumbers=[555-555-1216]}, firstName=Drew} 
+{id=2, lastName=Smith, salary=200, contactInfo={phoneNumbers=[555-555-1215, 555-555-1214, 555-555-1213]}, firstName=John} 
+{id=1, lastName=Hightower, salary=100, contactInfo={phoneNumbers=[555-555-0000]}, firstName=Rick} 
 
 
-In progress...
+```
 
+### Binary search
+
+```java
+
+        //Using Search
+        sort(employees);
+        Employee employee = employees.get(5);
+
+
+        Employee employee2 = search(employees, employee);
+        int index = searchForIndex(employees, employee);
+
+        putl("This employee was found at ", index, employee2, employee, '\n', employees);
+
+```
+
+Now let's see the output from the search.
+
+```output
+This employee was found at 
+5
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'}
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'}
+
+
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+
+
+```
+
+### Works with arrays, iterable and all sorts of fun stuff
+
+Boon can work with Lists (which I prefer for sorting), but it can also work with arrays, collections, and iterables.
+
+### Sorting a set
+```java
+
+        Set<Employee> employeesSet = new LinkedHashSet<>(employees);
+
+        employeesSet = (Set<Employee>) sort(Employee.class, employeesSet, "id");
+
+        putl("Sort Employee SET by id", employeesSet);
+```
+
+```output
+Sort Employee SET by id
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+
+
+```
+
+
+### Sorting an array
+```java
+
+        Employee[] employeesArray = toArray(Employee.class, employees);
+
+        sort(employeesArray, "firstName");
+
+        putl("Sort Employee ARRAY by firstName", employeesArray);
+```
+
+Note Boon has a utility function that converts any collection into an array called toArray. So first we create the employees list into an array and then we sort it by firstName and print out the results with putl.
+
+```output
+Sort Employee ARRAY by firstName
+Employee{id=6, salary=200, department=HR, phone number=555-555-1219, firstName='Derek', lastName='Smith'} 
+Employee{id=5, salary=100, department=HR, phone number=555-555-1218, firstName='Dianna', lastName='Hightower'} 
+Employee{id=3, salary=300, department=Engineering, phone number=555-555-1216, firstName='Drew', lastName='Donaldson'} 
+Employee{id=2, salary=200, department=Engineering, phone number=555-555-1215, firstName='John', lastName='Smith'} 
+Employee{id=4, salary=400, department=Engineering, phone number=555-555-1217, firstName='Nick', lastName='LaySacky'} 
+Employee{id=1, salary=100, department=Engineering, phone number=555-555-1000, firstName='Rick', lastName='Hightower'} 
+Employee{id=8, salary=400, department=HR, phone number=555-555-9999, firstName='Sue', lastName='LaySacky'} 
+Employee{id=7, salary=300, department=HR, phone number=555-555-1220, firstName='Tonya', lastName='Donaldson'} 
+
+```
+
+### model objects / classes for this example
+
+```java
+
+    public class ContactInfo {
+        String address;
+        List<String> phoneNumbers;
+
+
+    }
+
+    public class Employee implements Comparable<Employee> {
+        int id;
+        int salary;
+        String firstName;
+        String lastName;
+
+        ContactInfo contactInfo = new ContactInfo();
+        Department department;
+
+
+        public Employee(int id, int salary, String firstName, String lastName,
+                        String... phoneNumbers) {
+            this.id = id;
+            this.salary = salary;
+            this.firstName = firstName;
+            this.lastName = lastName;
+
+            for (String phone : phoneNumbers) {
+                contactInfo.phoneNumbers = lazyAdd(contactInfo.phoneNumbers, phone);
+            }
+        }
+
+        ...//left off getter / setter / equals and hashCode
+
+        @Override
+        public String toString() {
+            return "Employee{" +
+                    "id=" + id +
+                    ", salary=" + salary +
+                    ", department=" + (department == null ? "NONE" : department.getName()) +
+                    ", phone number=" + indexOf (this, "contactInfo.phoneNumbers[0]") +
+                    ", firstName='" + firstName + '\'' +
+                    ", lastName='" + lastName + '\'' +
+                    "}";
+        }
+
+        @Override
+        public int compareTo(Employee otherEmployee) {
+            return this.firstName.compareTo(otherEmployee.firstName);
+        }
+
+        public void setDepartment(Department department) {
+            this.department =  department;
+        }
+    }
+
+    //Notice that Department is not comparable but boon found and used the name property to make it have
+   // a "natural" sort order.
+    public class Department {
+        private String name;
+
+        private List<Employee> employees;
+
+        public Department() {
+        }
+
+        public Department(String name) {
+            this.name = name;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public Department add(Employee... employees) {
+            
+            for (Employee employee : employees) {
+                employee.setDepartment(this);
+            }
+            this.employees = lazyAdd(this.employees, employees); 
+            return this;
+        }
+
+        ... //left off getter / setters equals and friends
+        @Override
+        public String toString() {
+            return "Department{" +
+                    "name='" + name + '\'' +
+                    ", employees=" + indexOf(employees, "id") +
+                    '}';
+        }
+    }
+
+```
+
+### Complete listing for example
 ```java
 package com.examples;
 
+import static org.boon.core.Conversions.toArray;
 import static org.boon.sort.Sort.sortBy;
 import static org.boon.sort.Sort.sortByDescending;
 import static org.boon.sort.Sorting.*;
 
 import static org.boon.sort.Ordering.*;
+
 import org.junit.Test;
 
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.boon.Boon.*;
 import static org.boon.Boon.puts;
@@ -399,21 +1059,9 @@ public class SortingObjects {
 
         puts(multiply('_', 30), "From LIST MAPS", multiply('_', 30), "\n");
 
-        List<?> employeeObjects = (List<Employee>) indexOf(departmentObjects, "employees");
+        List<?> employeeObjects = (List<?>) indexOf(departmentObjects, "employees");
 
         sorting(employeeObjects, departmentObjects);
-
-
-
-
-
-
-
-
-
-
-
-
 
 
         puts(multiply('_', 30), "From JSON", multiply('_', 30), "\n");
@@ -429,6 +1077,8 @@ public class SortingObjects {
 
 
 
+        //Using Search
+        sort(employees);
         Employee employee = employees.get(5);
 
 
@@ -437,12 +1087,25 @@ public class SortingObjects {
 
         putl("This employee was found at ", index, employee2, employee, '\n', employees);
 
+        //Using a Set instead of a list
+
+        Set<Employee> employeesSet = new LinkedHashSet<>(employees);
+
+        employeesSet = (Set<Employee>) sort(Employee.class, employeesSet, "id");
+
+        putl("Sort Employee SET by id", employeesSet);
+
+
+        Employee[] employeesArray = toArray(Employee.class, employees);
+
+        sort(employeesArray, "firstName");
+
+        putl("Sort Employee ARRAY by firstName", employeesArray);
 
 
     }
 
     private static void sorting(List<?> employees, List<?> departmentList) {
-
 
 
 
@@ -481,7 +1144,7 @@ public class SortingObjects {
 
 
 
-        sort( employees );
+        sort(employees);
 
 
         sort( employees, "lastName");
@@ -523,3 +1186,10 @@ public class SortingObjects {
 
 
 ```
+
+### There is a lot more to boon than this
+
+If this piqued your interests you should read up on Boon path expressions which are used in this example. You should also read about Boon data repo which is an in-memory query engine for Java class instances and Java collections. Boon has sorting, filtering, validation, path expressions, and an in-memory query engine. Boon also supports JSON via dependency injection, JSON configuration files, JSON parsing, JSON serializing, JSON side-ways serializing for speed (read / write from arrays instead ob JSON objects), and JSON to Java call marshaling. Boon also has a handlebars based template lib. Come explore Boon. 
+
+
+

@@ -181,7 +181,7 @@ Universal methods are like operators. Think of the method **idx** as the univers
 You can use **len**, **idx**, and **slc** with collections, maps, Java Beans, etc.
 
 
-Boon added **_lengthOf_**, **_indexOf_**, _**sliceOf**_, _**endSliceOf**_, etc.
+Boon added **_lengthOf_**, **_atIndex_**, _**sliceOf**_, _**endSliceOf**_, etc.
 Java diehards love verbosity. Sometimes it is better not to fight.
 
 
@@ -381,6 +381,7 @@ I don't ever use them personally, but feel free.
 ### Do you plan on competing with Java EE?
 
 Not directly. You could use Boon with Java EE. I am not anti-Java EE, I personally prefer Vert.x and Netty.
+Tomcat gives me the heebie jeebies. Jetty is nice, but lately, I prefer Vert.x.
 
 ## Do you plan on competing against Hazelcast?
 
@@ -389,7 +390,10 @@ No. There is some overlap, but not intentional. Boon does not want to be an ente
 ## Do you plan on competing against MongoDB?
 
 Yes. Boon plans on destroying MongoDB. Boon is mortal enemies with MongoDB.
+The Java API that ships with MongoDB is one of the reasons why I wrote Boon.
+Never have a seen an API that is in utter contempt of Java.
 It may take years, but MongoDB is the ultimate target of destruction.
+I am kidding.
 
 ## Do you plan on competing with Netty and Vert.x?
 

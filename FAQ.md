@@ -152,7 +152,7 @@ It is just for Java configuration, and DI.
 
 ### Isn't Jackson faster? 
 
-No. Benchmarks show that Boon is comparable but slightly faster in many use cases and in some use cases 2x to 4x as fast as Jackson (GSON is usually slower than Jackson). Boon seems to have the fastest JSON parser and JSON serializer/deserializer based on benchmarks (quite a bit faster, but realize that others can optimize their libs so it can only be faster at a give point in time so it seems to be faster right now Feb 2014).
+No. Benchmarks show that Boon is comparable but slightly faster in many use cases and in some use cases 2x to 3x as fast as Jackson (GSON is usually slower than Jackson). Boon seems to have the fastest JSON parser and JSON serializer/deserializer based on benchmarks (quite a bit faster, but realize that others can optimize their libs so it can only be faster at a give point in time so it seems to be faster right now Feb 2014).
 
 ## Does boon have a web framework?
 
@@ -253,7 +253,7 @@ of arrays, and to make dealing with bytes and char arrays easier.
 ## Does boon have a validation framework?
 
 We do. No docs yet. It is based on validation framework from Crank (another framework that I worked on).
-Boon is not just me, but it is quite a bit me (90%). I hope that will change, but I need to find some like-minded smart dudes who would like to work a lot of hours for free who are not already on another project. Until then, Rick=Boon. Without Stephane Landelle, Boon would not be near as good as it is now. 
+Boon is not just me, but it is quite a bit me (90%). I hope that will change, but I need to find some like-minded who are smart dudes who would like to work a lot of hours for free who are not already on another project so Unicorns really. I need to find Unicorns. Until then, Rick=Boon. Without Stephane Landelle, Boon would not be near as good as it is now. 
 Stephane also added Boon to the global maven repo.
 I really want to recruit others. I have been heavily recruiting Brian D., Paul H., Chris M., Geoff C., Tom C., but they all have lives. :)
 
@@ -287,14 +287,16 @@ I am _**not**_ a big fan of JAX-RS. I like Spring REST and love Grails REST and 
 
 
 ## Does Boon have a templating system?
-Yes and no. Boon has one, but it will be rewritten soon. It is based on JSTL, Handlebars/Mustache, Velocity or Freemarker syntax. The expression parsing and path resolution is just plain old Boon Paths Expressions. A lot of work was done on Boon Path expressions. I realized that I made some mistakes in the core template parser so that will have to be rewriten for speed, but it works and is in Boon already, but I am not 100% proud of it yet.
+Yes and no. Boon has one, but it will be rewritten soon. It is based on JSTL, Handlebars/Mustache, Velocity or Freemarker syntax. The expression parsing and path resolution is just plain old Boon Paths Expressions. A lot of work was done on Boon Path expressions. I realized that I made some mistakes in the core template parser so that will have to be rewriten for speed, but it works and is in Boon already, but I am not 100% proud of it yet, and won't talk about it much until I rewrite the parser.
 
-I view templating as vital for the mission of Boon. I have written a few. I will wrote one for Boon. It will be better. It is like Handlebars++ and when it is done, I will not stop talking about it. Right now my focus is on documentation of core Boon features. When I wrote Crank it had a lot of features, but I never go the word out and then later those features were copied into other frameworks, and Crank sort of withered on the vine. I need to balance Boon development with Boon documentation. I prefer to code. :) I must document. 
+I view templating as vital for the mission of Boon. I have written a few. I will wrote one for Boon. It will be better. It is like Handlebars++ and when it is done, I will not stop talking about it. Right now my focus is on documentation of core Boon features. When I wrote Crank it had a lot of features, but I never go the word out and then later those features were copied into other frameworks, and Crank sort of withered on the vine. I need to balance Boon development with Boon documentation. I prefer to code. :) I must document. Just like Boon has the fastest JSON parser, Boon will have the fastest Handlebars parser, and it will be faster than Freemarker and Velocity. :)
 
 
 ## Does Boon have an expression language?
 
-Mostly no. It does have a way to easily index into an object with the syntax "company.department[0].employee.firstName" which would get all of the employees first name in the first department of the company object and it has "company.departmentMap["engineering"].employee.firstName" which does the same thing but for a map. So it has a GPATH like thing but no expression. It has an expression DSL, and a sorting DSL. But... Anyway.. It really needs a first class expression language something like OGNL. I reached out to Drew D. for help. But I am looking to get a real expression language as part of Boon. I might have to just write one from scratch. 
+Mostly no. It has Path Expressions only, and it has a built-in Criteria API. Boon has a way to easily index into an object with the syntax "company.department[0].employee.firstName" which would get all of the employees first name in the first department of the company object and it has "company.departmentMap["engineering"].employee.firstName" which does the same thing but for a map. 
+
+So it has a GPATH like thing but no expression >, <, == expressions -- yet. It has an expression DSL, and a sorting DSL. But... Anyway.. It really needs a first class expression language something like OGNL. I reached out to Drew D. for help. But I am looking to get a real expression language as part of Boon. I might have to just write one from scratch. 
 
 
 ## What are the priorities?
@@ -303,7 +305,7 @@ Mostly no. It does have a way to easily index into an object with the syntax "co
 2. Core includes string manipulation, JSON parsing, JSON serialization, slice notation, universal methods, I/O utilities, Conversions utils, reflection, process management, configuration, benchmarking framework, JMX, templating, expressions in strings, scheduler, etc. 
 3. Document and promote the core. 
 4. Should be feature compatible with base Groovy/Python/Ruby string manipulation, slice notation and dynamic objects (as much as possible), process management, and I/O.
-5. Performance tuning. When Boon does something. It should always strive to be the fastest and easier to use. (See JSON performance to see that we lived up to this promise and see that the date of the promise in git and you will see that we are living up to what we have promised.)
+5. Performance tuning. When Boon does something. It should always strive to be the fastest and easiest to use. (See JSON performance to see that we lived up to this promise and see that the date of the promise in git and you will see that we are living up to what we have promised.)
 
 The first five items go on in parallel for some time.
 
@@ -321,7 +323,13 @@ Find more details on what I am thinking on this subject at: http://rick-hightowe
 ## Do you dislike Java EE and/or Spring?
 
 No. But we think they are a bit bloated, and complicated. 
-Spring jumped the shark a long time ago. 
+I want Boon to allow Django/Rails/Grails style programming with plain old Java.
+So Java without the JavaFactoryFactory, Annotation hell, complicated config, etc.
+Java without the XML namespace configure wild stuff, mess with the classlaoder, stack traces longer than my arm, etc. Boon is a work in progress (still has some wicked long stack traces, but I am working on it).
+
+Spring jumped the shark a long time ago. It started off as light a refreshing. Spring sprung along time ago. It should be renamed winter or perhaps fall. 
+
+Spring at least started out as light weight. Other went right for the shark tank, skis, and speed boats without passing go.
 
 Boon is also looking at what is out there now, 
 and deciding what is worth keeping, and if we can improve.
@@ -331,7 +339,7 @@ You can use Boon with them. Boon does not compete against them.
 
 ## Why Boon?
 
-I want my programming life to be easier so I can focus on providing value instead of screwing around with 50 or so dependencies or a super complicated API, high ceremony API. 
+I want my programming life to be easier so I can focus on providing value instead of screwing around with 50 or so dependencies or a super complicated API, high ceremony API. Have you ever had a 30MB war file. I have. It sucks. I want to avoid that.
 
 
 ## What things does Boon try to avoid?
@@ -340,9 +348,11 @@ XML. Annotations. Java EE.
 
 They all have there place but Boon will not have nothing to do with any of them. 
 
+I will use Spring and Guice from time to time. But Boon will not integrate with them.
+
 ## Do you dislike Ruby?
 
-Sometimes. I like strongly typed languages.
+I used to. I like strongly typed languages.
 
 
 ## Why not write this in Scala?

@@ -1,3 +1,131 @@
+## Boon Sorting Java objects, lists/maps and JSON
+
+Boon allows you to easily sort Java instances or Maps/Lists or JSON. 
+
+
+
+### sort, sortBy, sortNullFirst, sortDesc (natural and property sort)
+
+```java
+
+sort(employees);              //Sort the employees in natural order (works with arrays, lists, sets, iterable)
+sort( employees, "lastName"); //Sorts the employees by last name
+sort( departmentList );       //Sorts the department by natural sort order
+
+sort( employees, sortBy( "department.name" ),
+                         sortByDescending( "lastName" ),
+                         sortBy( "firstName" ) ); //Works with lists, collections, sets, arrays, iterable
+
+sort(employees,
+      sortBy("contactInfo.phoneNumbers[0]")); //Sort by path expression. This is very powerful!
+
+
+sort(employees,
+    sortByDescending("contactInfo.phoneNumbers[0]"); //Sorts by path expression. Descending
+
+```
+
+There are many flavors of sorts, there is sort, sortNullFirst, sortDesc, sortDescNullsFirst, and they work with Iterable, List, Collection and array. There is even a version of sort that allows every field to be sorted in a different manner (ascending null first, descending null last, and so on). You can sort by properties or complete paths. You can also sort JSON, List/Maps or Java instances (POJOs). It is truly awesome!
+
+The sorting of text always uses collation so you will not get weird garbage. It you specify "this" as property name or you don't specify a property or property path, then the object will be sorted using natural sort order which means the object will be sorted by comparable or if the object does not implement comparable then it will be sorted based on a sortable field names "name", "orderBy", "title", or a property ending in "Name", or the first basic comparable type found in the object. Boon follows the ideology of convention over configuration. Lastly if no suitable natural sort key can be found Boon throws an exception. In practice, it just works!
+
+### min, max, greatest, least, and more
+Boon allows you to easily perform the following operations and these build on top of Boon sorting capabilities.
+
+ 
+
+
+```java
+max(employees);               //Sort employees and return the highest by natural order.
+greatest(employees, 5);       //Return the highest five employees by natural sort order.
+min(employees);               //Sort employees and return the lowest employee by natural sort order.
+least(employees, 5);          //Sort the employees and return the lowest five employees by natural sort order.
+max(employees, "salary");     //Return the employee with the maximum salary
+greatest(employees, "salary", 5);  //Return the top five salaried employees
+min(employees, "salary");          //get the lowest paid employee
+least(employees, "salary", 5);     //get the lowest five employees
+```
+
+
+
+Let's set up an example:
+
+First lets create a few test objects:
+
+```java
+
+    static List<Department> departmentsList = list(
+            new Department("Engineering").add(
+                    new Employee(1, 100, "Rick", "Hightower", "555-555-1000"),
+                    new Employee(2, 200, "John", "Smith", "555-555-1215", "555-555-1214", "555-555-1213"),
+                    new Employee(3, 300, "Drew", "Donaldson", "555-555-1216"),
+                    new Employee(4, 400, "Nick", "LaySacky", "555-555-1217")
+
+            ),
+            new Department("HR").add(
+                    new Employee(5, 100, "Dianna", "Hightower", "555-555-1218"),
+                    new Employee(6, 200, "Derek", "Smith", "555-555-1219"),
+                    new Employee(7, 300, "Tonya", "Donaldson", "555-555-1220"),
+                    new Employee(8, 400, "Sue", "LaySacky", "555-555-9999")
+
+            ), new Department("Manufacturing").add(),
+               new Department("Sales").add(),
+               new Department("Marketing").add()
+
+    );
+```
+
+Boon will happily sort domain object like the above, but Boon will also happily sort lists and maps, etc.
+Boon has added simple utility functions to make the creation of Maps and Lists easy.
+
+```java
+
+    static List<?> departmentObjects = list(
+            map("name", "Engineering",
+                    "employees", list(
+                    map("id", 1, "salary", 100, "firstName", "Rick", "lastName", "Hightower",
+                            "contactInfo", map("phoneNumbers",
+                            list("555-555-0000")
+                    )
+                    ),
+                    map("id", 2, "salary", 200, "firstName", "John", "lastName", "Smith",
+                            "contactInfo", map("phoneNumbers", list("555-555-1215",
+                            "555-555-1214", "555-555-1213"))),
+                    map("id", 3, "salary", 300, "firstName", "Drew", "lastName", "Donaldson",
+                            "contactInfo", map("phoneNumbers", list("555-555-1216"))),
+                    map("id", 4, "salary", 400, "firstName", "Nick", "lastName", "LaySacky",
+                            "contactInfo", map("phoneNumbers", list("555-555-1217")))
+
+            )
+            ),
+            map("name", "HR",
+                    "employees", list(
+                    map("id", 5, "salary", 100, "firstName", "Dianna", "lastName", "Hightower",
+                            "contactInfo",
+                            map("phoneNumbers", list("555-555-1218"))),
+                    map("id", 6, "salary", 200, "firstName", "Derek", "lastName", "Smith",
+                            "contactInfo",
+                            map("phoneNumbers", list("555-555-1219"))),
+                    map("id", 7, "salary", 300, "firstName", "Tonya", "lastName", "Donaldson",
+                            "contactInfo", map("phoneNumbers", list("555-555-1220"))),
+                    map("id", 8, "salary", 400, "firstName", "Sue", "lastName", "LaySacky",
+                            "contactInfo", map("phoneNumbers", list("555-555-9999")))
+
+            )
+            ),
+            map("name", "Manufacturing", "employees", Collections.EMPTY_LIST),
+            map("name", "Sales", "employees", Collections.EMPTY_LIST),
+            map("name", "Marketing", "employees", Collections.EMPTY_LIST)
+            );
+
+
+```
+
+
+
+
+
+
 In progress...
 
 ```java

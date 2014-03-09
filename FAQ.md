@@ -10,14 +10,16 @@ The idea is to just create a lower ceremony APIs. Less Java like APIs, and more 
 
 If reading a file takes one line of code in Ruby/Python/Groovy, then it will also in Java. You really have to check out the Boon I/O library it really takes things to the next level of ease of use.
 
-If slice notation is part of those language, then Boon has to. The best Boon can have in Java syntax. Often times the differences between Boon and some other languages is just a few characters (instead of 20 lines differences). Boon makes easy things easy and tries to be a battery included lib. 
+If slice notation is part of those language, then Boon has to. The best Boon can have in Java syntax. Often times the differences between Boon and some other languages is just a few characters (instead of 20 lines differences). Boon makes easy things easy and tries to be a battery included lib. I am a really big fan of Dart, Go, Python and Groovy. But while I do see some real productivity enhancements, a lot of times the difference is the APIs and libraries. Java developers tend to be masochists. The original version of Boon was called EasyJava if that gives you an idea where my head is. 
 
-Part of this is to make lists, maps, and sets feel like they are part of the core language instead of APIs.
+I used to really hate Ruby. Over the years after using several tools that were built with Ruby my feelings to Ruby have softened. In fact, if I don't know what to call an method or function or API or terminology, I often refer to the Ruby documents for guidance. I started off a big Python and Groovy fan. Then more Groovy and less Python and now I love all three.
+
+Part of this is to make lists, maps, and sets feel like they are part of the core Java language instead of APIs.
 This includes mimicking map literals, list literals, and set literals.
 
-Boon is a Java celebration. Boon is pro Java. That said if you love some other language and "I have to use Java at work", then Boon is for you. 
+Boon is a Java celebration. Boon is pro Java. That said if you love some other language and "I have to use Java at work", then Boon is for you. I do things very Java centric like class path resource loading, DI that uses the standard annotations, JSON parsing based on the APIs of Jackson and GSON. I don't shy away from Java roots.
 
-Reflection, collections, invoke dynamic, unsafe access, slice notation, 
+Boon has Reflection, collections, invoke dynamic, unsafe access, slice notation, 
 string manipulation, conversion, validation, universal methods,
 XPath like queries for objects, SQL like queries for objects, DI, sorting, searching, dependency injection, REST, websocket, messaging, high speed file I/O, etc. 
 
@@ -25,19 +27,16 @@ These are areas where Boon will focus.
 
 ### Do you plan on integrating with Guava?
 
-No. Boon _**plans**_ on competing with Guava.
-Boon will have its own collection libs.
-Boon has a collection query language already.
-It is still Alpha but it is already useable.
-Expects some articles shortly.
+No. Boon _**plans**_ on competing with Guava. I am not a big fan of Guava. I don't hate it. 
+Boon will have its own collection libs. Boon is not a collection lib so you might find yourself using both Guava and Boon on a project. Boon has a collection query language already.
+It is still Alpha but it is already useable. Expects even more articles shortly.
 It is a merger of DataRepo.
 https://github.com/RichardHightower/datarepo
 
 This is not to say that you can't use Boon and Guava
 on the same project because you can. Boon is trying to do a lot more than Guava but where it overlaps, I think you will prefer the Boon versions of what Guava provides. If not, then use Guava. 
 
-Also Boon works with Sets, Lists, etc. so it is compatible
-with Guava.
+Also Boon works with Sets, Lists, etc. so it is compatible with Guava.
 
 It is to say, that Boon and Guava have different design goals.
 We would rather do Boon stuff than integration.
@@ -65,6 +64,22 @@ It supports many standard annotations and many de facto standards.
 It works with @Inject, @Autowired, @Named, etc. without depending on any lib but what comes with the JDK.
 
 If I create another framework that is an integration of Boon and Spring or an integration of Vert.x and Boon, it will NOT BE CALLED BOON. It will have another name. There will never be 50 Boon sub-projects Boon will be a Java productivity pack. It will not be a super framework.
+
+
+
+### I have heard some of the Guice guys complain that Boon is untyped and its semantic can't be guaranteed because it does not support type safety like CDI and Guice.
+
+Hey man! I think its great that the Guice guys said anything about Boon. I did not know they knew Boon existed.
+I am flattered.
+
+First and foremost let me say from the bottom of my heart to the Guice team: FUCK YOU ALL!
+
+Next, if you want type safety or strongly typed injection or whatever they call what CDI/Weld, Guice and Dagger then use those. They are great tools. I like Guice. I like CDI. I even like Spring. Also strongly typed injection has been done so why redo it. 
+
+Boon DI is about being a lightweight config-oriented dependency injection library there is no class loader monkey business, no code generation, no proxies, etc. It does not drink the strongly typed CDI/Guice/Dagger/Weld business. It is more about config and justing having a lightweight DI then it is about type safe injection. 
+
+The difference between Guice/CDI/Weld/Dagger and Boon DI is Boon DI is three small Java classes. Boon DI is loosely typed (duck typing) and is more focused on config. Boon DI is focused on filling in some holes where Java does not quite do object configuration well so I can build things like Play, Rails, Django, etc. with Java. 
+
 
 ### Do you plan on competing with Spring?
 

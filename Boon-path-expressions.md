@@ -109,7 +109,7 @@ Boon has the _**puts**_ method like Ruby.
 ### Path expression [0].name to grab department name from first item in list
 ```java
         puts ( "get the name of the first department",
-                indexOf( departments, "[0].name") );
+                atIndex( departments, "[0].name") );
 
 ```
 
@@ -124,13 +124,13 @@ get the name of the first department Engineering
 ###  [1].employees Get the employees from the second department
 ```java
 putl("get the employees from the second department",
-                indexOf(departments, "[1].employees"));
+                atIndex(departments, "[1].employees"));
 ```
 
 
 Note that the _**putl**_ command is like the _**puts**_, but it _**puts**_ each item on its own line and if one of the items is a list it outputs that as well each on its own line.
 
-The indexOf gets a list of employees from the second department (List<Employee> employees).
+The atIndex gets a list of employees from the second department (List<Employee> employees).
 
 ```output
 
@@ -151,14 +151,14 @@ Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'}
 ```java
 
         putl("get all employees in all departments",
-                indexOf(departments, "this.employees"));
+                atIndex(departments, "this.employees"));
 ```
 
 The expression _**this.employees**_ to get all employees from every department. Ponder on that for a moment.
 It is an important concept.
 
 The _**this**_ is optional. It might make the code more readable if you have a root object.
-The _**indexOf**_ in this example returns a List<Employee> containing all of the employees from each department
+The _**atIndex**_ in this example returns a List<Employee> containing all of the employees from each department
 
 ```output
 get all employees in all departments
@@ -178,9 +178,9 @@ Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'}
 ```java
 
         puts ( "Get the name of every department",
-                indexOf(departments, "name") );
+                atIndex(departments, "name") );
 ```
-The indexOf returns a list of Strings.
+The atIndex returns a list of Strings.
 
 ```output
 Get the name of every department [Engineering, HR] 
@@ -191,9 +191,9 @@ Get the name of every department [Engineering, HR]
 ```java
 
         puts ( "get the first name of every employee",
-                indexOf(departments, "employees.firstName") );
+                atIndex(departments, "employees.firstName") );
 ```
-The indexOf returns a list of strings of every firstName of every employee in each department.
+The atIndex returns a list of strings of every firstName of every employee in each department.
 
 ```output
 get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Tonya, Sue] 
@@ -206,10 +206,10 @@ get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Ton
 
 
         putl("\n get the all of the phone numbers of all of the employees",
-                indexOf(departments, "employees.contactInfo.phoneNumbers"));
+                atIndex(departments, "employees.contactInfo.phoneNumbers"));
 
 ```
-The indexOf returns a list of strings with the phone number of every employee in every department.
+The atIndex returns a list of strings with the phone number of every employee in every department.
 
 ```output
 get the all of the phone numbers of all of the employees
@@ -275,40 +275,40 @@ So let's create the same structure, but this time let's use maps and lists inste
 
 ```
 
-So how does indexOf work against this list of maps and lists... Let's see...
+So how does atIndex work against this list of maps and lists... Let's see...
 
 ### Same path expressions for lists and maps as Java instances
 ```java
         puts ( "get the name of the first department",
-                indexOf( departments, "[0].name") );
+                atIndex( departments, "[0].name") );
 
 
         putl("get the employees from the second department",
-                indexOf(departments, "[1].employees"));
+                atIndex(departments, "[1].employees"));
 
         puts();
 
 
         putl("get all employees in all departments",
-                indexOf(departments, "this.employees"));
+                atIndex(departments, "this.employees"));
 
         puts();
 
 
         puts ( "Get the name of every department",
-                indexOf(departments, "name") );
+                atIndex(departments, "name") );
 
         puts();
 
 
         puts ( "get the first name of every employee",
-                indexOf(departments, "employees.firstName") );
+                atIndex(departments, "employees.firstName") );
 
         puts();
 
 
         putl("get the all of the phone numbers of all of the employees",
-                indexOf(departments, "employees.contactInfo.phoneNumbers"));
+                atIndex(departments, "employees.contactInfo.phoneNumbers"));
 
 ```
 
@@ -465,36 +465,36 @@ Then the rest is the same as before.
 
 ```java
    puts ( "get the name of the first department",
-                indexOf( departments, "[0].name") );
+                atIndex( departments, "[0].name") );
 
 
         putl("get the employees from the second department",
-                indexOf(departments, "[1].employees"));
+                atIndex(departments, "[1].employees"));
 
 
 
         putl("get all employees in all departments",
-                indexOf(departments, "this.employees"));
+                atIndex(departments, "this.employees"));
 
 
 
         puts ( "Get the name of every department",
-                indexOf(departments, "name") );
+                atIndex(departments, "name") );
 
 
 
         puts ( "get the first name of every employee",
-                indexOf(departments, "employees.firstName") );
+                atIndex(departments, "employees.firstName") );
 
        
 
 
         putl("get the all of the phone numbers of all of the employees",
-                indexOf(departments, "employees.contactInfo.phoneNumbers"));
+                atIndex(departments, "employees.contactInfo.phoneNumbers"));
 ```
 
 
-## Output for using indexOf against JSON
+## Output for using atIndex against JSON
 ```output
 get the name of the first department Engineering 
 
@@ -797,35 +797,35 @@ public class PathExpressions {
 
     private static void showDepartmentInfo(List<?> departments) {
         puts ( "get the name of the first department",
-                indexOf( departments, "[0].name") );
+                atIndex( departments, "[0].name") );
 
 
         putl("get the employees from the second department",
-                indexOf(departments, "[1].employees"));
+                atIndex(departments, "[1].employees"));
 
         puts();
 
 
         putl("get all employees in all departments",
-                indexOf(departments, "this.employees"));
+                atIndex(departments, "this.employees"));
 
         puts();
 
 
         puts ( "Get the name of every department",
-                indexOf(departments, "name") );
+                atIndex(departments, "name") );
 
         puts();
 
 
         puts ( "get the first name of every employee",
-                indexOf(departments, "employees.firstName") );
+                atIndex(departments, "employees.firstName") );
 
         puts();
 
 
         putl("get the all of the phone numbers of all of the employees",
-                indexOf(departments, "employees.contactInfo.phoneNumbers"));
+                atIndex(departments, "employees.contactInfo.phoneNumbers"));
     }
 }
 
@@ -950,7 +950,7 @@ get the all of the phone numbers of all of the employees
 ## FAQ
 What about XPath and GPath style expressions?
 Boon does not have those yet.
-If it added them, then it would be a different function name than indexOf (also called idx).
+If it added them, then it would be a different function name than atIndex (also called idx).
 Boon does have the DataRepo which uses Boon path expressions to query objects with all manners of criteria, but the criteria objects take path expression not the other way around. You can do the same sorts of things as XPath or GPath but the syntax is not as small.
 What Boon really needs is a small expression language of some sorts....
 
@@ -1015,4 +1015,3 @@ Contact Info
 
 
 [blog](http://rick-hightower.blogspot.com/)|[twitter](https://twitter.com/RickHigh|[infoq]http://www.infoq.com/author/Rick-Hightower|[stackoverflow](http://stackoverflow.com/users/2876739/rickhigh)|[java lobby](http://java.dzone.com/users/rhightower)|Other | richard high tower AT g mail dot c-o-m (Rick Hightower)|[work](http://www.mammatustech.com/)|[cloud](http://cloud.mammatustech.com/)|[nosql](http://nosql.mammatustech.com/)
-

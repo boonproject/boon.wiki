@@ -512,6 +512,12 @@ The vision of Boon and the current implementation is really far apart.
 
 
 ===
+Boon size
+
+Boon is at 107,627 lines of code as of March 16, 2014.
+
+
+===
 
 Contact Info
 

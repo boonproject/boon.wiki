@@ -1,5 +1,3 @@
-# UNDER CONSTRUCTTION
-
 [Boon Home](https://github.com/RichardHightower/boon/wiki) | [Boon Source](https://github.com/RichardHightower/boon/wiki) | [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon/wiki). 
 Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
@@ -8,9 +6,12 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
 ===
 
-#### Many languages have ... (Ruby, Groovy and Python). Boon adds this to Java.####
+#### Many languages have support for querying objects and filtering objects easily. Java does in JDK 8, but Boon add it as well, and it can be a compliment features of JDK 8 as well as work in Java 7 land. Boon adds filtering to to Java. You can filter JSON, Java, and Maps.
 
 
+This tutorial builds on the tutorial for path expressions and sorting.
+
+Let's create some sample objects to run some filters on.
 
 **List of Java Bean instances to filter**
 ```java
@@ -37,9 +38,13 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
 
 ```
 
+The above configures many departments each with a few employees.
 
+But since this is Boon and Boon treats JSON like it is part of Java, there is support for lists and maps and JSON.
 
-**List of Java Maps to fitler**
+The listing below creates lists of maps that we can run our filters on as well. Same code works with maps and Java objects.
+
+**List of Java Maps to filter that contain similar department and employee data**
 ```java
 
 
@@ -86,7 +91,7 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
     ); 
 ```
 
-
+Without future ado, let's start filtering some object. Follow the comments in the listing below.
 
 
 **Lists to work with**
@@ -102,9 +107,12 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
         employees = (List<Employee>) atIndex(departments, "employees");
 ```
 
+The above jus uses some of Boon helper features to make copies of list and slice them and dice them.
+Essentially we created a list by extracting all of the employees in each department in the list, and it took one like of code. :) That is boon baby!
 
+Now lets start filtering the list. In Boon a filter is basically like a SQL query. 
 
-**Search for employees with the first name Rick**
+**Search for departments who have employees with the first name Rick**
 ```java
         /* -----------------
         Search for departments that have an employee with the
@@ -112,6 +120,15 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
          */
         departmentsWithEmployeeNamedRick =  filter(departments,
                 contains("employees.firstName", "Rick"));
+
+```
+
+Think about what we just did. We just searched all of the departments to see if any of them have an employee named "Rick", and we did it with one line of code. 
+
+Now I do a little validate so I can turn this example into a test. :)
+
+**Validation that it works...Search for departments who have employees with the first name Rick**
+```java
 
         /* Verify. */
         Int.equalsOrDie(1, departmentsWithEmployeeNamedRick.size());
@@ -124,7 +141,7 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
 
 
 
-
+Now lets search for all employees who are in the HR department and this just verify that the search works.
 
 
 
@@ -143,6 +160,9 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
  
 ```
 
+Notice Boon has a DSL like construct for doing queries so eq("department.name", "HR") equates to the employees who are in the department named HR.
+
+You can nest criteria in and methods and or methods. The filter method takes many criteria objects so here we are searching for employees who are in HR and who have a salary greater than 30.
 
 **Find All employees who work in HR and make more than 301**
 ```java
@@ -160,7 +180,7 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
 ```
 
 
-
+Thus far we have worked with Boon with Java instances in a List, but you can also query java.util.Maps in a List as follows:
 
 
 **Now work with Maps**
@@ -187,11 +207,11 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
 
 ```
 
+The above is the same code but against list of maps instead of list of Java objects. 
 
 
 
-
-
+The filtering also works with JSON. This is Boon remember and Boon always has a way to work with JSON.
 
 **Now work with JSON**
 ```java
@@ -222,6 +242,125 @@ Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
 ```
 
 
+The criteria can have complex path expressions. We have just scratched the service of what Boon can do. Boon can slice, dice, transform, and search Java objects 50 ways to Sunday. 
+
+To read more about Boon sorting and searching capabilities please read.
+
+* [Boon high-speed sorting for JSON and Java objects](https://github.com/RichardHightower/boon/wiki/Boon-Sorting)
+
+In addition to linear searching as you saw above, Boon has the ability to run indexed searches as well as ETL transforms for Java and JSON objects in memory.
+
+* [Boon Data Repo Indexed Collections and ETL for Java Beans, JSON, Maps](https://github.com/RichardHightower/boon/wiki/Boon-Data-Repo-Indexed-Collections-and-ETL-for-Java-Beans,-JSON,-Maps)
+
+Much of Boon's sorting, index searching, ETL, and so on came out of Boon's Data Repo, which provides the indexed search capabilities. You can churn through millions of objects in memory in mere moments with indexed collections.
+
+* [Boon Data Repo step by step](https://github.com/RichardHightower/boon/wiki/Using-Boon's-data-repo-by-example)
+
+
+Boon's DataRepo allows you to treat Java collections more like a database.
+DataRepo is not an in memory database, and cannot substitute arranging
+your objects into data structures optimized for your application.
+
+If you want to spend your time providing customer value and building your
+objects and classes and using the Collections API for your data structures,
+then Boon DataRepo is meant for you. This does not preclude breaking out the Knuth
+books and coming up with an optimized data structure. It just helps keep the
+mundane things easy and so you can spend your time making the hard things
+possible.
+
+This project came out of a need. I was working on a project that planned
+to store large collection of domain objects in memory for speed, and somebody
+asked an all to important question that I overlooked. How are we going to query this
+data. My answer was we will use the Collections API and the Streaming API.
+Then I tried to do this...
+
+I tired using the JDK 8 stream API on a large data set, and it was slow.
+It was a linear search/filter. This is by design, but for
+what I was doing, it did not work. I needed indexes to support arbitrary
+queries.
+
+Boon's data repo augments the streaming API and provides a indexed collection search and many other utilities around searching, filtering and transforming Java class instances, Maps, and JSON.
+
+Boon's DataRepo does not endeavor to replace the JDK 8 stream API, and in fact it works
+well with it.  By design, DataRepo works with standard collection libraries. 
+
+
+Boon's data repo makes doing index based queries on collections a lot easier.
+
+It provides a simplified API for doing so. 
+
+You can use a wrapper class to wrap a collection into a indexed collection.
+
+Let's say you have a method that creates 200,000 employee objects like this:
+```
+        List<Employee> employees = TestHelper.createMetricTonOfEmployees(200_000);
+
+```
+
+So now we have 200,000 employees. Let's search them...
+
+First wrap Employees in a searchable query:
+
+```
+        employees = query(employees);
+
+```
+Now search:
+
+```
+        List<Employee> results = query(employees, eq("firstName", firstName));
+```
+
+So what is the main difference between the above and the stream API?
+
+```
+        employees.stream().filter(emp -> emp.getFirstName().equals(firstName)
+```
+
+
+About a factor of 20,000% faster to use Boon DataRepo!
+
+There is an API that looks just like your built-in collections.
+There is also an API that looks more like a DAO object or a Repo Object.
+
+
+A simple query with the Repo/DAO object looks like this:
+
+```
+        List<Employee> employees = repo.query(eq("firstName", "Diana"));
+```
+
+A more involved query would look like this:
+
+```
+        List<Employee> employees = repo.query(
+                and(eq("firstName", "Diana"), eq("lastName", "Smith"), eq("ssn", "21785999")));
+```
+
+Or this:
+```
+        List<Employee> employees = repo.query(
+                and(startsWith("firstName", "Bob"), eq("lastName", "Smith"), lte("salary", 200_000),
+                        gte("salary", 190_000)));
+```
+Or this:
+```
+        List<Employee> employees = repo.query(
+                and(startsWith("firstName", "Bob"), eq("lastName", "Smith"), between("salary", 190_000, 200_000)));
+```
+Or if you want to use JDK 8 stream API, this works with it not against it:
+
+```
+        int sum = repo.query(eq("lastName", "Smith")).stream().filter(emp -> emp.getSalary()>50_000)
+                .mapToInt(b -> b.getSalary())
+                .sum();
+```
+
+The above would be much faster if the number of employees was quite large. It would narrow down the employees whose name started with Smith and had a salary above 50,000. Let's say you had 100,000 employees and only 50 named Smith so now you narrow to 50 quickly by using the TreeMap which effectively pulls 50 employees out of 100_000, then we do the filter over just 50 instead of the whole 100,000.
+
+To learn more about the Boon Data Repo go here:
+
+* [Java Boon Data Repo](https://github.com/RichardHightower/boon/wiki/Background-information-on-Boon-datarepo)
 
 
 

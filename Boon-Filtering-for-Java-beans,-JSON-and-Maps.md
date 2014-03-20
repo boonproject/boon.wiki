@@ -3,7 +3,7 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
 
-Java Boon - Boon Filtering for Java beans, JSON and Maps  (UNDER CONSTRUCTION)
+Java Boon - Boon Filtering for Java beans, JSON and Maps 
 ===
 
 #### Many languages have support for querying objects and filtering objects easily. Java does in JDK 8, but Boon add it as well, and it can be a compliment features of JDK 8 as well as work in Java 7 land. Boon adds filtering to to Java. You can filter JSON, Java, and Maps.

@@ -6,7 +6,7 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 Java Boon - Boon Filtering for Java beans, JSON and Maps 
 ===
 
-#### Many languages have support for querying objects and filtering objects easily. Java does in JDK 8, but Boon add it as well, and it can be a compliment features of JDK 8 as well as work in Java 7 land. Boon adds filtering to to Java. You can filter JSON, Java, and Maps.
+#### Many languages have support for querying objects and filtering objects easily. Java does in JDK 8, but Boon adds it as well, and it can compliment features of JDK 8 as well as work in Java 7 land. Boon adds filtering to to Java. You can filter JSON, Java, and Maps. You can also use indexed queries which are a lot faster than linear search queries that come with JDK 8.
 
 
 This tutorial builds on the tutorial for path expressions and sorting.
@@ -255,6 +255,7 @@ In addition to linear searching as you saw above, Boon has the ability to run in
 Much of Boon's sorting, index searching, ETL, and so on came out of Boon's Data Repo, which provides the indexed search capabilities. You can churn through millions of objects in memory in mere moments with indexed collections.
 
 * [Boon Data Repo step by step](https://github.com/RichardHightower/boon/wiki/Using-Boon's-data-repo-by-example)
+* [Boon Path Expressions which get used by sorting, filtering and indexed collection searches](https://github.com/RichardHightower/boon/wiki/Boon-path-expressions)
 
 
 Boon's DataRepo allows you to treat Java collections more like a database.

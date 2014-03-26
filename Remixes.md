@@ -6,7 +6,7 @@ This is where I take Blog posts where people show how to do something with some 
 
 
 Please visit and read this article. This is a remix of this:
-[http://javarevisited.blogspot.com/2014/03/how-to-clone-collection-in-java-deep-copy-vs-shallow.html](How to Clone Collection in Java - Deep copy of ArrayList and HashSet).
+[How to Clone Collection in Java - Deep copy of ArrayList and HashSet](http://javarevisited.blogspot.com/2014/03/how-to-clone-collection-in-java-deep-copy-vs-shallow.html).
 
 Boon has many utility methods to convert objects into maps, lists, JSON, etc. It also has many collection utility methods.
 

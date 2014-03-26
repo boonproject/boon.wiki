@@ -47,7 +47,7 @@ Output
 
 ```
 
-The above code is functionally equivalent to the article [http://javarevisited.blogspot.com/2014/03/how-to-clone-collection-in-java-deep-copy-vs-shallow.html](How to Clone Collection in Java - Deep copy of ArrayList and HashSet). But it is smaller and we did not have to implement the clone method. The deepCopy will even copy other properties which are instances of other domain objects even if those domain objects are in lists or arrays. 
+The above code is functionally equivalent to the article [How to Clone Collection in Java - Deep copy of ArrayList and HashSet](http://javarevisited.blogspot.com/2014/03/how-to-clone-collection-in-java-deep-copy-vs-shallow.html). But it is smaller and we did not have to implement the clone method. The deepCopy will even copy other properties which are instances of other domain objects even if those domain objects are in lists or arrays. 
 
 
 ### deep copy using List

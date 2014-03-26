@@ -12,10 +12,10 @@ Boon has many utility methods to convert objects into maps, lists, JSON, etc. It
 
 Programmer, none that I have ever met, have mistakenly used copy constructors by by various collection classes, as a way to clone Collection e.g. List, Set, ArrayList, HashSet or any other implementation. Or they write a lot of boiler plate code and spend a lot of time doing things to copy lists.  
 
-The key point is to remember the the built-in collection lib does not do a deep copy.
+The key point is to remember is that the built-in collection lib does not do a deep copy.
 
 
-In the example that follows, if code using the original collection modifies an employee, that change could be reflected in the cloned collection. Similarly if an employee is modified in cloned collection, it will also appeared as modified in original collection. 
+If you have code using the original collection modifies an employee, that change could be reflected in the cloned collection. Similarly if an employee is modified in cloned collection, it will also appeared as modified in original collection. 
 
 This is less than desirable. A solution to avoid this problem is deep cloning of collection, which means recursively cloning object, until you reached to primitive or Immutable. But that takes a lot of work. Boon has an easier solution. Boon has a copy function that does a deep copy for you. In fact Boon has hundreds of such utility functions. Don't waste your time with cloning, use Boon and develop Java apps with a smile on your face.
 
@@ -74,6 +74,10 @@ Copy of List after modification [Joe:Manager, Tim:Developer, Frank:Developer]
 ```
 
 This just scratches the surface of what Boon can do.
+
+Stop by the Boon wiki.
+[Book Wiki](https://github.com/RichardHightower/boon/wiki/_pages)
+
 
 ```java
 /*

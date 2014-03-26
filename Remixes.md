@@ -44,6 +44,8 @@ This is less than desirable. A solution to avoid this problem is deep cloning of
 
 Output
 ```
+Original Set after modification [Joe:staff, Tim:staff, Frank:staff] 
+Copy of Set after modification [Joe:Manager, Tim:Developer, Frank:Developer] 
 
 ```
 
@@ -64,6 +66,11 @@ The above code is functionally equivalent to the article [How to Clone Collectio
 
         setCollectionProperty(original, "designation", "staff");
 
+```
+
+```java
+Original List after modification [Joe:staff, Tim:staff, Frank:staff] 
+Copy of List after modification [Joe:Manager, Tim:Developer, Frank:Developer] 
 ```
 
 This just scratches the surface of what Boon can do.

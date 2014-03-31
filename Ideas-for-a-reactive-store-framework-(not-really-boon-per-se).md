@@ -1,4 +1,3 @@
-
 Base persistence in key/value
 
 ```java
@@ -1342,3 +1341,117 @@ public class PostReceiverImpl implements PostReceiver, TimeAware {
 
 ```
 
+
+Implementing search
+```java
+
+    @Override
+    public KeyValueIterable<byte[], byte[]> fromTo(final byte[] startKey, final byte[] stopKey) {
+
+        final DBIterator iterator = database.iterator();
+        iterator.seek( startKey );
+
+
+        return new KeyValueIterable<byte[], byte[]>() {
+            @Override
+            public void close() {
+                try {
+                    iterator.close();
+                } catch (IOException e) {
+                    Exceptions.handle(e);
+                }
+            }
+
+            @Override
+            public Iterator<Entry<byte[], byte[]>> iterator() {
+                return new Iterator<Entry<byte[], byte[]>>() {
+                    @Override
+                    public boolean hasNext() {
+                        return iterator.hasNext();
+                    }
+
+                    @Override
+                    public Entry<byte[], byte[]> next() {
+
+                        Map.Entry<byte[], byte[]> next = iterator.next();
+                        return new Entry<>(next.getKey(), next.getValue());
+                    }
+
+                    @Override
+                    public void remove() {
+                        iterator.remove();
+                    }
+                };
+            }
+        };
+
+
+    }
+
+
+
+```
+
+
+```java
+
+    @Override
+    public KeyValueIterable<String, String> fromTo(final String startKey, final String stopKey) {
+
+        final KeyValueIterable<byte[], byte[]> iterable = store.fromTo(bytes(startKey),
+                bytes(stopKey));
+
+
+
+        return new KeyValueIterable<String, String>(){
+            @Override
+            public void close() {
+                iterable.close();
+            }
+
+            @Override
+            public Iterator<Entry<String, String>> iterator() {
+                final Iterator<Entry<byte[], byte[]>> iterator = iterable.iterator();
+
+
+                return new Iterator<Entry<String, String>>() {
+                    Entry<String, String> current;
+                    @Override
+                    public boolean hasNext() {
+
+                        if (iterator.hasNext()) {
+
+                            if (current==null) {
+                                return true;
+                            }
+
+                            return current.key().compareTo(stopKey)<0;
+
+                        } else {
+                            return false;
+                        }
+
+                    }
+
+                    @Override
+                    public Entry<String, String> next() {
+                        Entry<byte[], byte[]> current;
+
+                        current = iterator.next();
+                        String key = str(current.key());
+                        String value = str(current.value());
+                        Entry<String, String> entry = new Entry<>(key, value);
+
+                        this.current = entry;
+                        return entry;
+                    }
+
+                    @Override
+                    public void remove() {
+                        iterator.remove();
+                    }
+                };
+            }
+        } ;
+    }
+```

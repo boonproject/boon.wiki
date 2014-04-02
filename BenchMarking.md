@@ -157,3 +157,16 @@ I was expecting different results and it looks like I messed up and did not add 
 
 Fixed. Let me try again.
 
+
+Ok. Now here is actually processing 100K employees.
+
+```
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1271.227       56.568    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    12588.107      342.374    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      102.523       10.285    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3195.343      131.266    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      119.087        6.978    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3176.597      295.307    ops/s
+```
+

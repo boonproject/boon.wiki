@@ -1,4 +1,3 @@
-
 Notes on benchmarking. 
 
 This is more notebook than docs.
@@ -50,13 +49,90 @@ o.b.PathExpression.employeeExtractionBenchBoon    thrpt   8         5    1  3192
 o.b.PathExpression.employeeExtractionBenchJava    thrpt   8         5    1 54021283.153 21598841.289    ops/s
 ```
 
-The time difference between plain java and the Boon expression is 15x. It is 15 times faster to use plain Java. 16.9 to be exact. Next I will start up visualvm and see where Boon is spending its time.
+3,192,132 operations per second versus 54,021,283 operations per second. 
 
-According to jvisualvm profiler Boon is spending most of its time in Conversions.unifyList.
-Then getFieldValues, and then getPropertyValues. With Conversions.unifyList is the far lead.
+The time difference between plain java and the Boon expression is 15x. It is 15 times faster to use plain Java for grabbing list of lists. 16.9 to be exact. Next I will start up visualvm and see where Boon is spending its time.
 
-I actually did not think it would call unifyList is this use case.
+According to _**jvisualvm profiler**_ Boon is spending most of its time in _**Conversions.unifyList**_.
+Then _**BeanUtils.getFieldValues**_, and then _**BeanUtils.getPropertyValues**_. With _**Conversions.unifyList**_ is in the far lead. It is a nasty bit of code to unify lists of lists into a single list.
+
+I actually did not think it would call unifyList is this use case, but now that I think about it of course it does.
 
 jvisualvm tells a different story. It says unifyList, splitByCharsNoneEmpty are about equal in time. The Str.splitByCharsNoneEmpty made the list, but not by much.
+
+Let me add some more paths to the mix.
+
+
+```java
+
+    @GenerateMicroBenchmark
+    @OutputTimeUnit(TimeUnit.SECONDS)
+    public void getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench(BlackHole bh) throws Exception {
+        bh.consume(getAllOfTheEmployeesFirstNameFromEmployeeListBoon());
+    }
+
+    private Object getAllOfTheEmployeesFirstNameFromEmployeeListBoon() {
+        return atIndex(allEmployees, "firstName");
+    }
+
+
+    @GenerateMicroBenchmark
+    @OutputTimeUnit(TimeUnit.SECONDS)
+    public void getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench(BlackHole bh) throws Exception {
+        bh.consume(getAllOfTheEmployeesFirstNameFromEmployeeListJava());
+    }
+
+    private Object getAllOfTheEmployeesFirstNameFromEmployeeListJava() {
+
+        List<String> employeesFirstNames = new ArrayList();
+
+        for (Employee employee : allEmployees) {
+            employeesFirstNames.add(employee.getFirstName());
+        }
+        return employeesFirstNames;
+    }
+
+```
+
+The above is a path that should not hit unifyList.
+
+Here is another path that will hit unifyList
+
+```java
+
+    @GenerateMicroBenchmark
+    @OutputTimeUnit(TimeUnit.SECONDS)
+    public void getAllOfTheEmployeesFirstNameFromDepartmentBoonBench(BlackHole bh) throws Exception {
+        bh.consume(getAllOfTheEmployeesFirstNameFromDepartmentBoon());
+    }
+
+    private Object getAllOfTheEmployeesFirstNameFromDepartmentBoon() {
+        return atIndex(departments, "employees.firstName");
+    }
+
+    @GenerateMicroBenchmark
+    @OutputTimeUnit(TimeUnit.SECONDS)
+    public void getAllOfTheEmployeesFirstNameFromDepartmentJavaBench(BlackHole bh) throws Exception {
+        bh.consume(getAllOfTheEmployeesFirstNameFromDepartmentJava());
+    }
+
+    private Object getAllOfTheEmployeesFirstNameFromDepartmentJava() {
+
+        List<String> employeesFirstNames = new ArrayList();
+
+        for (Department department : departments) {
+            for (Employee employee : department.getEmployees()) {
+                employeesFirstNames.add(employee.getFirstName());
+            }
+        }
+        return employeesFirstNames;
+    }
+
+```
+
+For this benchmark. I am using 100,000 employees (generated with mostly random names).
+
+
+
 
 

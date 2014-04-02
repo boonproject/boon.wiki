@@ -281,3 +281,5 @@ o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thr
 o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      378.337       35.866    ops/s
 o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3263.107      232.833    ops/s
 ```
+
+There are some improvements but nothing to write home about yet.

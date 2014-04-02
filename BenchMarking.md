@@ -1,3 +1,17 @@
+It seems path expressions are up to 10x faster than before. 
+
+```java
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1435.500       33.529    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    11992.253      137.954    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      618.637       32.559    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3395.950       76.252    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      951.367       50.409    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3606.150      327.134    ops/s
+HD:json-parsers-benchmark Richard$ java -jar target/microbenchmarks.jar ".*PathExpression.*" -wi 2 -i 5 -f 1 -t 8
+
+```
+
 Notes on benchmarking. 
 
 This is more notebook than docs.

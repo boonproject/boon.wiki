@@ -283,3 +283,7 @@ o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thr
 ```
 
 There are some improvements but nothing to write home about yet.
+
+Now everything points to getPropertyValue. :) Slay one dragon and Pareto has you focused on another.
+
+getFieldValues is still around but no where near the top.

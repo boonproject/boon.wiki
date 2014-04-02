@@ -303,3 +303,33 @@ o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thr
 
 Looks like that last round helped out a lot. We increased our throughput by 2x to 3x.
 
+## Summary
+
+
+### Started here
+```
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1271.227       56.568    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    12588.107      342.374    ops/s
+
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      102.523       10.285    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3195.343      131.266    ops/s
+
+
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      119.087        6.978    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3176.597      295.307    ops/s
+
+```
+
+### Made it to here
+```java
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1432.687       43.977    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    12036.937       65.131    ops/s
+
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      587.150       71.170    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3333.123      682.546    ops/s
+
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      927.043       65.186    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3279.203      282.563    ops/s
+```

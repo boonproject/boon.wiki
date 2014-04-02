@@ -269,3 +269,15 @@ So it is not time to crack open the vodka yet, but it is getting better.
 
 It looks like getFieldValues is the long poll.
 
+I did some tweaks to getFieldValues and this is what I got now...
+
+
+```java
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1563.507      142.736    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    12033.940      270.036    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      279.177       12.791    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3287.407      301.868    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      378.337       35.866    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3263.107      232.833    ops/s
+```

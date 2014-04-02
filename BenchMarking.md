@@ -240,4 +240,6 @@ Iteration   6: 266.783 ops/s
 ```
 
 
+According to jvisualvm sampler, I need to look at BeanUtils.atIndex (which is the method we are using... so...). Next up is BeanUtils.getPropertyValue, then we have unifyList (which I don't know why this is getting called per se).
+
 

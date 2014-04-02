@@ -134,5 +134,21 @@ For this benchmark. I am using 100,000 employees (generated with mostly random n
 
 
 
+A test run in JMH looks like this:
 
+```
+$ java -jar target/microbenchmarks.jar ".*PathExpression.*" -wi 5 -i 5 -f 1 -t 8
 
+```
+
+Here are the results.
+
+```java
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1  2723259.153  1145620.830    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1 48914088.320  5119843.984    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1   903079.780    30861.050    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1 45053486.367  4804329.054    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1  1324116.787    81300.600    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1 51982899.700  3694392.319    ops/s
+```

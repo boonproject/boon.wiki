@@ -187,7 +187,7 @@ java -jar target/microbenchmarks.jar ".*PathExpression.*getAllOfTheEmployeesFirs
 And a lot of iteration so I can look at jvisualvm and think.
 
 When I do this Reflection.combineFieldMaps is taking the most time (I don't remember exactly what this does)... SplitByCharsNoneEmpty is taking the second most time. I know how to fix that one.
-Then we have BeanUtils.getPropertyValue. This is with the jvisualvmSampler. Now let's look at the jvisualvm profiler.
+Then we have BeanUtils.getPropertyValue. This is with the jvisualvmSampler. Now let's look at the jvisualvm profiler. It says splitbychars is where I want to look the most and Reflection.combineFieldMaps a far second.
 
 
 

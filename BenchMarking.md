@@ -189,7 +189,55 @@ And a lot of iteration so I can look at jvisualvm and think.
 When I do this Reflection.combineFieldMaps is taking the most time (I don't remember exactly what this does)... SplitByCharsNoneEmpty is taking the second most time. I know how to fix that one.
 Then we have BeanUtils.getPropertyValue. This is with the jvisualvmSampler. Now let's look at the jvisualvm profiler. It says splitbychars is where I want to look the most and Reflection.combineFieldMaps a far second.
 
+Ok.. So I cache the results of a string split, and I fixed the combineFieldMaps problem (or at least I think I did).
 
+java -jar target/microbenchmarks.jar ".*PathExpression.*" -wi 5 -i 5 -f 1 -t 8
+
+```java
+
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1249.670       95.282    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    12028.693      124.035    ops/s
+
+10x slower still.
+
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      217.363       11.890    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3227.960      233.379    ops/s
+
+Now instead of 30x slower, we are at 11x so almost a 3x improvement in speed.
+
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      292.207       20.021    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3241.347      167.004    ops/s
+
+From 30x slower to 12 x slower so like a 2.75 x improvements in speed.
+
+```
+
+2x to 3x improvement in speed is not too bad for a couple hours of performance tuning.
+
+Lets run jvisualvm again and see what the long poles are....
+
+```java
+$ java -jar target/microbenchmarks.jar ".*PathExpression.*getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench.*" -wi 5 -i 5000 -f 0 -t 8
+# Fork: N/A, test runs in the existing VM
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5000 iterations, 1 s each
+# Threads: 8 threads, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Running: org.boon.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench
+# Warmup Iteration   1: 308.500 ops/s
+# Warmup Iteration   2: 314.417 ops/s
+# Warmup Iteration   3: 311.867 ops/s
+# Warmup Iteration   4: 321.533 ops/s
+# Warmup Iteration   5: 312.867 ops/s
+Iteration   1: 314.667 ops/s
+Iteration   2: 318.733 ops/s
+Iteration   3: 319.383 ops/s
+Iteration   4: 319.700 ops/s
+Iteration   5: 264.350 ops/s
+Iteration   6: 266.783 ops/s
+
+```
 
 
 

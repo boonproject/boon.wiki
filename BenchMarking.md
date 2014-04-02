@@ -287,3 +287,17 @@ There are some improvements but nothing to write home about yet.
 Now everything points to getPropertyValue. :) Slay one dragon and Pareto has you focused on another.
 
 getFieldValues is still around but no where near the top.
+
+Ok so now another round of optimization.
+
+
+```java
+Benchmark                                                                     Mode Thr     Count  Sec         Mean   Mean error    Units
+o.b.PathExpression.employeeExtractionBenchBoon                               thrpt   8         5    1     1360.407      202.870    ops/s
+o.b.PathExpression.employeeExtractionBenchJava                               thrpt   8         5    1    11996.353       54.584    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentBoonBench      thrpt   8         5    1      570.703       29.017    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thrpt   8         5    1     3291.660      250.998    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1      946.940       13.226    ops/s
+o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1     3298.597      185.509    ops/s
+```
+

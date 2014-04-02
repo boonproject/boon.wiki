@@ -267,5 +267,5 @@ Looks to be about a 20% improvement here to.
 
 So it is not time to crack open the vodka yet, but it is getting better.
 
-
+It looks like getFieldValues is the long poll.
 

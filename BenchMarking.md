@@ -152,3 +152,8 @@ o.b.PathExpression.getAllOfTheEmployeesFirstNameFromDepartmentJavaBench      thr
 o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListBoonBench    thrpt   8         5    1  1324116.787    81300.600    ops/s
 o.b.PathExpression.getAllOfTheEmployeesFirstNameFromEmployeeListJavaBench    thrpt   8         5    1 51982899.700  3694392.319    ops/s
 ```
+
+I was expecting different results and it looks like I messed up and did not add the 100K auto-generated employees. Damn it.
+
+Fixed. Let me try again.
+

@@ -52,14 +52,14 @@ Serialization is achieved by:
 
 **Jackson style**
 ```
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
         mapper.writeValue(dst, myBean); // where 'dst' can be File, OutputStream or Writer
 ```
 
 **Gson Style**
 
 ```
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
         String dst = mapper.toJson(myBean); 
 ```
 
@@ -131,7 +131,7 @@ public class JsonTutorial {
         MyBean myBean = new MyBean();
         File dst = File.createTempFile("emp", ".json");
 
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
 
         puts ("json string", mapper.writeValueAsString( myBean ));
 
@@ -250,7 +250,7 @@ To create the above JSON file, you could serialize this Java POJO:
 To produce the above JSON, you can create a serialize User as follows:
 
 ```
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
 
         User user = new User();
         user.setGender( User.Gender.MALE );
@@ -444,7 +444,7 @@ public class JsonTutorial {
         MyBean myBean = new MyBean();
         File dst = File.createTempFile("emp", ".json");
 
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
 
         puts ("json string", mapper.writeValueAsString( myBean ));
 
@@ -488,7 +488,7 @@ public class JsonTutorial {
 
     public static void part2 () throws Exception {
 
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
 
         User user = new User();
         user.setGender( User.Gender.MALE );
@@ -542,7 +542,7 @@ public class JsonTutorial {
 Going back to our user example. By default if you print out a date, it looks like this:
 
 ```
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
         puts ( mapper.writeValueAsString( user ) );
 
 ```
@@ -578,7 +578,7 @@ JavaScript formats a date using a standard format, and if you are working with J
 Since this date format is the de facto standard, Boon makes it easy to use this format as follows:
 
 ```
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
         puts ( mapper.writeValueAsString( user ) );
 
 ```
@@ -605,7 +605,7 @@ Boon can read and write this date format on the fly, and this is the date format
 Example of reading LONG date format on the fly to/for:
 
 ```
-        ObjectMapper mapper =  ObjectMapperFactory.create();
+        ObjectMapper mapper =  JsonFactory.create();
         puts ( mapper.writeValueAsString( user ) );
 
         User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
@@ -618,7 +618,7 @@ Example of reading JSON string date format on the fly to/for:
 
 ```
 
-        ObjectMapper mapper =  ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper =  JsonFactory.createUseJSONDates();
         puts ( mapper.writeValueAsString( user ) );
 
         User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
@@ -649,7 +649,7 @@ Map<String,Object> userData = mapper.readValue(new File("user.json"), Map.class)
 and userData would be like one we would explicit construct by:
 
 ```
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         puts( mapper.writeValueAsString( user ) );
@@ -901,7 +901,7 @@ public class JsonTutorial {
         MyBean myBean = new MyBean();
         File dst = File.createTempFile( "emp", ".json" );
 
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
 
         puts( "json string", mapper.writeValueAsString( myBean ) );
 
@@ -945,7 +945,7 @@ public class JsonTutorial {
 
     public static void part2() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
 
 
         puts( mapper.writeValueAsString( user ) );
@@ -984,7 +984,7 @@ public class JsonTutorial {
 
     public static void part3_1() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
         puts( mapper.writeValueAsString( user ) );
 
         User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
@@ -995,7 +995,7 @@ public class JsonTutorial {
 
     public static void part3_2() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
         puts( mapper.writeValueAsString( user ) );
 
         User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
@@ -1008,7 +1008,7 @@ public class JsonTutorial {
 
         puts ("\n\n\n", "\npart5");
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         final User diana = BeanUtils.copy( user );
@@ -1037,7 +1037,7 @@ public class JsonTutorial {
 
     public static void part4() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         puts( mapper.writeValueAsString( user ) );
@@ -1083,7 +1083,7 @@ public class JsonTutorial {
 
         puts ("\n\n\n", "\npart5");
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         final User diana = BeanUtils.copy( user );
@@ -1348,7 +1348,7 @@ public class JsonTutorial {
         MyBean myBean = new MyBean();
         File dst = File.createTempFile( "emp", ".json" );
 
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
 
         puts( "json string", mapper.writeValueAsString( myBean ) );
 
@@ -1392,7 +1392,7 @@ public class JsonTutorial {
 
     public static void part2() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
 
 
         puts( mapper.writeValueAsString( user ) );
@@ -1431,7 +1431,7 @@ public class JsonTutorial {
 
     public static void part3_1() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
         puts( mapper.writeValueAsString( user ) );
 
         User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
@@ -1442,7 +1442,7 @@ public class JsonTutorial {
 
     public static void part3_2() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
         puts( mapper.writeValueAsString( user ) );
 
         User user2 = mapper.readValue( mapper.writeValueAsString( user ), User.class );
@@ -1455,7 +1455,7 @@ public class JsonTutorial {
 
         puts ("\n\n\n", "\npart5");
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         final User diana = BeanUtils.copy( user );
@@ -1484,7 +1484,7 @@ public class JsonTutorial {
 
     public static void part4() throws Exception {
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         puts( mapper.writeValueAsString( user ) );
@@ -1530,7 +1530,7 @@ public class JsonTutorial {
 
         puts ("\n\n\n", "\npart6");
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseJSONDates();
+        ObjectMapper mapper = JsonFactory.createUseJSONDates();
 
 
         final User diana = BeanUtils.copy( user );
@@ -1562,7 +1562,7 @@ public class JsonTutorial {
 
         puts ("\n\n\n", "\npart7");
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseAnnotations( true );
+        ObjectMapper mapper = JsonFactory.createUseAnnotations( true );
 
 
         /* Create two users. */
@@ -1670,7 +1670,7 @@ At times it is nice to have a light weight parser that can handling Java primiti
 Boon JSON can read int, float, double, long, int arrays, dates, strings, etc. 
 
 ```
-        ObjectMapper mapper = ObjectMapperFactory.create();
+        ObjectMapper mapper = JsonFactory.create();
 
 
         String intStr = "123456";
@@ -2287,7 +2287,7 @@ Once you have the factories you can create parsers, serializers or object mapper
   
         // Or you can pass them to the ObjectMapper interface you know and love, 
         // just pass the factories to it.
-        ObjectMapper mapper = ObjectMapperFactory.create(jsonParserFactory, jsonSerializerFactory);
+        ObjectMapper mapper = JsonFactory.create(jsonParserFactory, jsonSerializerFactory);
 
 
         mapper.writeValue( file, users  );
@@ -2818,7 +2818,7 @@ Now you might think to handle the above you need a lot of annotations and you ma
 
         ((Dog)person.pet).barks = true;
 
-        ObjectMapper mapper = ObjectMapperFactory.createUseAnnotations( true );
+        ObjectMapper mapper = JsonFactory.createUseAnnotations( true );
 
 
 

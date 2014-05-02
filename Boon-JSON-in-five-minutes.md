@@ -2966,10 +2966,10 @@ public class ValidatePropsArePresent {
 
 
         //Validate
-        boolean hasTodos = map.containsKey("todos");
+        boolean hasTodos = map.containsKey("todo");
 
         if (hasTodos) {
-            puts ("It has todos");
+            puts ("It has todo");
         } else {
             puts ("No todos!!!!");
         }

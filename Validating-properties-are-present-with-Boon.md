@@ -174,4 +174,37 @@ The above would throw an error until we fixed **lastTAAName** to be **lastName**
 ```
 
 
+```java
+...
+
+    public static class Employee {
+
+        String firstName;
+
+
+        @UseCase1
+        String lastName;
+
+...
+
+        ClassMeta<Employee> employeeClassMeta = ClassMeta.classMeta(Employee.class);
+        Iterator<FieldAccess> properties = employeeClassMeta.properties();
+
+        map = mapper.parseMap("{\"firstName\":\"Hovik\",\"lastName\":\"Gambino\"} ");
+
+
+        while (properties.hasNext()) {
+
+            FieldAccess property = properties.next();
+
+            puts (property.name());
+            if (property.hasAnnotation("UseCase1")) {
+                if (map.get(property.name())==null){
+                    die("Property was required", property.name());
+                }
+            }
+        }
+
+```
+
 

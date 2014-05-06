@@ -1,12 +1,12 @@
 Jackson has configuration in annotations for things like properties that are required.
 
-Boon does not. Why? 1st reason Boon has a validation framework, and 2nd the standard Java validation framework exists. 
+Boon does not. Why? It does not want to. 1st reason Boon has a validation framework, and 2nd the standard Java validation framework exists. 3rd it is hard to have a generic way without a ton of complicated annotations to have validation per use case or view. 
 
 But Boon is a set of tools to expose meta-data from Java so you can roll your own framework.
 
-It is not a framework. It is a lib. It does not prescribe one way to do things and try to fit every application into a mold. It makes things like querying meta data so you can build your own capabilities, and instead of bending your code to fit the framework, you just use the lib the way that you want.
+Boon is not a framework. It is a lib. It does not prescribe one way to do things and try to fit every application into a mold. It makes things like querying meta data so you can build your own capabilities, and instead of bending your code to fit the framework, you just use the lib the way that you want.
 
-It is a framework without the training wheels. Some people need wheels. Some people like to build their own bike. Boon is for the latter. 
+Frameworks provide training wheels. Some people need training wheels. Some people like to build their own bike. Boon is for the latter. 
 
 
 Here is an example:
@@ -116,7 +116,7 @@ So when you are done, you can...
         Employee hovik3WithNoTodos = fromMap(map, Employee.class);
 ```
 
-It is flexible. You can bend it. Shape it. There is very little overhead from the above and parsing direct. You could even have complex logic that queries the JSON object and decided for example which message bus it should go to... whatever. JSON in Boon has a map as an intermediate form. Do stuff with it. Your own framework. 
+It is flexible. You can bend it. Shape it. There is very little overhead from the above and parsing direct. You could even have complex logic that queries the JSON object and decided for example which message bus it should go to, or validation, or routing, or... whatever. JSON in Boon has a map as an intermediate form. Do stuff with it. Do your own framework stuff. 
 
 You can manipulate the map before it gets injected too:
 
@@ -154,6 +154,8 @@ Now let's say that you wanted to validate all fields that had the annotation Req
 
 The above would throw an error until we fixed **lastTAAName** to be **lastName**.
 
+Boon also has an object criteria API so you could do validation as follows:
+
 ```java
 
         map = mapper.parseMap("{\"firstName\":\"Hovik\",\"lastName\":\"Gambino\",  \"todo\":[\"Eat Salad\"]} ");
@@ -174,10 +176,23 @@ The above would throw an error until we fixed **lastTAAName** to be **lastName**
 ```
 
 
+You don't have to use pre-caned annotations. You can define your own. Be your own boss. 
+
+
 ```java
+
+
+    /**
+     * @author Rick Hightower
+     */
+    @Target( {ElementType.METHOD, ElementType.FIELD, ElementType.TYPE, ElementType.PARAMETER} )
+    @Retention( RetentionPolicy.RUNTIME )
+    public @interface UseCase1 {
+    }
+
 ...
 
-    public static class Employee {
+    public  class Employee {
 
         String firstName;
 
@@ -206,5 +221,7 @@ The above would throw an error until we fixed **lastTAAName** to be **lastName**
         }
 
 ```
+
+Build your own adventure with Boon.
 
 

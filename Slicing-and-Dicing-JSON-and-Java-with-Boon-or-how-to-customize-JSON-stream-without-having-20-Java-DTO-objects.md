@@ -1,12 +1,14 @@
+_If you have 75 annotations in a Java class and 25 more in the REST handler than you are doing it wrong._
 
-Boon was invented after looking at what a SaaS company needed, and seeing what frameworks currently were using. Boon was the reaction to an idea of let's have 50 DTO to match each use case or view. 
+Boon was invented after looking at what a SaaS company needed, and seeing what frameworks they were currently using. Boon was the reaction to an idea of let's have 50 DTO to match each use case or view. 
 
-I could not handle writing 50 DTO objects for simple things, and I was sick of there begin more annotations in my code then code, and class loaders issues, and , and …  so Boon.
+I could not handle writing 50 DTO objects for simple things, and I was sick of there being more annotations in my code then code, and class loaders issues, and , and …  so Boon.
 
 
 Let's say you have a large JSON stream / file / REST POST / Websocket call that looks like this:
 
-```java
+##Sample JSON of teams
+```json
 {
 
     "teamInfo" : {
@@ -20,7 +22,7 @@ Let's say you have a large JSON stream / file / REST POST / Websocket call that 
 } 
 ```
 
-Sometimes you want to create a team info (TeamInfo). Sometimes you want just the list. Sometimes you want just the team roster. Different use cases use different parts of the stream, perhaps the JSON stream even gets put onto a bus and many end points grab it and use different parts of the stream.
+Sometimes you want to create a team info (TeamInfo). Sometimes you want just the list or Set. Sometimes you want just the team roster. Different use cases use different parts of the stream, perhaps the JSON stream even gets put onto a bus and many end points grab it and use different parts of the stream.
 
 
 ## Sample classes (not DTO but domain objects).
@@ -52,7 +54,7 @@ Sometimes you want to create a team info (TeamInfo). Sometimes you want just the
 
 ```
 
-In this example we will read the JSON with Boon from the classpath or file system with jsonResource (full example below).
+In this example we will read the JSON with Boon from the classpath or file system with _**jsonResource**_ (full example below).
 
 
 ```java
@@ -69,7 +71,7 @@ Now if we just want the team info part of the JSON we do this:
 
 ```
 
-(puts is like System.out.println but better)
+(_**puts**_ is like System.out.println but better)
 
 ```java
 teamInfo {teamRoster={teamNames=[duck, chickens, penguins]}} 
@@ -78,22 +80,32 @@ teamInfo {teamRoster={teamNames=[duck, chickens, penguins]}}
 _**atIndex**_ returns the _**teamInfo**_ map.
 
 
-You use atIndex to get just the part you care about. We can get the teamInfo, the teamRoster or the teamNames and different use cases (or different listeners on the bus might care about different things).
+You use _**atIndex**_ to get just the part you care about. We can get the _**teamInfo**_, the _**teamRoster**_ or the _**teamNames**_ and different use cases (or different listeners on the bus might care about different things) so they can pick and choose what they want and ignore the rest. This is JSON. It is meant to be flexible. 
 
 
+
+## Grabbing just the teamInfo.teamRoster
+```java
+        puts("Team Roster", atIndex(jsonObject, "teamInfo.teamRoster"));
+
+```
+
+
+## Grabbing just the teamInfo.teamRoster and teamInfo.teamRoster.teamNames
 ```java
         puts("Team Roster", atIndex(jsonObject, "teamInfo.teamRoster"));
         puts("Team Names", atIndex(jsonObject, "teamInfo.teamRoster.teamNames"));
 
 ```
 
+## output
 ```
 Team Roster {teamNames=[duck, chickens, penguins]} 
 Team Names [duck, chickens, penguins] 
 ```
 
 
-How do we convert names into a Set?
+How do we convert team names into a Set?
 
 Easy.
 

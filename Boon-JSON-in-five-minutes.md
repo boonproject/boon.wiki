@@ -5,7 +5,9 @@ Simple opinionated Java for the novice to expert level Java Programmer.
 ## Boon and JSON
 
 Boon is not a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. 
-[Boon is the fastest way to serialize and parse JSON in Java so far.](http://rick-hightower.blogspot.com/2013/12/boon-json-parser-seems-to-be-fastest.html). It is faster at object serialization, enabling JSON expressions, JSON parsing and much more. Boon JSON is FAST! In addition it has a very easy to use, convention-based API.
+[Boon is the probably the fastest way to serialize and parse JSON in Java so far for your project.](http://rick-hightower.blogspot.com/2013/12/boon-json-parser-seems-to-be-fastest.html). It is faster at object serialization, enabling JSON expressions, JSON parsing and much more. Boon JSON is FAST! In addition it has a very easy to use, convention-based API.
+
+(Boon should be the fastest for most use cases that I have seen for REST, but there are some clear areas where Jackson and FASTJson are faster. At the moment, Boon is not the fastest way to encode JSON if you have a large strings with unicode outside of the ASCII range. The plan is to close the gap, but currently this makes Jackson faster for these use cases. Also please note that Boon is a newer project and not as mature as Jackson or GSON.)
 
 ![Fastest JSON Parser around](http://3.bp.blogspot.com/-UY2MSeyvLxY/UrstT-EwK3I/AAAAAAAAEBA/7f40nzmvclw/s1600/boonVJacksonJson.png)
 ![Fastest JSON Parser in the west!](http://4.bp.blogspot.com/-BjpeE7IaFYc/UrsueFC2wZI/AAAAAAAAEBM/XY_Jm2cXf_Q/s1600/largeStringBoon.png)

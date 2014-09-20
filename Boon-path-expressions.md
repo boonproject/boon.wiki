@@ -13,8 +13,8 @@ Boon has powerful path expressions that work with objects, lists and maps. It al
 
 It supports expressions like:
 
-*  [0].name 
-*  [1].employees
+*  0.name 
+*  1.employees
 *  this.employees 
 *  name
 *  employees.firstName
@@ -109,7 +109,7 @@ Boon has the _**puts**_ method like Ruby.
 ### Path expression [0].name to grab department name from first item in list
 ```java
         puts ( "get the name of the first department",
-                atIndex( departments, "[0].name") );
+                idxList( departments, "[0].name") );
 
 ```
 
@@ -124,7 +124,7 @@ get the name of the first department Engineering
 ###  [1].employees Get the employees from the second department
 ```java
 putl("get the employees from the second department",
-                atIndex(departments, "[1].employees"));
+                idxList(departments, "[1].employees"));
 ```
 
 
@@ -178,7 +178,7 @@ Employee{id=4, salary=400, firstName='Sue', lastName='LaySacky'}
 ```java
 
         puts ( "Get the name of every department",
-                atIndex(departments, "name") );
+                idxList(departments, "name") );
 ```
 The atIndex returns a list of Strings.
 
@@ -191,7 +191,7 @@ Get the name of every department [Engineering, HR]
 ```java
 
         puts ( "get the first name of every employee",
-                atIndex(departments, "employees.firstName") );
+                idxList(departments, "employees.firstName") );
 ```
 The atIndex returns a list of strings of every firstName of every employee in each department.
 
@@ -206,7 +206,7 @@ get the first name of every employee [Rick, John, Drew, Nick, Dianna, Derek, Ton
 
 
         putl("\n get the all of the phone numbers of all of the employees",
-                atIndex(departments, "employees.contactInfo.phoneNumbers"));
+                idxList(departments, "employees.contactInfo.phoneNumbers"));
 
 ```
 The atIndex returns a list of strings with the phone number of every employee in every department.
@@ -290,25 +290,25 @@ So how does atIndex work against this list of maps and lists... Let's see...
 
 
         putl("get all employees in all departments",
-                atIndex(departments, "this.employees"));
+                idxList(departments, "this.employees"));
 
         puts();
 
 
         puts ( "Get the name of every department",
-                atIndex(departments, "name") );
+                idxList(departments, "name") );
 
         puts();
 
 
         puts ( "get the first name of every employee",
-                atIndex(departments, "employees.firstName") );
+                idxList(departments, "employees.firstName") );
 
         puts();
 
 
         putl("get the all of the phone numbers of all of the employees",
-                atIndex(departments, "employees.contactInfo.phoneNumbers"));
+                idxList(departments, "employees.contactInfo.phoneNumbers"));
 
 ```
 

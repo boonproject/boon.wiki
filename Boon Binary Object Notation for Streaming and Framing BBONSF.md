@@ -85,6 +85,7 @@ Special Data Structs
 * 21 - Array of Pair STRING VAL
 * 22 - Array of Pair INT VAL
 * 23 - List
+* 23 - Stream List Streams of lists
 
 
 To encode a Type enum, you do this:

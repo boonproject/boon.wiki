@@ -19,7 +19,7 @@ BBON has the following basic data encodings:
 * Pair     - Key value pair
 * List     - Non Uniform List of data value starting with size
 
-There are only 10 main data encoding types. With these ten types you should be able to encode all types from all language efficiently. 
+There are only 11 main data encoding types. With these ten types you should be able to encode all types from all language efficiently. 
 
 UINT is a UINT16, and INT is a an INT32. 
 

@@ -1,10 +1,10 @@
-# BBON Specification
+# BBONSF Specification
 
 All types are expressed in Big Endian Format. 
 The specification is designed to be easy to parse and easy to understand.
 Some size optimizations were given up for ease of use.
 
-BBON has the following basic data encodings:
+BBONSF has the following basic data encodings:
 
 
 * Type     - Type enum / or partial 8 bit number

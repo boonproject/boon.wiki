@@ -1,4 +1,3 @@
-Remote service proxies have not been written yet.
 Local service proxies are documented as follows.
 
 To communicate with a service in the same JVM you need a service bundle.

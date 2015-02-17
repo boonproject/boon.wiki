@@ -51,7 +51,8 @@ When I first run my program, it just worked because I used Boon damn it.
 ```
 
 ```output
-JSON {"name":"Kevin","sport":"Cricket","age":32,"id":221,"lastScores":[33,66,78,21,9,200]} 
+JSON {"name":"Kevin","sport":"Cricket",
+       "age":32,"id":221,"lastScores":[33,66,78,21,9,200]} 
 They are equal true 
 ```
 

@@ -2,7 +2,7 @@ In this example you will learn how to parse a JSON String to Java and  how to co
 
 This is a parody of (How to Parse JSON to from Java Object )[http://java67.blogspot.com/2015/02/how-to-parse-json-tofrom-java-object.html].
 
-(JSON)[http://www.json.org/], JavaScript Object notation, is an object notation. JSON is also valid JavaScript object notation. It is used as an interchange format. Because it is small and compact, it is often used in place of XML. JSON is also featured prominently as a interchange format in (Microservices)[https://github.com/advantageous/qbit] due to its tolerant reader and promiscuous writer features. JSON is schema-less.
+[JSON](http://www.json.org/), JavaScript Object notation, is an object notation. JSON is also valid JavaScript object notation. It is used as an interchange format. Because it is small and compact, it is often used in place of XML. JSON is also featured prominently as a interchange format in [Microservices](https://github.com/advantageous/qbit) due to its tolerant reader and promiscuous writer features. JSON is schema-less.
 
 Java does not have any built-in support to parse JSON but there is a JSON JSR for parsing JSON so expect it soon. Java developers have choice when picking a JSON parsing lib: GSON, Jackson, JSON-simple, and of course Boon which also is the built-in parser for Groovy and is a standalone project focusing on reflection, JSON path, object querying and more.  
 

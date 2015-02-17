@@ -86,4 +86,4 @@ who would want stray json files all over their hard disk.
 
 That's all about how to parse JSON String in Java and convert a Java object to JSON using Boon. Though there are couple of more good open source library available for JSON parsing and conversion e.g. GSON and JSON-Simple but Boon is one of the best and feature rich, its also tried and tested library in many places since it gets included with Groovy. All parsers and mappers have their own caveats. It is best to test. 
 
-(QBit the Java microservice lib for Java uses Boon, JSON, and supports HTTP, WebSocket, JSON, REST and can send 200M inproc messages a second)[https://github.com/advantageous/qbit].
+[QBit the Java microservice lib for Java uses Boon, JSON, and supports HTTP, WebSocket, JSON, REST and can send 200M inproc messages a second](https://github.com/advantageous/qbit).

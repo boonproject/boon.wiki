@@ -33,7 +33,8 @@ When I first run my program, it just worked because I used Boon damn it.
 ## Converting an object to JSON
 ```java
 
-        Player kevin = new Player("Kevin", "Cricket", 32, 221, new int[]{33, 66, 78, 21, 9, 200});
+        Player kevin = new Player("Kevin", "Cricket", 32, 221, 
+                          new int[]{33, 66, 78, 21, 9, 200});
         final String json = toJson(kevin);
 
         puts("JSON", json);

@@ -1,6 +1,6 @@
 In this example you will learn how to parse a JSON String to Java and  how to convert Java Object to JSON format using Boon. 
 
-This is a parody of (How to Parse JSON to from Java Object )[http://java67.blogspot.com/2015/02/how-to-parse-json-tofrom-java-object.html].
+This is a parody of [How to Parse JSON to from Java Object ](http://java67.blogspot.com/2015/02/how-to-parse-json-tofrom-java-object.html).
 
 [JSON](http://www.json.org/), JavaScript Object notation, is an object notation. JSON is also valid JavaScript object notation. It is used as an interchange format. Because it is small and compact, it is often used in place of XML. JSON is also featured prominently as a interchange format in [Microservices](https://github.com/advantageous/qbit) due to its tolerant reader and promiscuous writer features. JSON is schema-less.
 

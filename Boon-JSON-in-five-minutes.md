@@ -39,7 +39,8 @@ TOC
 
 ## Processing model: Data Binding
 
-Boon mainly focuses on data binding and index overlay. The final interface is always about data binding as it is the most convenient one to use. Data binding allows for conversion between JSON data and Java objects. 
+Boon mainly focuses on data binding and index overlay. The final interface is always about data binding as it is the most convenient one to use. Data binding allows for conversion between JSON data and Java objects. ([Java Microservices Consulting](http://www.mammatustech.com/java-microservices-consulting))
+
 
 There is no public tree model in Boon JSON. The end users view is always a data binding view. 
 
@@ -575,7 +576,8 @@ The above generates this:
 
 The issue is 328147200766 is not very friendly way to write a date.
 One of the nice things about JSON is it is readable, and that date is not very readable.
-JavaScript formats a date using a standard format, and if you are working with JavaScript, it can easily parse this standard format if you enable it.
+JavaScript formats a date using a standard format, and if you are working with JavaScript, it can easily parse this standard format if you enable it. ([Java Microservices Consulting](http://www.mammatustech.com/java-microservices-consulting))
+
 
 Since this date format is the de facto standard, Boon makes it easy to use this format as follows:
 
@@ -1138,7 +1140,8 @@ By default (can be overridden with the factory) Boon will not write out nulls, e
 Boon by default outputs all properties and/or fields of an object. Let's say you had an employee directory and an employee has a SSN. You don't want to output an SSN so you can leave it out with a _**@JsonIgnore**_. Let's show how these work in practice.
 
 
-Continuing our example before, let's create an SSN that we don't want output with JsonIgnore and a status string that we want written even if it is null or empty.
+Continuing our example before, let's create an SSN that we don't want output with JsonIgnore and a status string that we want written even if it is null or empty. ([Java Microservices Consulting](http://www.mammatustech.com/java-microservices-consulting))
+
 
 
 Using @_**JsonIgnore**_ and @_**JsonInclude**_

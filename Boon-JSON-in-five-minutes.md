@@ -39,7 +39,7 @@ TOC
 
 ## Processing model: Data Binding
 
-Boon mainly focuses on data binding and index overlay. The final interface is always about data binding as it is the most convenient one to use. Data binding allows for conversion between JSON data and Java objects. ([Java Microservices Consulting](http://www.mammatustech.com/java-microservices-consulting))
+Boon mainly focuses on data binding and index overlay. The final interface is always about data binding as it is the most convenient one to use. Data binding allows for conversion between JSON data and Java objects.
 
 
 There is no public tree model in Boon JSON. The end users view is always a data binding view. 

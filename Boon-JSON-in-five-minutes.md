@@ -2,6 +2,9 @@
 Simple opinionated Java for the novice to expert level Java Programmer.
 **Low Ceremony. High Productivity. A real boon to Java to developers!**
 
+Check out this tutorial on Boon. 
+[Boon Tutorial by the master tutorial write and my personal buddy](http://tutorials.jenkov.com/java-json/boon-installation.html)
+
 ## Boon and JSON
 
 Boon is not a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. 

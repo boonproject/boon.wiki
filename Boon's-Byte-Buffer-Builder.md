@@ -1,8 +1,8 @@
-NOTE: [If you are new to boon, you might want to start here](https://github.com/RichardHightower/boon). Boon is a opinionated, low ceremony Java framework.
+NOTE: [If you are new to boon, you might want to start here](https://github.com/boonproject/boon). Boon is a opinionated, low ceremony Java framework.
 
 Boon has support for all primitive array types (well Facile had it, and boon so far supports Bytes and Chars, but will be getting the rest soon).
 
-(I wrote a ByteBuilder called ByteBuf and it is part of boon see more at [ByteBuf](https://github.com/RichardHightower/boon/wiki/Auto-Growable-Byte-Buffer-like-a-ByteBuilder)).
+(I wrote a ByteBuilder called ByteBuf and it is part of boon see more at [ByteBuf](https://github.com/boonproject/boon/wiki/Auto-Growable-Byte-Buffer-like-a-ByteBuilder)).
 
 Boon allows you to manipulate, grow, insert into a byte arrays. It also allows you to do slicing (Python and Ruby style). It does more than that, but more on that later. Java Boon! 
 
@@ -49,7 +49,7 @@ If you wanted to double the size of a, you could do the following:
 
 For more examples see the unit test:
 
-https://github.com/RichardHightower/boon/blob/master/src/main/java/org/boon/core/primitive/Byt.java
+https://github.com/boonproject/boon/blob/master/src/main/java/org/boon/core/primitive/Byt.java
 
 
 
@@ -294,13 +294,13 @@ Further Reading:
 
 If you are new to boon start here: 
 
-* [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
-* [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
-* [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
-* [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
-* [More...](https://github.com/RichardHightower/boon/wiki/_pages)
-* [Boon Home](https://github.com/RichardHightower/boon/wiki)
-* [Boon Source](https://github.com/RichardHightower/boon/wiki)
+* [Java Boon Byte Buffer Builder](https://github.com/boonproject/boon/wiki/Boon's-Byte-Buffer-Builder)
+* [Java Boon Slice Notation](https://github.com/boonproject/boon/wiki/Boon-Slice-Notation)
+* [Java Boon Slice's work with TreeSets](https://github.com/boonproject/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
+* [Java Boon Description](https://github.com/boonproject/boon/wiki)
+* [More...](https://github.com/boonproject/boon/wiki/_pages)
+* [Boon Home](https://github.com/boonproject/boon/wiki)
+* [Boon Source](https://github.com/boonproject/boon/wiki)
 * [Introducing Boon October 2013](http://rick-hightower.blogspot.com/2013/10/introducing-boon-for-java.html)
 * [Java Slice Notation](http://rick-hightower.blogspot.com/2013/10/java-slice-notation-to-split-up-strings.html)
 * [What if Java collections were easy to search and sort?](http://rick-hightower.blogspot.com/2013/11/what-if-java-collections-and-java.html)

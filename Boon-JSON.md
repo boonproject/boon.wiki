@@ -4,7 +4,7 @@ This is a very early version of the JSON docs.
 
 I think what you really want is here:
 
-https://github.com/RichardHightower/boon/wiki/Boon-JSON-in-five-minutes
+https://github.com/boonproject/boon/wiki/Boon-JSON-in-five-minutes
 
 
 Boon JSON support is fast and flexible. 
